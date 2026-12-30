@@ -17,6 +17,8 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 - Convierte a **JPG, PNG, WebP, PDF, GIF, ICO, BMP y TIFF**.
 - **Fotos a PDF:** junta varias fotos en un solo PDF, en el orden que quieras y en A4.
 - **PDF a fotos:** saca cada página en JPG o PNG, y las descarga todas juntas en un ZIP.
+- **Unir PDF:** junta varios PDF en uno solo, en el orden que quieras.
+- **Dividir PDF:** quédate solo con las páginas que quieras, en un PDF o en uno por página.
 - Varias imágenes a la vez: arrástralas, elígelas o pégalas con Ctrl+V.
 - Tus archivos **no salen de tu ordenador**: todo se hace en tu navegador.
 - Modo noche y modo día.
@@ -32,6 +34,11 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 ### Fotos a PDF y PDF a fotos
 1. Entra en [coolventor.pages.dev/pdf](https://coolventor.pages.dev/pdf), o pulsa **PDF** arriba a la izquierda.
 2. Suelta tus fotos o tu PDF. La página sabe qué hacer con cada cosa.
+3. Pulsa **Descargar**.
+
+### Unir y dividir PDF
+1. Entra en [coolventor.pages.dev/pdf](https://coolventor.pages.dev/pdf) y pulsa **Unir PDF** o **Dividir PDF**.
+2. Suelta tus PDF. Para unir, ordénalos con las flechas. Para dividir, toca las páginas que quieres o escríbelas, por ejemplo `1-3, 5`.
 3. Pulsa **Descargar**.
 
 ### Sin internet, con la página (solo imágenes)
@@ -50,7 +57,8 @@ Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La pri
 ## Cosas que conviene saber
 
 - **PDF:** en la página de imágenes sale un PDF por cada una. Para juntarlas en uno solo, usa la página de PDF.
-- **PDF con contraseña:** se pueden abrir si sabes la contraseña.
+- **Unir y dividir:** las páginas se copian tal cual, así que el texto se puede seguir seleccionando. Si el PDF llevaba firma digital, el archivo nuevo ya no la conserva como válida.
+- **PDF con contraseña:** se pueden abrir si sabes la contraseña. Al dividirlo en la web, el PDF nuevo conserva la misma; al unirlo con otros, el resultado no lleva contraseña.
 - **GIF:** solo admite 256 colores y no guarda animaciones.
 - **ICO:** sale cuadrado y de 256 píxeles como máximo.
 - **HEIC** (las fotos del iPhone) todavía no está incluido.
