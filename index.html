@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!-- Conversor de imágenes. Licencia MIT. Copyright (c) 2026 Marto. -->
-<html lang="es">
+<html lang="es" data-v="img">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>coolventor</title>
-<meta name="claude:search" content="Conversor de imágenes en blanco y negro que convierte imágenes a JPG, PNG, WebP, PDF, GIF, ICO, BMP o TIFF dentro del navegador, sin subir archivos. Incluye el código para usarlo sin conexión.">
+<meta name="description" content="Convierte tus imágenes a JPG, PNG, WebP, PDF, GIF, ICO, BMP o TIFF gratis, sin subirlas a ningún sitio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f10'/%3E%3Ccircle cx='35' cy='35' r='21' fill='%23d9d7d2'/%3E%3Ccircle cx='26' cy='26' r='20' fill='%230f0f10'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#0f0f10;--fg:#e8e6e3;--mute:#9a9894;--line:#34343a;--panel:#18181b;--m1:#1a1a1e;--m2:#202025;--m3:#141417;--sky:#d9d7d2}
@@ -33,12 +33,12 @@ button:active{transform:scale(.97)}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}
 .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .modes button{white-space:nowrap;padding:8px 18px}
-#drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}
-#drop:hover,#drop.over,#drop:focus-within{border-color:var(--fg)}
-#drop.over{transform:scale(1.02)}
-#drop strong{display:block;font-size:1.35rem}
-#drop span{color:var(--mute);font-size:.9rem}
-#file{position:absolute;opacity:0;width:1px;height:1px}
+.drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--fg)}
+.drop.over{transform:scale(1.02)}
+.drop strong{display:block;font-size:1.35rem}
+.drop span{color:var(--mute);font-size:.9rem}
+.file{position:absolute;opacity:0;width:1px;height:1px}
 .opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .to{flex-basis:100%;text-align:center}
 #q{accent-color:var(--fg);width:130px}
@@ -49,8 +49,8 @@ li img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px soli
 li div{flex:1;min-width:0}
 li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 li small{color:var(--mute)}
-#msg{text-align:center;font-size:.9rem;min-height:1.5em}
-#all{align-self:center}
+.msg{text-align:center;font-size:.9rem;min-height:1.5em}
+.all{align-self:center}
 @media (max-width:520px){.hero{padding-top:132px}}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;color:var(--fg);background:var(--bg);text-decoration:none;transition:background .15s,color .15s,transform .1s}
@@ -59,61 +59,10 @@ li small{color:var(--mute)}
 [hidden]{display:none!important}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div class="scene" aria-hidden="true">
-  <div class="stars"><i style="left:8%;top:14%"></i><i style="left:19%;top:31%;animation-delay:1s"></i><i style="left:27%;top:8%;animation-delay:2s"></i><i style="left:66%;top:19%;animation-delay:.5s"></i><i style="left:74%;top:7%;animation-delay:2.5s"></i><i style="left:92%;top:33%;animation-delay:1.5s"></i><i style="left:44%;top:5%;animation-delay:3s"></i></div>
-  <div class="orb"></div>
-  <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
-    <path fill="var(--m1)" d="M0 190L170 80L300 170L470 40L640 180L800 90L960 175L1090 100L1200 160V300H0Z"/>
-    <path fill="var(--m2)" d="M0 240L140 170L330 245L520 150L720 250L930 165L1200 250V300H0Z"/>
-    <path fill="var(--m3)" d="M0 275C200 230 380 295 600 270S1000 235 1200 275V300H0Z"/>
-  </svg>
-</div>
-<button type="button" id="mode"></button>
-<main class="wrap hero">
-  <nav class="tipo" aria-label="Conversores"><a href="./" aria-current="page">Imágenes</a><a href="pdf.html">PDF</a></nav>
-  <nav class="modes">
-    <button type="button" id="on" aria-pressed="true">Online</button>
-    <button type="button" id="off" aria-pressed="false">Offline</button>
-    <button type="button" id="open" aria-pressed="false">Código abierto</button>
-  </nav>
-  <label id="drop">
-    <input id="file" type="file" accept="image/*" multiple>
-    <strong>Suelta tus imágenes aquí</strong>
-    <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
-  </label>
-  <div class="opts">
-    <span class="to">Convertir a</span>
-    <button type="button" data-f="jpeg" aria-pressed="true">JPG</button>
-    <button type="button" data-f="png" aria-pressed="false">PNG</button>
-    <button type="button" data-f="webp" aria-pressed="false">WebP</button>
-    <button type="button" data-f="pdf" aria-pressed="false">PDF</button>
-    <button type="button" data-f="gif" aria-pressed="false">GIF</button>
-    <button type="button" data-f="ico" aria-pressed="false">ICO</button>
-    <button type="button" data-f="bmp" aria-pressed="false">BMP</button>
-    <button type="button" data-f="tiff" aria-pressed="false">TIFF</button>
-    <label id="qbox">Calidad <input id="q" type="range" min="40" max="100" value="90"> <output id="qv">90</output></label>
-  </div>
-  <p id="msg" role="status"></p>
-  <ul id="list"></ul>
-  <button type="button" id="all" class="solid" hidden>Descargar todas</button>
-  <div class="links">
-    <a id="gh" href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
-    <a id="kofi" href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
-  </div>
-</main>
-<style>
-.tipo{position:absolute;top:14px;left:14px;display:flex;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden;background:var(--bg);font-size:.85rem}
-.tipo a{padding:6px 14px;color:var(--fg);text-decoration:none}
-.tipo a:hover{text-decoration:underline}
-.tipo a[aria-current]{background:var(--fg);color:var(--bg)}
-.tipo a:focus-visible{outline-offset:-4px}
 .code{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
 .code p{margin-bottom:12px}
 #cmsg,#cmsg2{text-align:center}
-.code h2{font-size:1.4rem;margin-bottom:12px}
+.code h1,.code h2{font-size:1.4rem;margin-bottom:12px}
 .code ol{padding-left:20px;margin-bottom:20px}
 .code li{display:list-item;border:0;padding:0;animation:none}
 .code li b{display:inline}
@@ -129,8 +78,157 @@ details{margin-bottom:12px}
 summary{cursor:pointer;margin-bottom:8px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:32px 0 24px}
 pre{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:320px;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace}
+.sq{padding:0;width:38px;height:38px;flex:none;line-height:1}
+.sq:disabled{opacity:.3;pointer-events:none}
+.acc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+li form{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+li input{flex:1;min-width:140px;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;background:var(--bg)}
+@media (max-width:520px){li{gap:8px}}
+/* ---- Cambio entre Imágenes, PDF y Open source ---- */
+[data-v=img] [data-vista]:not([data-vista~=img]),[data-v=pdf] [data-vista]:not([data-vista~=pdf]),[data-v=open] [data-vista]:not([data-vista~=open]){display:none}
+[data-v=pdf] .vi,html:not([data-v=pdf]) .vp{display:none}
+body{overflow-x:hidden;overflow-x:clip}
+html{transition:background .7s}
+.tipo{position:absolute;z-index:1;top:14px;left:14px;display:flex;border:1.5px solid var(--fg);border-radius:999px;background:var(--bg);font-size:.85rem;white-space:nowrap}
+.tipo a,.tipo i{padding:6px 14px;color:var(--fg);text-decoration:none;font-style:normal}
+.tipo a{border-radius:999px}
+.tipo a:hover{text-decoration:underline}
+.pill{position:absolute;inset:-1.5px;border:1.5px solid var(--fg);border-radius:999px;display:flex;background:var(--fg);pointer-events:none;clip-path:inset(0 100% 0 0)}
+.pill i{color:var(--bg)}
+/* ---- Montaña nevada ---- */
+[data-v=pdf]{--n1:#26262b;--n2:#303036;--n3:#46464d;--cap:#8b8c93;--copo:rgba(255,255,255,.75)}
+[data-v=pdf][data-mode=day]{--bg:#dcdfe3;--n1:#aeb3ba;--n2:#bcc1c8;--n3:#f4f5f7;--cap:#fff;--copo:#fff}
+.scene svg{transition:transform .8s cubic-bezier(.3,1.15,.5,1)}
+.scene .nevada,[data-v=pdf] .monte{transform:translateY(105%)}
+[data-v=pdf] .nevada{transform:none}
+.scene .nevada{height:50%}
+.orb{transition:translate .9s cubic-bezier(.4,0,.2,1)}
+[data-v=pdf] .orb{translate:-14vw 14px}
+.copos{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s;animation:vaiven 7s ease-in-out infinite alternate paused}
+.copos i{position:absolute;inset:calc(-1*var(--t)) -30px 0;background-size:var(--t) var(--t);animation:nieve var(--s) linear infinite paused}
+[data-v=pdf] .copos{opacity:1;visibility:visible;transition:opacity 1s .2s}
+[data-v=pdf] .copos,[data-v=pdf] .copos i{animation-play-state:running}
+.copos i:nth-child(1){--t:190px;--s:16s;opacity:.55;background-image:radial-gradient(circle at 20% 30%,var(--copo) 1px,transparent 1.6px),radial-gradient(circle at 75% 80%,var(--copo) 1px,transparent 1.6px),radial-gradient(circle at 55% 12%,var(--copo) 1px,transparent 1.6px)}
+.copos i:nth-child(2){--t:270px;--s:14s;opacity:.8;background-image:radial-gradient(circle at 12% 65%,var(--copo) 1.6px,transparent 2.4px),radial-gradient(circle at 62% 22%,var(--copo) 1.6px,transparent 2.4px),radial-gradient(circle at 85% 90%,var(--copo) 1.4px,transparent 2.2px)}
+.copos i:nth-child(3){--t:410px;--s:13s;background-image:radial-gradient(circle at 33% 40%,var(--copo) 2.4px,transparent 3.6px),radial-gradient(circle at 81% 73%,var(--copo) 2.2px,transparent 3.4px)}
+@keyframes nieve{to{transform:translate3d(0,var(--t),0)}}
+@keyframes vaiven{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
+/* Que el texto se lea aunque tenga nieve detrás */
+[data-v=pdf] .to,[data-v=pdf] .msg{text-shadow:0 0 4px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),0 0 8px var(--bg)}
+#p-list:not(:empty){background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+#p-list li:first-child{border-top:0}
+.hero.code{border-top:0;justify-content:flex-start;gap:0;padding-top:110px}
+.hero.code .links{margin-top:20px}
+.vp code,.vi code{white-space:nowrap}
+@media (max-width:520px){.scene .nevada{height:38%}.tipo a,.tipo i{padding:6px 11px}#mode span{display:none}#mode{padding:6px 12px}.hero.code{padding-top:90px}}
 </style>
-<section class="wrap code" id="codigo">
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="stars"><i style="left:8%;top:14%"></i><i style="left:19%;top:31%;animation-delay:1s"></i><i style="left:27%;top:8%;animation-delay:2s"></i><i style="left:66%;top:19%;animation-delay:.5s"></i><i style="left:74%;top:7%;animation-delay:2.5s"></i><i style="left:92%;top:33%;animation-delay:1.5s"></i><i style="left:44%;top:5%;animation-delay:3s"></i></div>
+  <div class="orb"></div>
+  <svg class="monte" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path fill="var(--m1)" d="M0 190L170 80L300 170L470 40L640 180L800 90L960 175L1090 100L1200 160V300H0Z"/>
+    <path fill="var(--m2)" d="M0 240L140 170L330 245L520 150L720 250L930 165L1200 250V300H0Z"/>
+    <path fill="var(--m3)" d="M0 275C200 230 380 295 600 270S1000 235 1200 275V300H0Z"/>
+  </svg>
+  <div class="copos"><i></i><i></i><i></i></div>
+  <svg class="nevada" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path fill="var(--n1)" d="M0 190L140 95L265 180L430 25L610 185L770 80L900 170L1060 50L1200 165V300H0Z"/>
+    <path fill="var(--cap)" d="M140 95L81 135L103 122L121 142L139 123L157 144L175 123L192 131ZM430 25L361 90L390 79L413 100L436 81L459 104L482 84L506 92ZM770 80L703 124L727 111L747 131L766 111L786 132L805 111L825 118ZM1060 50L993 100L1018 88L1038 109L1058 89L1078 111L1099 91L1119 98Z"/>
+    <path fill="var(--n2)" d="M0 235L90 200L250 250L330 170L520 255L690 175L850 250L960 180L1200 250V300H0Z"/>
+    <path fill="var(--cap)" d="M90 200L52 215L73 204L90 226L107 208L124 231L140 212L157 221ZM330 170L296 204L319 192L337 213L355 195L374 217L392 197L410 206ZM690 175L619 209L646 196L668 217L691 198L713 219L735 199L757 206ZM960 180L914 209L943 197L967 218L990 199L1014 221L1037 201L1061 209Z"/>
+    <path fill="var(--n3)" d="M0 268C180 225 360 290 600 262S1010 228 1200 266V300H0Z"/>
+  </svg>
+</div>
+<nav class="tipo" aria-label="Secciones"><a href="./">Imágenes</a><a href="pdf.html">PDF</a><a href="./#codigo-abierto">Open source</a><span class="pill" aria-hidden="true"><i>Imágenes</i><i>PDF</i><i>Open source</i></span></nav>
+<button type="button" id="mode"></button>
+<main class="wrap hero" data-vista="img">
+  <nav class="modes" aria-label="Online u offline">
+    <button type="button" data-ir="on" aria-pressed="true">Online</button>
+    <button type="button" data-ir="off" aria-pressed="false">Offline</button>
+  </nav>
+  <label id="drop" class="drop">
+    <input id="file" class="file" type="file" accept="image/*" multiple>
+    <strong>Suelta tus imágenes aquí</strong>
+    <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
+  </label>
+  <div class="opts">
+    <span class="to">Convertir a</span>
+    <button type="button" data-f="jpeg" aria-pressed="true">JPG</button>
+    <button type="button" data-f="png" aria-pressed="false">PNG</button>
+    <button type="button" data-f="webp" aria-pressed="false">WebP</button>
+    <button type="button" data-f="pdf" aria-pressed="false">PDF</button>
+    <button type="button" data-f="gif" aria-pressed="false">GIF</button>
+    <button type="button" data-f="ico" aria-pressed="false">ICO</button>
+    <button type="button" data-f="bmp" aria-pressed="false">BMP</button>
+    <button type="button" data-f="tiff" aria-pressed="false">TIFF</button>
+    <label id="qbox">Calidad <input id="q" type="range" min="40" max="100" value="90"> <output id="qv">90</output></label>
+  </div>
+  <p id="msg" class="msg" role="status"></p>
+  <ul id="list"></ul>
+  <button type="button" id="all" class="solid all" hidden>Descargar todas</button>
+  <div class="links">
+    <a id="gh" href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a id="kofi" href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<main class="wrap hero" data-vista="pdf">
+  <nav class="modes" aria-label="Online u offline">
+    <button type="button" data-ir="on" aria-pressed="true">Online</button>
+    <button type="button" data-ir="off" aria-pressed="false">Offline</button>
+  </nav>
+  <label id="p-drop" class="drop">
+    <input id="p-file" class="file" type="file" accept="image/*,application/pdf,.pdf" multiple>
+    <strong>Suelta tus fotos o tu PDF aquí</strong>
+    <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
+  </label>
+  <div class="opts">
+    <span class="to">Convertir</span>
+    <button type="button" data-m="crear" aria-pressed="true">Fotos a PDF</button>
+    <button type="button" data-m="sacar" aria-pressed="false">PDF a fotos</button>
+  </div>
+  <div class="opts" id="p-ocrear">
+    <span class="to">Tamaño de la hoja</span>
+    <button type="button" data-h="a4" aria-pressed="true">A4</button>
+    <button type="button" data-h="foto" aria-pressed="false">Como la foto</button>
+  </div>
+  <div class="opts" id="p-osacar" hidden>
+    <span class="to">Convertir a</span>
+    <button type="button" data-pf="jpeg" aria-pressed="true">JPG</button>
+    <button type="button" data-pf="png" aria-pressed="false">PNG</button>
+  </div>
+  <p id="p-msg" class="msg" role="status"></p>
+  <ul id="p-list"></ul>
+  <div class="acc">
+    <button type="button" id="p-all" class="solid all" hidden></button>
+    <button type="button" id="p-clear" hidden>Vaciar</button>
+  </div>
+  <div class="links">
+    <a href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<main class="wrap hero code" data-vista="open">
+  <h1>Código abierto</h1>
+  <p>Buenas, soy Marto (Álvaro). Soy un joven estudiante de España apasionado por el código y por ayudar a los demás.</p>
+  <p>He creado este conversor debido a la clara masificación de páginas de conversores, muchas de ellas excesivamente malas. Así que he creado este proyecto yo solo, junto a Claude, la inteligencia artificial, para poder ofrecer a la gente páginas de conversión buenas, fáciles de usar y libres para todo el mundo.</p>
+  <p>También lo he hecho de código abierto porque me gustaría que la gente más experimentada me diese su opinión y, sobre todo, que lo mejorase, para poder seguir creciendo en comunidad y yo, por mi parte, seguir aprendiendo.</p>
+  <p class="nota">El código de todo coolventor, con el conversor de PDF incluido, está en <a href="https://github.com/AlvaroMartinezCarrasco2006/conversor-imagenes" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p class="nota">Código abierto quiere decir que puedes ver cómo está hecha la página, usarla, cambiarla y compartirla gratis (licencia MIT).</p>
+  <div class="row">
+    <button type="button" class="solid" id="dl">Descargar la página de imágenes</button>
+    <button type="button" id="cp2">Copiar su código</button>
+  </div>
+  <p id="cmsg2" role="status"></p>
+  <details><summary>Ver el código de la página de imágenes</summary><pre id="pre2" tabindex="0"></pre></details>
+  <details><summary>Ver la licencia</summary><p class="nota">Copyright (c) 2026 Marto. Se concede permiso, sin coste, a cualquier persona que obtenga una copia de este software para usarlo, copiarlo, modificarlo, fusionarlo, publicarlo, distribuirlo, sublicenciarlo o venderlo, siempre que se incluya este aviso de copyright y de permiso en todas las copias. El software se entrega «tal cual», sin garantía de ningún tipo; los autores no responden de ninguna reclamación o daño derivado de su uso.</p></details>
+  <div class="links">
+    <a href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<section data-vista="img pdf" class="wrap code" id="codigo">
   <h2>Offline con Python</h2>
   <p class="nota">No hace falta saber programar. Python es un programa gratuito que sabe seguir las instrucciones del código de abajo. No tienes que cambiar nada del código. Python se instala una vez; la primera vez que abras el conversor necesita internet y después ya no. Los pasos son para Windows.</p>
   <ol>
@@ -143,63 +241,31 @@ pre{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-
         <li>Haz clic en la hoja en blanco y pulsa <b>Ctrl+V</b>. Aparecerá todo el código.</li>
         <li>Pulsa <b>Ctrl+S</b> para guardar. Se abre una ventana.</li>
         <li>En la lista de la izquierda pulsa <b>Escritorio</b> y haz doble clic en la carpeta <b>Conversor</b>.</li>
-        <li>En <b>Nombre</b>, borra lo que haya y escribe <code>conversor.py</code></li>
+        <li>En <b>Nombre</b>, borra lo que haya y escribe <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span></code></li>
         <li>Justo debajo, en <b>Tipo</b>, elige <b>Todos los archivos</b>. Esto es muy importante.</li>
         <li>Pulsa <b>Guardar</b> y cierra el Bloc de notas.</li>
       </ol>
-      Para comprobarlo, abre la carpeta Conversor: tiene que estar <code>conversor.py</code>. Si se llama <code>conversor.py.txt</code>, repite desde el paso e y no te saltes el h. Si no ves el final del nombre, en la carpeta pulsa <b>Ver</b>, <b>Mostrar</b>, <b>Extensiones de nombre de archivo</b>.</li>
-    <li><b>Mete tus fotos</b> en esa misma carpeta.</li>
-    <li><b>Haz doble clic</b> en <code>conversor.py</code>, escribe el número del formato que quieres y pulsa Intro. Tus fotos nuevas están en la carpeta <b>convertidas</b>.</li>
+      Para comprobarlo, abre la carpeta Conversor: tiene que estar <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span></code>. Si se llama <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span>.txt</code>, repite desde el paso e y no te saltes el h. Si no ves el final del nombre, en la carpeta pulsa <b>Ver</b>, <b>Mostrar</b>, <b>Extensiones de nombre de archivo</b>.</li>
+    <li><b>Mete <span class="vi">tus fotos</span><span class="vp">tus fotos o tu PDF</span></b> en esa misma carpeta.</li>
+    <li class="vp"><b>¿Varias fotos en un PDF?</b> Salen ordenadas por su nombre. Si quieres otro orden, cámbiales el nombre a 1, 2, 3…</li>
+    <li><b>Haz doble clic</b> en <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span></code>, <span class="vi">escribe el número del formato que quieres y pulsa Intro. Tus fotos nuevas están</span><span class="vp">escribe el número de lo que quieres hacer (1 para juntar tus fotos en un PDF, 2 o 3 para sacar las páginas de un PDF como fotos) y pulsa Intro. El resultado está</span> en la carpeta <b>convertidas</b>.</li>
   </ol>
-  <p class="nota">Si al hacer doble clic se abre el texto en vez de la ventana, haz clic derecho en el archivo, Abrir con, Python. En Mac o Linux, abre el archivo con <code>python3 conversor.py</code>.</p>
+  <p class="nota">Si al hacer doble clic se abre el texto en vez de la ventana, haz clic derecho en el archivo, Abrir con, Python. En Mac o Linux, abre el archivo con <code>python3 <span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span></code>.</p>
   <div class="row">
     <button type="button" class="solid" id="cp">Copiar código</button>
-    <button type="button" id="dlpy">Descargar conversor.py</button>
+    <button type="button" id="dlpy">Descargar <span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span></button>
   </div>
   <p id="cmsg" role="status"></p>
-  <pre id="pre" tabindex="0"></pre>
+  <pre id="pre" class="vi" tabindex="0"></pre>
+  <pre id="prep" class="vp" tabindex="0"></pre>
 </section>
-<section class="wrap code" id="abierto">
-  <h2>Código abierto</h2>
-  <p>Buenas, soy Marto (Álvaro). Soy un joven estudiante de España apasionado por el código y por ayudar a los demás.</p>
-  <p>He creado este conversor debido a la clara masificación de páginas de conversores, muchas de ellas excesivamente malas. Así que he creado este proyecto yo solo, junto a Claude, la inteligencia artificial, para poder ofrecer a la gente páginas de conversión buenas, fáciles de usar y libres para todo el mundo.</p>
-  <p>También lo he hecho de código abierto porque me gustaría que la gente más experimentada me diese su opinión y, sobre todo, que lo mejorase, para poder seguir creciendo en comunidad y yo, por mi parte, seguir aprendiendo.</p>
-  <p class="nota">Código abierto quiere decir que puedes ver cómo está hecha la página, usarla, cambiarla y compartirla gratis (licencia MIT).</p>
-  <div class="row">
-    <button type="button" class="solid" id="dl">Descargar la página</button>
-    <button type="button" id="cp2">Copiar código de la página</button>
-  </div>
-  <p id="cmsg2" role="status"></p>
-  <details><summary>Ver el código de la página</summary><pre id="pre2" tabindex="0"></pre></details>
-  <details><summary>Ver la licencia</summary><p class="nota">Copyright (c) 2026 Marto. Se concede permiso, sin coste, a cualquier persona que obtenga una copia de este software para usarlo, copiarlo, modificarlo, fusionarlo, publicarlo, distribuirlo, sublicenciarlo o venderlo, siempre que se incluya este aviso de copyright y de permiso en todas las copias. El software se entrega «tal cual», sin garantía de ningún tipo; los autores no responden de ninguna reclamación o daño derivado de su uso.</p></details>
-</section>
-<script>
-(function(){
-var SRC="\u003c!DOCTYPE html>\n\u003c!-- Conversor de imágenes. Licencia MIT. Copyright (c) 2026 Marto. -->\n\u003chtml lang=\"es\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>coolventor\u003c/title>\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f10'/%3E%3Ccircle cx='35' cy='35' r='21' fill='%23d9d7d2'/%3E%3Ccircle cx='26' cy='26' r='20' fill='%230f0f10'/%3E%3C/svg%3E\">\n\u003cstyle>\n:root{color-scheme:dark;--bg:#0f0f10;--fg:#e8e6e3;--mute:#9a9894;--line:#34343a;--panel:#18181b;--m1:#1a1a1e;--m2:#202025;--m3:#141417;--sky:#d9d7d2}\n:root[data-mode=day]{color-scheme:light;--bg:#efede8;--fg:#161616;--mute:#5f5d59;--line:#cfccc5;--panel:#e5e2dc;--m1:#e0ddd6;--m2:#d5d2ca;--m3:#c9c6be;--sky:#b9b5ac}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{background:var(--bg)}\nbody{position:relative;color:var(--fg);transition:color .3s;font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nbutton,select,input{font:inherit;color:inherit}\nbutton{cursor:pointer;border:1.5px solid var(--fg);background:var(--bg);border-radius:999px;padding:8px 20px;transition:background .15s,color .15s,transform .1s}\nbutton:hover,button[aria-pressed=true],button.solid{background:var(--fg);color:var(--bg)}\nbutton:active{transform:scale(.97)}\n:focus-visible{outline:2px solid var(--fg);outline-offset:3px}\n.wrap{max-width:640px;margin:0 auto;padding:0 20px}\n .scene{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:-1;pointer-events:none;overflow:hidden}\n.scene svg{position:absolute;left:0;bottom:0;width:100%;height:42%}\n.orb{position:absolute;top:9%;right:13%;width:54px;height:54px;border-radius:50%;background:var(--sky);opacity:.55;animation:float 9s ease-in-out infinite alternate}\n.orb::after{content:\"\";position:absolute;inset:-6px 8px 10px -8px;border-radius:50%;background:var(--bg);transition:transform .4s}\n[data-mode=day] .orb::after{transform:scale(0)}\n.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--sky);animation:twinkle 4s ease-in-out infinite alternate}\n[data-mode=day] .stars{display:none}\n#mode{position:absolute;top:14px;right:14px;padding:6px 14px;font-size:.85rem;background:var(--bg)}\n#mode:hover{background:var(--fg)}\n@keyframes float{to{transform:translateY(10px)}}\n@keyframes twinkle{from{opacity:.1}to{opacity:.6}}\n.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}\n.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}\n.modes button{white-space:nowrap;padding:8px 18px}\n#drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}\n#drop:hover,#drop.over,#drop:focus-within{border-color:var(--fg)}\n#drop.over{transform:scale(1.02)}\n#drop strong{display:block;font-size:1.35rem}\n#drop span{color:var(--mute);font-size:.9rem}\n#file{position:absolute;opacity:0;width:1px;height:1px}\n.opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}\n.to{flex-basis:100%;text-align:center}\n#q{accent-color:var(--fg);width:130px}\n#qbox{display:flex;align-items:center;gap:8px;font-size:.9rem}\nul{list-style:none}\nli{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;animation:in .2s ease-out}\nli img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}\nli div{flex:1;min-width:0}\nli b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}\nli small{color:var(--mute)}\n#msg{text-align:center;font-size:.9rem;min-height:1.5em}\n#all{align-self:center}\n@media (max-width:520px){.hero{padding-top:132px}}\n.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}\n.links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;color:var(--fg);background:var(--bg);text-decoration:none;transition:background .15s,color .15s,transform .1s}\n.links a:hover{background:var(--fg);color:var(--bg)}\n.links a:active{transform:scale(.97)}\n[hidden]{display:none!important}\n@keyframes in{from{opacity:0;transform:translateY(6px)}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"scene\" aria-hidden=\"true\">\n  \u003cdiv class=\"stars\">\u003ci style=\"left:8%;top:14%\">\u003c/i>\u003ci style=\"left:19%;top:31%;animation-delay:1s\">\u003c/i>\u003ci style=\"left:27%;top:8%;animation-delay:2s\">\u003c/i>\u003ci style=\"left:66%;top:19%;animation-delay:.5s\">\u003c/i>\u003ci style=\"left:74%;top:7%;animation-delay:2.5s\">\u003c/i>\u003ci style=\"left:92%;top:33%;animation-delay:1.5s\">\u003c/i>\u003ci style=\"left:44%;top:5%;animation-delay:3s\">\u003c/i>\u003c/div>\n  \u003cdiv class=\"orb\">\u003c/div>\n  \u003csvg viewBox=\"0 0 1200 300\" preserveAspectRatio=\"none\">\n    \u003cpath fill=\"var(--m1)\" d=\"M0 190L170 80L300 170L470 40L640 180L800 90L960 175L1090 100L1200 160V300H0Z\"/>\n    \u003cpath fill=\"var(--m2)\" d=\"M0 240L140 170L330 245L520 150L720 250L930 165L1200 250V300H0Z\"/>\n    \u003cpath fill=\"var(--m3)\" d=\"M0 275C200 230 380 295 600 270S1000 235 1200 275V300H0Z\"/>\n  \u003c/svg>\n\u003c/div>\n\u003cbutton type=\"button\" id=\"mode\">\u003c/button>\n\u003cmain class=\"wrap hero\">\n  \u003clabel id=\"drop\">\n    \u003cinput id=\"file\" type=\"file\" accept=\"image/*\" multiple>\n    \u003cstrong>Suelta tus imágenes aquí\u003c/strong>\n    \u003cspan>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.\u003c/span>\n  \u003c/label>\n  \u003cdiv class=\"opts\">\n    \u003cspan class=\"to\">Convertir a\u003c/span>\n    \u003cbutton type=\"button\" data-f=\"jpeg\" aria-pressed=\"true\">JPG\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"png\" aria-pressed=\"false\">PNG\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"webp\" aria-pressed=\"false\">WebP\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"pdf\" aria-pressed=\"false\">PDF\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"gif\" aria-pressed=\"false\">GIF\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"ico\" aria-pressed=\"false\">ICO\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"bmp\" aria-pressed=\"false\">BMP\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"tiff\" aria-pressed=\"false\">TIFF\u003c/button>\n    \u003clabel id=\"qbox\">Calidad \u003cinput id=\"q\" type=\"range\" min=\"40\" max=\"100\" value=\"90\"> \u003coutput id=\"qv\">90\u003c/output>\u003c/label>\n  \u003c/div>\n  \u003cp id=\"msg\" role=\"status\">\u003c/p>\n  \u003cul id=\"list\">\u003c/ul>\n  \u003cbutton type=\"button\" id=\"all\" class=\"solid\" hidden>Descargar todas\u003c/button>\n  \u003cdiv class=\"links\">\n    \u003ca id=\"gh\" href=\"https://github.com/AlvaroMartinezCarrasco2006\" target=\"_blank\" rel=\"noopener\">\u003csvg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\">\u003cpath d=\"M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943\">\u003c/path>\u003c/svg>Mi GitHub\u003c/a>\n    \u003ca id=\"kofi\" href=\"https://ko-fi.com/coolventor\" target=\"_blank\" rel=\"noopener\">\u003csvg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2\"/>\u003c/svg>Invítame a un café (Donación)\u003c/a>\n  \u003c/div>\n\u003c/main>\n\u003cscript>\n(function(){\nvar $=function(i){return document.getElementById(i)};\nvar items=[],fmt=\"jpeg\",run=0,saver=null;\nif(window.claude&&claude.use)claude.use(\"downloads\").then(function(d){saver=d});\nfunction say(t){$(\"msg\").textContent=t}\nfunction mode(m){document.documentElement.dataset.mode=m;$(\"mode\").textContent=m===\"day\"?\"☾ Modo noche\":\"☀ Modo día\"}\nvar saved=\"night\";try{saved=localStorage.getItem(\"mode\")||saved}catch(e){}\nmode(saved);\n$(\"mode\").onclick=function(){var m=document.documentElement.dataset.mode===\"day\"?\"night\":\"day\";mode(m);try{localStorage.setItem(\"mode\",m)}catch(e){}};\nfunction size(n){return n>1048576?(n/1048576).toFixed(1)+\" MB\":Math.max(1,Math.round(n/1024))+\" KB\"}\nasync function save(name,blob){\n  if(saver){try{await saver.save({filename:name,data:blob});return true}catch(e){say(e&&e.code===\"rejected_extension\"?\"Aquí dentro no se puede descargar este formato. Sí funciona con la página descargada (abajo, en Código abierto).\":\"No se ha descargado. Vuelve a pulsar Descargar.\");return false}}\n  var a=document.createElement(\"a\");a.href=URL.createObjectURL(blob);a.download=name;\n  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);return true;\n}\nwindow.guardar=save;\nfunction decode(file){\n  return new Promise(function(ok,ko){\n    var u=URL.createObjectURL(file),i=new Image();\n    i.onload=function(){ok({img:i,url:u})};i.onerror=function(){URL.revokeObjectURL(u);ko()};i.src=u;\n  });\n}\n// ---------- Formatos que el navegador no sabe guardar solo ----------\nfunction bytes(n){var u=new Uint8Array(n),d=new DataView(u.buffer);return{u:u,w:function(o,v){d.setUint16(o,v,true)},l:function(o,v){d.setUint32(o,v,true)}}}\nfunction bmp(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,row=(W*3+3)&~3,f=bytes(54+row*H);\n  f.u.set([66,77]);f.l(2,f.u.length);f.l(10,54);f.l(14,40);f.l(18,W);f.l(22,H);f.w(26,1);f.w(28,24);f.l(34,row*H);\n  for(var y=0;y\u003cH;y++)for(var i=0;i\u003cW;i++){var s=(y*W+i)*4,d=54+(H-1-y)*row+i*3;f.u[d]=p[s+2];f.u[d+1]=p[s+1];f.u[d+2]=p[s]}\n  return new Blob([f.u],{type:\"image/bmp\"});\n}\nfunction tiff(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,n=11,extra=8+2+n*12+4,data=extra+8,f=bytes(data+p.length);\n  f.u.set([73,73,42,0]);f.l(4,8);f.w(8,n);\n  [[256,4,1,W],[257,4,1,H],[258,3,4,extra],[259,3,1,1],[262,3,1,2],[273,4,1,data],[277,3,1,4],[278,4,1,H],[279,4,1,p.length],[284,3,1,1],[338,3,1,2]].forEach(function(t,k){\n    var o=10+k*12;f.w(o,t[0]);f.w(o+2,t[1]);f.l(o+4,t[2]);f.l(o+8,t[3])});\n  for(var k=0;k\u003c4;k++)f.w(extra+k*2,8);\n  f.u.set(p,data);return new Blob([f.u],{type:\"image/tiff\"});\n}\nasync function ico(c){\n  var side=Math.min(256,Math.max(c.width,c.height)),k=side/Math.max(c.width,c.height),s=document.createElement(\"canvas\");\n  s.width=s.height=side;var w=c.width*k,h=c.height*k;s.getContext(\"2d\").drawImage(c,(side-w)/2,(side-h)/2,w,h);\n  var png=new Uint8Array(await (await new Promise(function(r){s.toBlob(r,\"image/png\")})).arrayBuffer()),f=bytes(22);\n  f.w(2,1);f.w(4,1);f.u[6]=f.u[7]=side%256;f.w(10,1);f.w(12,32);f.l(14,png.length);f.l(18,22);\n  return new Blob([f.u,png],{type:\"image/x-icon\"});\n}\nasync function pdf(c,q){\n  var jpg=new Uint8Array(await (await new Promise(function(r){c.toBlob(r,\"image/jpeg\",q)})).arrayBuffer());\n  var W=c.width*.75,H=c.height*.75,parts=[],len=0,at=[],enc=new TextEncoder();\n  function add(v){var u=typeof v===\"string\"?enc.encode(v):v;parts.push(u);len+=u.length}\n  function obj(body){at.push(len);add(at.length+\" 0 obj\\n\");body();add(\"\\nendobj\\n\")}\n  var draw=\"q \"+W+\" 0 0 \"+H+\" 0 0 cm /I Do Q\";\n  add(\"%PDF-1.4\\n\");\n  obj(function(){add(\"\u003c\u003c/Type/Catalog/Pages 2 0 R>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/Pages/Kids[3 0 R]/Count 1>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/Page/Parent 2 0 R/MediaBox[0 0 \"+W+\" \"+H+\"]/Resources\u003c\u003c/XObject\u003c\u003c/I 4 0 R>>>>/Contents 5 0 R>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/XObject/Subtype/Image/Width \"+c.width+\"/Height \"+c.height+\"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length \"+jpg.length+\">>\\nstream\\n\");add(jpg);add(\"\\nendstream\")});\n  obj(function(){add(\"\u003c\u003c/Length \"+draw.length+\">>\\nstream\\n\"+draw+\"\\nendstream\")});\n  var xref=len;\n  add(\"xref\\n0 6\\n0000000000 65535 f \\n\"+at.map(function(o){return String(o).padStart(10,\"0\")+\" 00000 n \\n\"}).join(\"\")+\"trailer\\n\u003c\u003c/Size 6/Root 1 0 R>>\\nstartxref\\n\"+xref+\"\\n%%EOF\");\n  return new Blob(parts,{type:\"application/pdf\"});\n}\n// GIF: como mucho 255 colores (se eligen los que mejor representan la imagen) más la transparencia.\nfunction palette(p){\n  var count=new Map();\n  for(var i=0;i\u003cp.length;i+=4){if(p[i+3]\u003c128)continue;var k=(p[i]>>3)\u003c\u003c10|(p[i+1]>>3)\u003c\u003c5|p[i+2]>>3;count.set(k,(count.get(k)||0)+1)}\n  var boxes=[Array.from(count,function(e){return[e[0]>>10,e[0]>>5&31,e[0]&31,e[1],e[0]]})];\n  if(!boxes[0].length)boxes=[[[0,0,0,1,0]]];\n  function spread(b){var best=[0,0];for(var ch=0;ch\u003c3;ch++){var lo=31,hi=0;for(var e of b){lo=Math.min(lo,e[ch]);hi=Math.max(hi,e[ch])}if(hi-lo>best[0])best=[hi-lo,ch]}return best}\n  var info=[spread(boxes[0])];\n  while(boxes.length\u003c255){\n    var m=0;for(var j=1;j\u003cboxes.length;j++)if(info[j][0]>info[m][0])m=j;\n    if(!info[m][0])break;\n    var ch=info[m][1],b=boxes[m].sort(function(a,z){return a[ch]-z[ch]}),total=b.reduce(function(s,e){return s+e[3]},0),acc=0,cut=0;\n    while(cut\u003cb.length-1&&acc\u003ctotal/2)acc+=b[cut++][3];\n    boxes[m]=b.slice(0,cut);boxes.push(b.slice(cut));info[m]=spread(boxes[m]);info.push(spread(boxes[boxes.length-1]));\n  }\n  var colors=new Uint8Array(768),index=new Uint8Array(32768);\n  boxes.forEach(function(b,n){var t=b.reduce(function(s,e){return s+e[3]},0);\n    for(var ch=0;ch\u003c3;ch++)colors[n*3+ch]=Math.round(b.reduce(function(s,e){return s+e[ch]*e[3]},0)/t*255/31);\n    for(var e of b)index[e[4]]=n});\n  return{colors:colors,index:index};\n}\nfunction gif(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,pal=palette(p),out=[],block=[],bits=0,nb=0,size=9,next=258,dict=new Map();\n  function flush(){if(block.length){out.push(new Uint8Array([block.length].concat(block)));block=[]}}\n  function emit(code){bits|=code\u003c\u003cnb;nb+=size;while(nb>=8){block.push(bits&255);bits>>>=8;nb-=8;if(block.length===255)flush()}}\n  function px(i){var s=i*4;return p[s+3]\u003c128?255:pal.index[(p[s]>>3)\u003c\u003c10|(p[s+1]>>3)\u003c\u003c5|p[s+2]>>3]}\n  var head=bytes(13);head.u.set([71,73,70,56,57,97]);head.w(6,W);head.w(8,H);head.u[10]=0xf7;\n  var img=bytes(19);img.u.set([33,249,4,1,0,0,255,0,44]);img.w(13,W);img.w(15,H);img.u[18]=8;\n  emit(256);var cur=px(0);\n  for(var i=1;i\u003cW*H;i++){\n    var v=px(i),key=cur*256+v,found=dict.get(key);\n    if(found!==undefined){cur=found;continue}\n    emit(cur);\n    if(next\u003c4096){if(next===(1\u003c\u003csize))size++;dict.set(key,next++)}else{emit(256);dict.clear();size=9;next=258}\n    cur=v;\n  }\n  emit(cur);if(next===(1\u003c\u003csize)&&size\u003c12)size++;emit(257);if(nb)block.push(bits&255);flush();\n  return new Blob([head.u,pal.colors,img.u].concat(out,[new Uint8Array([0,59])]),{type:\"image/gif\"});\n}\nasync function convert(it){\n  var c=document.createElement(\"canvas\");c.width=it.img.naturalWidth;c.height=it.img.naturalHeight;\n  var x=c.getContext(\"2d\");\n  if(fmt===\"jpeg\"||fmt===\"bmp\"||fmt===\"pdf\"){x.fillStyle=\"#fff\";x.fillRect(0,0,c.width,c.height)}\n  x.drawImage(it.img,0,0);\n  if(fmt===\"bmp\")return bmp(c,x);\n  if(fmt===\"tiff\")return tiff(c,x);\n  if(fmt===\"gif\"){await new Promise(function(r){setTimeout(r,20)});return gif(c,x)}\n  if(fmt===\"ico\")return ico(c);\n  if(fmt===\"pdf\")return pdf(c,$(\"q\").value/100);\n  var b=await new Promise(function(r){c.toBlob(r,\"image/\"+fmt,$(\"q\").value/100)});\n  return b&&b.type===\"image/\"+fmt?b:null;\n}\nasync function render(){\n  var mine=++run,ext=fmt===\"jpeg\"?\"jpg\":fmt,done=[];\n  $(\"qbox\").hidden=fmt!==\"jpeg\"&&fmt!==\"webp\"&&fmt!==\"pdf\";$(\"list\").textContent=\"\";$(\"all\").hidden=true;\n  if(items.length)say(\"Convirtiendo…\");\n  for(var it of items){\n    var blob=await convert(it);\n    if(mine!==run)return;\n    if(!blob){say(\"Este navegador no puede crear \"+ext.toUpperCase()+\" con esa imagen. Prueba otro formato.\");continue}\n    it.out={name:it.name.replace(/\\.[^.]*$/,\"\")+\".\"+ext,blob:blob};done.push(it.out);\n    var li=document.createElement(\"li\"),im=new Image(),d=document.createElement(\"div\"),b=document.createElement(\"b\"),s=document.createElement(\"small\"),bt=document.createElement(\"button\");\n    im.src=it.url;im.alt=\"\";b.textContent=it.out.name;s.textContent=size(it.size)+\" → \"+size(blob.size);\n    bt.type=\"button\";bt.textContent=\"Descargar\";bt.onclick=save.bind(null,it.out.name,blob);\n    d.append(b,s);li.append(im,d,bt);$(\"list\").append(li);\n  }\n  if(done.length===items.length&&items.length)say(done.length===1?\"Lista.\":done.length+\" imágenes listas.\");\n  $(\"all\").hidden=done.length\u003c2;\n  $(\"all\").onclick=async function(){for(var o of done){if(!await save(o.name,o.blob))break;await new Promise(function(r){setTimeout(r,300)})}};\n}\nasync function add(files){\n  var bad=0;\n  for(var f of Array.from(files)){\n    try{var r=await decode(f);items.push({name:f.name||\"imagen.png\",size:f.size,img:r.img,url:r.url})}catch(e){bad++}\n  }\n  await render();\n  if(bad)say(bad===1?\"Un archivo no se ha podido abrir como imagen.\":bad+\" archivos no se han podido abrir como imagen.\");\n}\n$(\"file\").onchange=function(){add(this.files);this.value=\"\"};\nvar drop=$(\"drop\");\n[\"dragenter\",\"dragover\"].forEach(function(n){addEventListener(n,function(e){e.preventDefault();drop.classList.add(\"over\")})});\naddEventListener(\"dragleave\",function(e){if(!e.relatedTarget)drop.classList.remove(\"over\")});\naddEventListener(\"drop\",function(e){e.preventDefault();drop.classList.remove(\"over\");add(e.dataTransfer.files)});\naddEventListener(\"paste\",function(e){if(e.clipboardData.files.length)add(e.clipboardData.files)});\ndocument.querySelectorAll(\"[data-f]\").forEach(function(b){b.onclick=function(){\n  fmt=b.dataset.f;document.querySelectorAll(\"[data-f]\").forEach(function(o){o.setAttribute(\"aria-pressed\",o===b)});render();\n}});\n$(\"q\").oninput=function(){$(\"qv\").textContent=this.value};\n$(\"q\").onchange=render;\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n",PY="# CONVERSOR DE IMÁGENES de Marto (licencia MIT, Copyright (c) 2026 Marto)\n#\n#   NO TIENES QUE CAMBIAR NADA DE ESTE CÓDIGO.\n#\n#   1. Guarda este archivo en una carpeta.\n#   2. Mete tus fotos en esa misma carpeta.\n#   3. Haz doble clic aquí y escribe el número del formato.\n#\n#   Las fotos nuevas salen en la carpeta \"convertidas\". Las tuyas no se tocan.\n\nimport subprocess, sys\nfrom pathlib import Path\n\n# Si falta Pillow (la pieza que entiende de imágenes), se instala sola la primera vez.\ntry:\n    from PIL import Image, ImageOps\nexcept ImportError:\n    print(\"Preparando el conversor (solo la primera vez, necesita internet)...\")\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \"pillow\"])\n    from PIL import Image, ImageOps\n\n# Pregunta a qué formato quieres pasar tus fotos.\nFORMATOS = [\"jpg\", \"png\", \"webp\", \"pdf\", \"gif\", \"ico\", \"bmp\", \"tiff\"]\nprint(\"\\n¿A qué formato quieres convertir tus fotos?\\n\")\nfor numero, nombre in enumerate(FORMATOS, 1):\n    print(f\"   {numero} = {nombre.upper()}\")\nrespuesta = \"\"\nwhile respuesta not in [str(n) for n in range(1, len(FORMATOS) + 1)]:\n    respuesta = input(\"\\nEscribe un número y pulsa Intro: \").strip()\nformato = FORMATOS[int(respuesta) - 1]\n\n# Busca las fotos que hay en la misma carpeta que este archivo.\ncarpeta = Path(__file__).resolve().parent\nsalida = carpeta / \"convertidas\"\nfotos = [f for f in carpeta.iterdir()\n         if f.suffix.lower() in (\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\", \".bmp\", \".tif\", \".tiff\")]\nif not fotos:\n    print(\"\\nNo hay fotos. Mételas en esta carpeta:\", carpeta)\n\n# Convierte las fotos una a una.\nfor foto in fotos:\n    try:\n        salida.mkdir(exist_ok=True)\n        img = ImageOps.exif_transpose(Image.open(foto)).convert(\"RGBA\")  # abre y endereza\n\n        if formato in (\"jpg\", \"pdf\", \"bmp\"):     # estos no admiten transparencia: fondo blanco\n            blanco = Image.new(\"RGBA\", img.size, \"white\")\n            img = Image.alpha_composite(blanco, img).convert(\"RGB\")\n\n        opciones = {\"quality\": 90}\n        if formato == \"ico\":                     # un icono es cuadrado y pequeño\n            img.thumbnail((256, 256))\n            cuadrado = Image.new(\"RGBA\", (max(img.size), max(img.size)))\n            cuadrado.paste(img, ((cuadrado.width - img.width) // 2, (cuadrado.height - img.height) // 2))\n            img = cuadrado\n            opciones[\"sizes\"] = [img.size]\n\n        nueva, n = salida / f\"{foto.stem}.{formato}\", 2\n        while nueva.exists():                    # nunca borra una foto anterior\n            nueva, n = salida / f\"{foto.stem} ({n}).{formato}\", n + 1\n\n        img.save(nueva, **opciones)\n        print(\"Lista:\", nueva.name)\n    except Exception as error:\n        print(\"No se pudo con\", foto.name, \"->\", error)\n\ninput(\"\\nTerminado. Pulsa Intro para cerrar.\")\n",$=function(i){return document.getElementById(i)};
-$("pre").textContent=PY;$("pre2").textContent=SRC;
-function go(el,id){["on","off","open"].forEach(function(n){$(n).setAttribute("aria-pressed",n===id)});el.scrollIntoView({behavior:"smooth"})}
-$("on").onclick=function(){go(document.body,"on")};
-$("off").onclick=function(){go($("codigo"),"off")};
-$("ver").onclick=function(){var s=$("shot");s.hidden=!s.hidden;this.setAttribute("aria-expanded",!s.hidden)};
-$("open").onclick=function(){go($("abierto"),"open")};
-$("dl").onclick=function(){guardar("conversor-imagenes.html",new Blob([SRC],{type:"text/html"}))};
-if(window.claude)$("dlpy").hidden=true;
-$("dlpy").onclick=function(){guardar("conversor.py",new Blob([PY],{type:"text/x-python"}))};
-function copiar(texto,pre,msg){
-  navigator.clipboard.writeText(texto).then(function(){$(msg).textContent="Copiado."},
-  function(){if(pre.parentNode.tagName==="DETAILS")pre.parentNode.open=true;var r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);$(msg).textContent="Código seleccionado. Pulsa Ctrl+C."});
-}
-$("cp").onclick=function(){copiar(PY,$("pre"),"cmsg")};
-$("cp2").onclick=function(){copiar(SRC,$("pre2"),"cmsg2")};
-})();
-</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 var items=[],fmt="jpeg",run=0,saver=null;
 if(window.claude&&claude.use)claude.use("downloads").then(function(d){saver=d});
 function say(t){$("msg").textContent=t}
-function mode(m){document.documentElement.dataset.mode=m;$("mode").textContent=m==="day"?"☾ Modo noche":"☀ Modo día"}
+function mode(m){document.documentElement.dataset.mode=m;var d=m==="day";$("mode").innerHTML=(d?"☾":"☀")+"<span> Modo "+(d?"noche":"día")+"</span>";$("mode").setAttribute("aria-label",d?"Modo noche":"Modo día")}
 var saved="night";try{saved=localStorage.getItem("mode")||saved}catch(e){}
 mode(saved);
 $("mode").onclick=function(){var m=document.documentElement.dataset.mode==="day"?"night":"day";mode(m);try{localStorage.setItem("mode",m)}catch(e){}};
@@ -326,6 +392,8 @@ async function render(){
   $("all").onclick=async function(){for(var o of done){if(!await save(o.name,o.blob))break;await new Promise(function(r){setTimeout(r,300)})}};
 }
 async function add(files){
+  files=Array.from(files);
+  if(window.aPdf&&files.length&&files.every(function(f){return /\.pdf$/i.test(f.name)})){window.aPdf(files);return}
   var bad=0;
   for(var f of Array.from(files)){
     try{var r=await decode(f);items.push({name:f.name||"imagen.png",size:f.size,img:r.img,url:r.url})}catch(e){bad++}
@@ -335,15 +403,291 @@ async function add(files){
 }
 $("file").onchange=function(){add(this.files);this.value=""};
 var drop=$("drop");
-["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){e.preventDefault();drop.classList.add("over")})});
+function fuera(){return window.vista&&window.vista!=="img"}
+["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add("over")})});
 addEventListener("dragleave",function(e){if(!e.relatedTarget)drop.classList.remove("over")});
-addEventListener("drop",function(e){e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
-addEventListener("paste",function(e){if(e.clipboardData.files.length)add(e.clipboardData.files)});
+addEventListener("drop",function(e){if(fuera())return;e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("paste",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});
 document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){
   fmt=b.dataset.f;document.querySelectorAll("[data-f]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});render();
 }});
 $("q").oninput=function(){$("qv").textContent=this.value};
 $("q").onchange=render;
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById("p-"+i)};
+var modo="crear",hoja="a4",fmt="jpeg",fotos=[],pdfs=[],turno=0,cola=Promise.resolve(),lib=null;
+function say(t){$("msg").textContent=t}
+function size(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function el(tag,txt){var e=document.createElement(tag);if(txt)e.textContent=txt;return e}
+function boton(txt,fn,label){var b=el("button",txt);b.type="button";b.onclick=fn;if(label){b.className="sq";b.setAttribute("aria-label",label);b.title=label}return b}
+function sinExt(n){return n.replace(/\.[^.]*$/,"")}
+function pulsa(attr,v){document.querySelectorAll("["+attr+"]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute(attr)===v)})}
+function save(name,blob){
+  var a=el("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);
+}
+
+// ---------- Cambiar entre "Fotos a PDF" y "PDF a fotos" ----------
+function cambia(m){
+  modo=m;pulsa("data-m",m);say("");
+  $("ocrear").hidden=m!=="crear";$("osacar").hidden=m!=="sacar";
+  pinta();
+}
+function pinta(){modo==="crear"?pintaFotos():pintaPaginas()}
+
+// ---------- Fotos a PDF ----------
+function pintaFotos(){
+  $("list").textContent="";
+  fotos.forEach(function(f,i){
+    var li=el("li"),im=new Image(),d=el("div");
+    im.src=f.url;im.alt="";d.append(el("b",f.name),el("small","Página "+(i+1)));
+    function mueve(a){return function(){
+      fotos.splice(i,1);fotos.splice(i+a,0,f);pintaFotos();
+      var bs=$("list").children[i+a].querySelectorAll("button"),b=bs[a<0?0:1];(b.disabled?bs[a<0?1:0]:b).focus();
+    }}
+    var up=boton("↑",mueve(-1),"Subir "+f.name),dn=boton("↓",mueve(1),"Bajar "+f.name);
+    up.disabled=!i;dn.disabled=i===fotos.length-1;
+    li.append(im,d,up,dn,boton("✕",function(){URL.revokeObjectURL(f.url);fotos.splice(i,1);pintaFotos()},"Quitar "+f.name));
+    if(f.vista)li.style.animation="none";f.vista=true;
+    $("list").append(li);
+  });
+  $("all").hidden=$("clear").hidden=!fotos.length;
+  $("all").textContent="Descargar PDF"+(fotos.length>1?" ("+fotos.length+" páginas)":"");
+}
+function abreFoto(file){
+  return new Promise(function(ok,ko){
+    var u=URL.createObjectURL(file),i=new Image();
+    i.onload=function(){i.naturalWidth?ok({name:file.name||"foto.png",url:u,w:i.naturalWidth,h:i.naturalHeight}):ko()};
+    i.onerror=function(){URL.revokeObjectURL(u);ko()};i.src=u;
+  });
+}
+// Pasa la foto a JPG con fondo blanco. En A4 se reduce a 300 ppp, que es calidad de imprenta.
+async function aJpg(f){
+  var i=new Image();i.src=f.url;await i.decode();
+  var max=hoja==="a4"?3508:8000,k=Math.min(1,max/Math.max(f.w,f.h)),c=el("canvas");
+  c.width=Math.max(1,Math.round(f.w*k));c.height=Math.max(1,Math.round(f.h*k));
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+  var b=await new Promise(function(r){c.toBlob(r,"image/jpeg",.88)});
+  if(!b)throw Error("jpg");
+  var r={w:c.width,h:c.height,d:new Uint8Array(await b.arrayBuffer())};c.width=c.height=0;return r;
+}
+async function creaPdf(lista,avisa){
+  var enc=new TextEncoder(),parts=[],len=0,at=[],n=lista.length;
+  function add(v){var u=typeof v==="string"?enc.encode(v):v;parts.push(u);len+=u.length}
+  function obj(){at.push(len);add(at.length+" 0 obj\n");for(var v of arguments)add(v);add("\nendobj\n")}
+  add("%PDF-1.4\n");add(new Uint8Array([37,226,227,207,211,10]));
+  obj("<</Type/Catalog/Pages 2 0 R>>");
+  obj("<</Type/Pages/Kids["+lista.map(function(_,i){return 3+i*3+" 0 R"}).join(" ")+"]/Count "+n+">>");
+  for(var i=0;i<n;i++){
+    avisa(i+1);
+    var j=await aJpg(lista[i]),W=j.w*.75,H=j.h*.75,w=W,h=H,X=0,Y=0,o=3+i*3;
+    if(hoja==="a4"){
+      var ancha=j.w>j.h,m=24;W=ancha?841.89:595.28;H=ancha?595.28:841.89;
+      var k=Math.min((W-2*m)/j.w,(H-2*m)/j.h);w=j.w*k;h=j.h*k;X=(W-w)/2;Y=(H-h)/2;
+    }
+    var dib="q "+[w,0,0,h,X,Y].map(function(v){return v.toFixed(2)}).join(" ")+" cm /I Do Q";
+    obj("<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+W.toFixed(2)+" "+H.toFixed(2)+"]/Resources<</XObject<</I "+(o+1)+" 0 R>>>>/Contents "+(o+2)+" 0 R>>");
+    obj("<</Type/XObject/Subtype/Image/Width "+j.w+"/Height "+j.h+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+j.d.length+">>\nstream\n",j.d,"\nendstream");
+    obj("<</Length "+dib.length+">>\nstream\n"+dib+"\nendstream");
+  }
+  var xref=len;
+  add("xref\n0 "+(at.length+1)+"\n0000000000 65535 f \n"+at.map(function(p){return String(p).padStart(10,"0")+" 00000 n \n"}).join("")+"trailer\n<</Size "+(at.length+1)+"/Root 1 0 R>>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+async function descargaPdf(){
+  var lista=fotos.slice();$("all").disabled=true;
+  try{
+    var b=await creaPdf(lista,function(i){say("Creando página "+i+" de "+lista.length+"…")});
+    save(lista.length===1?sinExt(lista[0].name)+".pdf":"fotos.pdf",b);say("PDF listo ("+size(b.size)+").");
+  }catch(e){say("No se ha podido crear el PDF. Prueba con menos fotos o con fotos más pequeñas.")}
+  $("all").disabled=false;
+}
+
+// ---------- PDF a fotos ----------
+// Usa PDF.js (de Mozilla), guardado en esta misma web. Solo se carga cuando sueltas un PDF.
+function pdfjs(){
+  if(!lib)lib=import("./vendor/pdfjs/pdf.min.js").then(function(m){m.GlobalWorkerOptions.workerSrc=new URL("vendor/pdfjs/pdf.worker.min.js",document.baseURI).href;return m},function(e){lib=null;throw e});
+  return lib;
+}
+function paginas(){return pdfs.reduce(function(a,p){return a.concat(p.pags)},[])}
+function fila(g){
+  var li=el("li"),im=new Image(),d=el("div");im.src=g.url;im.alt="";
+  d.append(el("b",g.name),el("small",size(g.blob.size)));
+  li.append(im,d,boton("Descargar",function(){save(g.name,g.blob)}));$("list").append(li);
+}
+function pideClave(p,mal){
+  var li=el("li"),d=el("div"),f=el("form"),i=el("input"),b=el("button","Abrir");
+  i.type="password";i.placeholder=mal?"Contraseña incorrecta, prueba otra":"Contraseña del PDF";i.setAttribute("aria-label",i.placeholder);i.autocomplete="off";
+  f.append(i,b);d.append(el("b",p.name),f);li.append(d);$("list").append(li);
+  f.onsubmit=function(e){e.preventDefault();if(!i.value)return;p.clave=i.value;p.pide=0;li.remove();encola(p)};
+}
+function botones(){
+  if(modo!=="sacar")return;
+  var g=paginas(),listo=pdfs.every(function(p){return p.fin||p.pide});
+  $("all").hidden=!listo||g.length<2;$("all").textContent="Descargar todas (ZIP)";$("clear").hidden=!pdfs.length;
+}
+function pintaPaginas(){
+  $("list").textContent="";paginas().forEach(fila);
+  pdfs.forEach(function(p){if(p.pide)pideClave(p,p.pide===2)});botones();
+}
+function encola(p){var t=turno;cola=cola.then(function(){return t===turno?convierte(p,t):null})}
+async function convierte(p,t){
+  function di(x){if(t===turno&&modo==="sacar")say(x)}
+  var tarea=null;
+  p.fin=false;di("Abriendo "+p.name+"…");
+  try{
+    var L=await pdfjs(),base=new URL("vendor/pdfjs/",document.baseURI).href;
+    tarea=L.getDocument({data:new Uint8Array(await p.file.arrayBuffer()),password:p.clave,cMapUrl:base+"cmaps/",standardFontDataUrl:base+"standard_fonts/",wasmUrl:base+"wasm/",iccUrl:base+"iccs/"});
+    var doc=await tarea.promise,n=doc.numPages,ext=fmt==="jpeg"?"jpg":"png";
+    for(var i=1;i<=n;i++){
+      if(t!==turno)break;
+      di("Página "+i+" de "+n+"…");
+      // 200 ppp: se lee bien y se puede imprimir. El tope evita que el móvil se quede sin memoria.
+      var pag=await doc.getPage(i),v=pag.getViewport({scale:1}),k=Math.min(200/72,Math.sqrt(16e6/(v.width*v.height)),8000/Math.max(v.width,v.height));
+      v=pag.getViewport({scale:k});
+      var c=el("canvas");c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
+      await pag.render({canvas:c,viewport:v}).promise;
+      var b=await new Promise(function(r){c.toBlob(r,"image/"+fmt,.9)});
+      c.width=c.height=0;pag.cleanup();
+      if(t!==turno)break;
+      if(!b)throw Error("imagen");
+      var g={name:sinExt(p.name)+(n>1?"-"+String(i).padStart(String(n).length,"0"):"")+"."+ext,blob:b,url:URL.createObjectURL(b)};
+      p.pags.push(g);if(modo==="sacar"){fila(g);$("clear").hidden=false}
+    }
+    p.fin=true;
+    if(t===turno){var q=paginas().length;di(q===1?"Lista.":q+" páginas listas.")}
+  }catch(e){
+    if(t!==turno)return;
+    if(e&&e.name==="PasswordException"){p.pide=p.clave?2:1;if(modo==="sacar")pideClave(p,p.pide===2);di("Este PDF tiene contraseña. Escríbela para abrirlo.")}
+    else if(!lib){pdfs.splice(pdfs.indexOf(p),1);di("No se ha podido cargar el lector de PDF. Revisa tu conexión y vuelve a soltarlo.")}
+    else if(p.pags.length){p.fin=true;di("Algunas páginas de "+p.name+" no se han podido convertir.")}
+    else{pdfs.splice(pdfs.indexOf(p),1);di("No se ha podido abrir "+p.name+". Puede que esté dañado o que no sea un PDF.")}
+  }finally{if(tarea)tarea.destroy();if(t===turno)botones()}
+}
+function suelta(p){p.pags.forEach(function(g){URL.revokeObjectURL(g.url)});p.pags=[]}
+// ZIP sin comprimir: las imágenes ya vienen comprimidas.
+var tabla=[];for(var n=0;n<256;n++){for(var r=n,k=0;k<8;k++)r=r&1?r>>>1^0xEDB88320:r>>>1;tabla[n]=r>>>0}
+function crc(u){var r=0xFFFFFFFF;for(var i=0;i<u.length;i++)r=tabla[(r^u[i])&255]^r>>>8;return(r^0xFFFFFFFF)>>>0}
+async function zip(lista){
+  var enc=new TextEncoder(),out=[],dir=[],pos=0,usados={};
+  function nums(a){var u=new Uint8Array(a.reduce(function(s,x){return s+x[0]},0)),d=new DataView(u.buffer),o=0;a.forEach(function(x){x[0]===2?d.setUint16(o,x[1],true):d.setUint32(o,x[1],true);o+=x[0]});return u}
+  var f=new Date(),hora=f.getHours()<<11|f.getMinutes()<<5|f.getSeconds()>>1,dia=(f.getFullYear()-1980)<<9|(f.getMonth()+1)<<5|f.getDate();
+  for(var g of lista){
+    var nom=g.name,x=2;while(usados[nom])nom=g.name.replace(/(\.[^.]*)$/," ("+x+++")$1");usados[nom]=1;
+    var nb=enc.encode(nom),s=g.blob.size,c=crc(new Uint8Array(await g.blob.arrayBuffer()));
+    var com=[[2,0x800],[2,0],[2,hora],[2,dia],[4,c],[4,s],[4,s],[2,nb.length],[2,0]];
+    out.push(nums([[4,0x04034b50],[2,20]].concat(com)),nb,g.blob);
+    dir.push(nums([[4,0x02014b50],[2,20],[2,20]].concat(com,[[2,0],[2,0],[2,0],[4,0],[4,pos]])),nb);
+    pos+=30+nb.length+s;
+  }
+  var tam=dir.reduce(function(s,u){return s+u.length},0);
+  return new Blob(out.concat(dir,[nums([[4,0x06054b50],[2,0],[2,0],[2,lista.length],[2,lista.length],[4,tam],[4,pos],[2,0]])]),{type:"application/zip"});
+}
+async function descargaZip(){
+  $("all").disabled=true;say("Preparando el ZIP…");
+  try{save((pdfs.length===1?sinExt(pdfs[0].name):"paginas")+".zip",await zip(paginas()));say("ZIP listo.")}
+  catch(e){say("No se ha podido crear el ZIP. Descarga las páginas una a una.")}
+  $("all").disabled=false;
+}
+
+// ---------- Soltar, elegir o pegar archivos ----------
+function esPdf(f){return f.type==="application/pdf"||/\.pdf$/i.test(f.name)}
+async function add(files){
+  files=Array.from(files);if(!files.length)return;
+  var ps=files.filter(esPdf);
+  // Si sueltas un PDF en "Fotos a PDF" (o al revés), cambia solo.
+  if(ps.length){
+    if(modo!=="sacar")cambia("sacar");
+    ps.forEach(function(f){var p={name:f.name,file:f,pags:[],fin:false,pide:0};pdfs.push(p);encola(p)});
+    botones();return;
+  }
+  var bad=0,nuevas=[];
+  for(var f of files){try{nuevas.push(await abreFoto(f))}catch(e){bad++}}
+  if(nuevas.length){fotos=fotos.concat(nuevas);if(modo!=="crear")cambia("crear");else{say("");pintaFotos()}}
+  if(bad)say(bad===1?"Un archivo no se ha podido abrir.":bad+" archivos no se han podido abrir.");
+}
+$("file").onchange=function(){add(this.files);this.value=""};
+var drop=$("drop");
+function fuera(){return window.vista!=="pdf"}
+window.aPdf=function(files){irA("pdf");add(files)};
+["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add("over")})});
+addEventListener("dragleave",function(e){if(!e.relatedTarget)drop.classList.remove("over")});
+addEventListener("drop",function(e){if(fuera())return;e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("paste",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){if(b.dataset.m!==modo)cambia(b.dataset.m)}});
+document.querySelectorAll("[data-h]").forEach(function(b){b.onclick=function(){hoja=b.dataset.h;pulsa("data-h",hoja)}});
+document.querySelectorAll("[data-pf]").forEach(function(b){b.onclick=function(){
+  if(b.dataset.pf===fmt)return;
+  fmt=b.dataset.pf;pulsa("data-pf",fmt);turno++;
+  pdfs.forEach(function(p){suelta(p);p.fin=false;if(!p.pide)encola(p)});pintaPaginas();
+}});
+$("all").onclick=function(){modo==="crear"?descargaPdf():descargaZip()};
+$("clear").onclick=function(){
+  if(modo==="crear"){fotos.forEach(function(f){URL.revokeObjectURL(f.url)});fotos=[]}
+  else{turno++;pdfs.forEach(suelta);pdfs=[]}
+  say("");pinta();
+};
+cambia("crear");
+})();
+</script>
+<script>
+(function(){
+var raiz=document.documentElement,nav=document.querySelector(".tipo"),pill=nav.querySelector(".pill"),as=Array.from(nav.querySelectorAll("a"));
+var orden=["img","pdf","open"],titulo={img:"coolventor",pdf:"PDF · coolventor",open:"Código abierto · coolventor"};
+var quieto=matchMedia("(prefers-reduced-motion:reduce)");
+function lados(n){var a=as[n],w=pill.offsetWidth;return[a.offsetLeft+1.5,w-a.offsetLeft-a.offsetWidth-1.5]}
+function corte(l,r,y){return"inset("+y+"px "+r+"px "+y+"px "+l+"px round 999px)"}
+function coloca(){var p=lados(orden.indexOf(window.vista));pill.style.clipPath=corte(Math.max(0,p[0]-1.5),Math.max(0,p[1]-1.5),0)}
+function pon(v){
+  window.vista=v;raiz.dataset.v=v;document.title=titulo[v];
+  as.forEach(function(a,i){if(orden[i]===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("[data-ir]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ir==="on")});
+}
+function cambia(v){
+  var de=orden.indexOf(window.vista),a=orden.indexOf(v);if(de===a)return;
+  var p=lados(de),q=lados(a),antes=getComputedStyle(pill).clipPath;
+  pon(v);coloca();scrollTo({top:0,behavior:"instant"});
+  if(quieto.matches||!pill.animate)return;
+  // La pastilla se estira como una gota hasta el sitio nuevo y rebota un poco al llegar.
+  var fin=pill.style.clipPath,dir=a>de?1:-1,pasa=dir>0?[q[0]+7,Math.max(0,q[1]-3)]:[Math.max(0,q[0]-3),q[1]+7];
+  pill.getAnimations().forEach(function(x){x.cancel()});
+  pill.animate([{clipPath:antes,easing:"cubic-bezier(.5,0,.3,1)"},{clipPath:corte(Math.min(p[0],q[0]),Math.min(p[1],q[1]),4),offset:.42,easing:"cubic-bezier(.4,0,.2,1)"},{clipPath:corte(pasa[0],pasa[1],0),offset:.78,easing:"ease-out"},{clipPath:fin}],{duration:620});
+  document.querySelectorAll('[data-vista="'+v+'"]').forEach(function(m){Array.from(m.children).forEach(function(h,i){
+    h.animate([{opacity:0,transform:"translateX("+dir*46+"px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(i,5)*35,easing:"cubic-bezier(.2,.9,.3,1)",fill:"backwards"})})});
+}
+window.irA=function(v){
+  if(v===window.vista)return;
+  cambia(v);
+  try{history.pushState(null,"",as[orden.indexOf(v)].getAttribute("href"))}catch(e){}
+};
+function deUrl(){return location.hash==="#codigo-abierto"?"open":/\/pdf(\.html)?$/.test(location.pathname)?"pdf":"img"}
+as.forEach(function(a,i){a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();irA(orden[i])}});
+addEventListener("popstate",function(){cambia(deUrl())});
+addEventListener("resize",coloca);
+pon(deUrl());coloca();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(coloca);
+
+// ---------- Online, Offline y los códigos ----------
+var SRC="\u003c!DOCTYPE html>\n\u003c!-- Conversor de imágenes. Licencia MIT. Copyright (c) 2026 Marto. -->\n\u003chtml lang=\"es\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>coolventor\u003c/title>\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f10'/%3E%3Ccircle cx='35' cy='35' r='21' fill='%23d9d7d2'/%3E%3Ccircle cx='26' cy='26' r='20' fill='%230f0f10'/%3E%3C/svg%3E\">\n\u003cstyle>\n:root{color-scheme:dark;--bg:#0f0f10;--fg:#e8e6e3;--mute:#9a9894;--line:#34343a;--panel:#18181b;--m1:#1a1a1e;--m2:#202025;--m3:#141417;--sky:#d9d7d2}\n:root[data-mode=day]{color-scheme:light;--bg:#efede8;--fg:#161616;--mute:#5f5d59;--line:#cfccc5;--panel:#e5e2dc;--m1:#e0ddd6;--m2:#d5d2ca;--m3:#c9c6be;--sky:#b9b5ac}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{background:var(--bg)}\nbody{position:relative;color:var(--fg);transition:color .3s;font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nbutton,select,input{font:inherit;color:inherit}\nbutton{cursor:pointer;border:1.5px solid var(--fg);background:var(--bg);border-radius:999px;padding:8px 20px;transition:background .15s,color .15s,transform .1s}\nbutton:hover,button[aria-pressed=true],button.solid{background:var(--fg);color:var(--bg)}\nbutton:active{transform:scale(.97)}\n:focus-visible{outline:2px solid var(--fg);outline-offset:3px}\n.wrap{max-width:640px;margin:0 auto;padding:0 20px}\n .scene{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:-1;pointer-events:none;overflow:hidden}\n.scene svg{position:absolute;left:0;bottom:0;width:100%;height:42%}\n.orb{position:absolute;top:9%;right:13%;width:54px;height:54px;border-radius:50%;background:var(--sky);opacity:.55;animation:float 9s ease-in-out infinite alternate}\n.orb::after{content:\"\";position:absolute;inset:-6px 8px 10px -8px;border-radius:50%;background:var(--bg);transition:transform .4s}\n[data-mode=day] .orb::after{transform:scale(0)}\n.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--sky);animation:twinkle 4s ease-in-out infinite alternate}\n[data-mode=day] .stars{display:none}\n#mode{position:absolute;top:14px;right:14px;padding:6px 14px;font-size:.85rem;background:var(--bg)}\n#mode:hover{background:var(--fg)}\n@keyframes float{to{transform:translateY(10px)}}\n@keyframes twinkle{from{opacity:.1}to{opacity:.6}}\n.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}\n.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}\n.modes button{white-space:nowrap;padding:8px 18px}\n.drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}\n.drop:hover,.drop.over,.drop:focus-within{border-color:var(--fg)}\n.drop.over{transform:scale(1.02)}\n.drop strong{display:block;font-size:1.35rem}\n.drop span{color:var(--mute);font-size:.9rem}\n.file{position:absolute;opacity:0;width:1px;height:1px}\n.opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}\n.to{flex-basis:100%;text-align:center}\n#q{accent-color:var(--fg);width:130px}\n#qbox{display:flex;align-items:center;gap:8px;font-size:.9rem}\nul{list-style:none}\nli{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;animation:in .2s ease-out}\nli img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}\nli div{flex:1;min-width:0}\nli b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}\nli small{color:var(--mute)}\n.msg{text-align:center;font-size:.9rem;min-height:1.5em}\n.all{align-self:center}\n@media (max-width:520px){.hero{padding-top:132px}}\n.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}\n.links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;color:var(--fg);background:var(--bg);text-decoration:none;transition:background .15s,color .15s,transform .1s}\n.links a:hover{background:var(--fg);color:var(--bg)}\n.links a:active{transform:scale(.97)}\n[hidden]{display:none!important}\n@keyframes in{from{opacity:0;transform:translateY(6px)}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"scene\" aria-hidden=\"true\">\n  \u003cdiv class=\"stars\">\u003ci style=\"left:8%;top:14%\">\u003c/i>\u003ci style=\"left:19%;top:31%;animation-delay:1s\">\u003c/i>\u003ci style=\"left:27%;top:8%;animation-delay:2s\">\u003c/i>\u003ci style=\"left:66%;top:19%;animation-delay:.5s\">\u003c/i>\u003ci style=\"left:74%;top:7%;animation-delay:2.5s\">\u003c/i>\u003ci style=\"left:92%;top:33%;animation-delay:1.5s\">\u003c/i>\u003ci style=\"left:44%;top:5%;animation-delay:3s\">\u003c/i>\u003c/div>\n  \u003cdiv class=\"orb\">\u003c/div>\n  \u003csvg viewBox=\"0 0 1200 300\" preserveAspectRatio=\"none\">\n    \u003cpath fill=\"var(--m1)\" d=\"M0 190L170 80L300 170L470 40L640 180L800 90L960 175L1090 100L1200 160V300H0Z\"/>\n    \u003cpath fill=\"var(--m2)\" d=\"M0 240L140 170L330 245L520 150L720 250L930 165L1200 250V300H0Z\"/>\n    \u003cpath fill=\"var(--m3)\" d=\"M0 275C200 230 380 295 600 270S1000 235 1200 275V300H0Z\"/>\n  \u003c/svg>\n\u003c/div>\n\u003cbutton type=\"button\" id=\"mode\">\u003c/button>\n\u003cmain class=\"wrap hero\">\n  \u003clabel id=\"drop\" class=\"drop\">\n    \u003cinput id=\"file\" class=\"file\" type=\"file\" accept=\"image/*\" multiple>\n    \u003cstrong>Suelta tus imágenes aquí\u003c/strong>\n    \u003cspan>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.\u003c/span>\n  \u003c/label>\n  \u003cdiv class=\"opts\">\n    \u003cspan class=\"to\">Convertir a\u003c/span>\n    \u003cbutton type=\"button\" data-f=\"jpeg\" aria-pressed=\"true\">JPG\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"png\" aria-pressed=\"false\">PNG\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"webp\" aria-pressed=\"false\">WebP\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"pdf\" aria-pressed=\"false\">PDF\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"gif\" aria-pressed=\"false\">GIF\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"ico\" aria-pressed=\"false\">ICO\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"bmp\" aria-pressed=\"false\">BMP\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"tiff\" aria-pressed=\"false\">TIFF\u003c/button>\n    \u003clabel id=\"qbox\">Calidad \u003cinput id=\"q\" type=\"range\" min=\"40\" max=\"100\" value=\"90\"> \u003coutput id=\"qv\">90\u003c/output>\u003c/label>\n  \u003c/div>\n  \u003cp id=\"msg\" class=\"msg\" role=\"status\">\u003c/p>\n  \u003cul id=\"list\">\u003c/ul>\n  \u003cbutton type=\"button\" id=\"all\" class=\"solid all\" hidden>Descargar todas\u003c/button>\n  \u003cdiv class=\"links\">\n    \u003ca id=\"gh\" href=\"https://github.com/AlvaroMartinezCarrasco2006\" target=\"_blank\" rel=\"noopener\">\u003csvg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\">\u003cpath d=\"M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943\">\u003c/path>\u003c/svg>Mi GitHub\u003c/a>\n    \u003ca id=\"kofi\" href=\"https://ko-fi.com/coolventor\" target=\"_blank\" rel=\"noopener\">\u003csvg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2\"/>\u003c/svg>Invítame a un café (Donación)\u003c/a>\n  \u003c/div>\n\u003c/main>\n\u003cscript>\n(function(){\nvar $=function(i){return document.getElementById(i)};\nvar items=[],fmt=\"jpeg\",run=0,saver=null;\nif(window.claude&&claude.use)claude.use(\"downloads\").then(function(d){saver=d});\nfunction say(t){$(\"msg\").textContent=t}\nfunction mode(m){document.documentElement.dataset.mode=m;var d=m===\"day\";$(\"mode\").innerHTML=(d?\"☾\":\"☀\")+\"\u003cspan> Modo \"+(d?\"noche\":\"día\")+\"\u003c/span>\";$(\"mode\").setAttribute(\"aria-label\",d?\"Modo noche\":\"Modo día\")}\nvar saved=\"night\";try{saved=localStorage.getItem(\"mode\")||saved}catch(e){}\nmode(saved);\n$(\"mode\").onclick=function(){var m=document.documentElement.dataset.mode===\"day\"?\"night\":\"day\";mode(m);try{localStorage.setItem(\"mode\",m)}catch(e){}};\nfunction size(n){return n>1048576?(n/1048576).toFixed(1)+\" MB\":Math.max(1,Math.round(n/1024))+\" KB\"}\nasync function save(name,blob){\n  if(saver){try{await saver.save({filename:name,data:blob});return true}catch(e){say(e&&e.code===\"rejected_extension\"?\"Aquí dentro no se puede descargar este formato. Sí funciona con la página descargada (abajo, en Código abierto).\":\"No se ha descargado. Vuelve a pulsar Descargar.\");return false}}\n  var a=document.createElement(\"a\");a.href=URL.createObjectURL(blob);a.download=name;\n  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);return true;\n}\nwindow.guardar=save;\nfunction decode(file){\n  return new Promise(function(ok,ko){\n    var u=URL.createObjectURL(file),i=new Image();\n    i.onload=function(){ok({img:i,url:u})};i.onerror=function(){URL.revokeObjectURL(u);ko()};i.src=u;\n  });\n}\n// ---------- Formatos que el navegador no sabe guardar solo ----------\nfunction bytes(n){var u=new Uint8Array(n),d=new DataView(u.buffer);return{u:u,w:function(o,v){d.setUint16(o,v,true)},l:function(o,v){d.setUint32(o,v,true)}}}\nfunction bmp(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,row=(W*3+3)&~3,f=bytes(54+row*H);\n  f.u.set([66,77]);f.l(2,f.u.length);f.l(10,54);f.l(14,40);f.l(18,W);f.l(22,H);f.w(26,1);f.w(28,24);f.l(34,row*H);\n  for(var y=0;y\u003cH;y++)for(var i=0;i\u003cW;i++){var s=(y*W+i)*4,d=54+(H-1-y)*row+i*3;f.u[d]=p[s+2];f.u[d+1]=p[s+1];f.u[d+2]=p[s]}\n  return new Blob([f.u],{type:\"image/bmp\"});\n}\nfunction tiff(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,n=11,extra=8+2+n*12+4,data=extra+8,f=bytes(data+p.length);\n  f.u.set([73,73,42,0]);f.l(4,8);f.w(8,n);\n  [[256,4,1,W],[257,4,1,H],[258,3,4,extra],[259,3,1,1],[262,3,1,2],[273,4,1,data],[277,3,1,4],[278,4,1,H],[279,4,1,p.length],[284,3,1,1],[338,3,1,2]].forEach(function(t,k){\n    var o=10+k*12;f.w(o,t[0]);f.w(o+2,t[1]);f.l(o+4,t[2]);f.l(o+8,t[3])});\n  for(var k=0;k\u003c4;k++)f.w(extra+k*2,8);\n  f.u.set(p,data);return new Blob([f.u],{type:\"image/tiff\"});\n}\nasync function ico(c){\n  var side=Math.min(256,Math.max(c.width,c.height)),k=side/Math.max(c.width,c.height),s=document.createElement(\"canvas\");\n  s.width=s.height=side;var w=c.width*k,h=c.height*k;s.getContext(\"2d\").drawImage(c,(side-w)/2,(side-h)/2,w,h);\n  var png=new Uint8Array(await (await new Promise(function(r){s.toBlob(r,\"image/png\")})).arrayBuffer()),f=bytes(22);\n  f.w(2,1);f.w(4,1);f.u[6]=f.u[7]=side%256;f.w(10,1);f.w(12,32);f.l(14,png.length);f.l(18,22);\n  return new Blob([f.u,png],{type:\"image/x-icon\"});\n}\nasync function pdf(c,q){\n  var jpg=new Uint8Array(await (await new Promise(function(r){c.toBlob(r,\"image/jpeg\",q)})).arrayBuffer());\n  var W=c.width*.75,H=c.height*.75,parts=[],len=0,at=[],enc=new TextEncoder();\n  function add(v){var u=typeof v===\"string\"?enc.encode(v):v;parts.push(u);len+=u.length}\n  function obj(body){at.push(len);add(at.length+\" 0 obj\\n\");body();add(\"\\nendobj\\n\")}\n  var draw=\"q \"+W+\" 0 0 \"+H+\" 0 0 cm /I Do Q\";\n  add(\"%PDF-1.4\\n\");\n  obj(function(){add(\"\u003c\u003c/Type/Catalog/Pages 2 0 R>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/Pages/Kids[3 0 R]/Count 1>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/Page/Parent 2 0 R/MediaBox[0 0 \"+W+\" \"+H+\"]/Resources\u003c\u003c/XObject\u003c\u003c/I 4 0 R>>>>/Contents 5 0 R>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/XObject/Subtype/Image/Width \"+c.width+\"/Height \"+c.height+\"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length \"+jpg.length+\">>\\nstream\\n\");add(jpg);add(\"\\nendstream\")});\n  obj(function(){add(\"\u003c\u003c/Length \"+draw.length+\">>\\nstream\\n\"+draw+\"\\nendstream\")});\n  var xref=len;\n  add(\"xref\\n0 6\\n0000000000 65535 f \\n\"+at.map(function(o){return String(o).padStart(10,\"0\")+\" 00000 n \\n\"}).join(\"\")+\"trailer\\n\u003c\u003c/Size 6/Root 1 0 R>>\\nstartxref\\n\"+xref+\"\\n%%EOF\");\n  return new Blob(parts,{type:\"application/pdf\"});\n}\n// GIF: como mucho 255 colores (se eligen los que mejor representan la imagen) más la transparencia.\nfunction palette(p){\n  var count=new Map();\n  for(var i=0;i\u003cp.length;i+=4){if(p[i+3]\u003c128)continue;var k=(p[i]>>3)\u003c\u003c10|(p[i+1]>>3)\u003c\u003c5|p[i+2]>>3;count.set(k,(count.get(k)||0)+1)}\n  var boxes=[Array.from(count,function(e){return[e[0]>>10,e[0]>>5&31,e[0]&31,e[1],e[0]]})];\n  if(!boxes[0].length)boxes=[[[0,0,0,1,0]]];\n  function spread(b){var best=[0,0];for(var ch=0;ch\u003c3;ch++){var lo=31,hi=0;for(var e of b){lo=Math.min(lo,e[ch]);hi=Math.max(hi,e[ch])}if(hi-lo>best[0])best=[hi-lo,ch]}return best}\n  var info=[spread(boxes[0])];\n  while(boxes.length\u003c255){\n    var m=0;for(var j=1;j\u003cboxes.length;j++)if(info[j][0]>info[m][0])m=j;\n    if(!info[m][0])break;\n    var ch=info[m][1],b=boxes[m].sort(function(a,z){return a[ch]-z[ch]}),total=b.reduce(function(s,e){return s+e[3]},0),acc=0,cut=0;\n    while(cut\u003cb.length-1&&acc\u003ctotal/2)acc+=b[cut++][3];\n    boxes[m]=b.slice(0,cut);boxes.push(b.slice(cut));info[m]=spread(boxes[m]);info.push(spread(boxes[boxes.length-1]));\n  }\n  var colors=new Uint8Array(768),index=new Uint8Array(32768);\n  boxes.forEach(function(b,n){var t=b.reduce(function(s,e){return s+e[3]},0);\n    for(var ch=0;ch\u003c3;ch++)colors[n*3+ch]=Math.round(b.reduce(function(s,e){return s+e[ch]*e[3]},0)/t*255/31);\n    for(var e of b)index[e[4]]=n});\n  return{colors:colors,index:index};\n}\nfunction gif(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,pal=palette(p),out=[],block=[],bits=0,nb=0,size=9,next=258,dict=new Map();\n  function flush(){if(block.length){out.push(new Uint8Array([block.length].concat(block)));block=[]}}\n  function emit(code){bits|=code\u003c\u003cnb;nb+=size;while(nb>=8){block.push(bits&255);bits>>>=8;nb-=8;if(block.length===255)flush()}}\n  function px(i){var s=i*4;return p[s+3]\u003c128?255:pal.index[(p[s]>>3)\u003c\u003c10|(p[s+1]>>3)\u003c\u003c5|p[s+2]>>3]}\n  var head=bytes(13);head.u.set([71,73,70,56,57,97]);head.w(6,W);head.w(8,H);head.u[10]=0xf7;\n  var img=bytes(19);img.u.set([33,249,4,1,0,0,255,0,44]);img.w(13,W);img.w(15,H);img.u[18]=8;\n  emit(256);var cur=px(0);\n  for(var i=1;i\u003cW*H;i++){\n    var v=px(i),key=cur*256+v,found=dict.get(key);\n    if(found!==undefined){cur=found;continue}\n    emit(cur);\n    if(next\u003c4096){if(next===(1\u003c\u003csize))size++;dict.set(key,next++)}else{emit(256);dict.clear();size=9;next=258}\n    cur=v;\n  }\n  emit(cur);if(next===(1\u003c\u003csize)&&size\u003c12)size++;emit(257);if(nb)block.push(bits&255);flush();\n  return new Blob([head.u,pal.colors,img.u].concat(out,[new Uint8Array([0,59])]),{type:\"image/gif\"});\n}\nasync function convert(it){\n  var c=document.createElement(\"canvas\");c.width=it.img.naturalWidth;c.height=it.img.naturalHeight;\n  var x=c.getContext(\"2d\");\n  if(fmt===\"jpeg\"||fmt===\"bmp\"||fmt===\"pdf\"){x.fillStyle=\"#fff\";x.fillRect(0,0,c.width,c.height)}\n  x.drawImage(it.img,0,0);\n  if(fmt===\"bmp\")return bmp(c,x);\n  if(fmt===\"tiff\")return tiff(c,x);\n  if(fmt===\"gif\"){await new Promise(function(r){setTimeout(r,20)});return gif(c,x)}\n  if(fmt===\"ico\")return ico(c);\n  if(fmt===\"pdf\")return pdf(c,$(\"q\").value/100);\n  var b=await new Promise(function(r){c.toBlob(r,\"image/\"+fmt,$(\"q\").value/100)});\n  return b&&b.type===\"image/\"+fmt?b:null;\n}\nasync function render(){\n  var mine=++run,ext=fmt===\"jpeg\"?\"jpg\":fmt,done=[];\n  $(\"qbox\").hidden=fmt!==\"jpeg\"&&fmt!==\"webp\"&&fmt!==\"pdf\";$(\"list\").textContent=\"\";$(\"all\").hidden=true;\n  if(items.length)say(\"Convirtiendo…\");\n  for(var it of items){\n    var blob=await convert(it);\n    if(mine!==run)return;\n    if(!blob){say(\"Este navegador no puede crear \"+ext.toUpperCase()+\" con esa imagen. Prueba otro formato.\");continue}\n    it.out={name:it.name.replace(/\\.[^.]*$/,\"\")+\".\"+ext,blob:blob};done.push(it.out);\n    var li=document.createElement(\"li\"),im=new Image(),d=document.createElement(\"div\"),b=document.createElement(\"b\"),s=document.createElement(\"small\"),bt=document.createElement(\"button\");\n    im.src=it.url;im.alt=\"\";b.textContent=it.out.name;s.textContent=size(it.size)+\" → \"+size(blob.size);\n    bt.type=\"button\";bt.textContent=\"Descargar\";bt.onclick=save.bind(null,it.out.name,blob);\n    d.append(b,s);li.append(im,d,bt);$(\"list\").append(li);\n  }\n  if(done.length===items.length&&items.length)say(done.length===1?\"Lista.\":done.length+\" imágenes listas.\");\n  $(\"all\").hidden=done.length\u003c2;\n  $(\"all\").onclick=async function(){for(var o of done){if(!await save(o.name,o.blob))break;await new Promise(function(r){setTimeout(r,300)})}};\n}\nasync function add(files){\n  files=Array.from(files);\n  if(window.aPdf&&files.length&&files.every(function(f){return /\\.pdf$/i.test(f.name)})){window.aPdf(files);return}\n  var bad=0;\n  for(var f of Array.from(files)){\n    try{var r=await decode(f);items.push({name:f.name||\"imagen.png\",size:f.size,img:r.img,url:r.url})}catch(e){bad++}\n  }\n  await render();\n  if(bad)say(bad===1?\"Un archivo no se ha podido abrir como imagen.\":bad+\" archivos no se han podido abrir como imagen.\");\n}\n$(\"file\").onchange=function(){add(this.files);this.value=\"\"};\nvar drop=$(\"drop\");\nfunction fuera(){return window.vista&&window.vista!==\"img\"}\n[\"dragenter\",\"dragover\"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add(\"over\")})});\naddEventListener(\"dragleave\",function(e){if(!e.relatedTarget)drop.classList.remove(\"over\")});\naddEventListener(\"drop\",function(e){if(fuera())return;e.preventDefault();drop.classList.remove(\"over\");add(e.dataTransfer.files)});\naddEventListener(\"paste\",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});\ndocument.querySelectorAll(\"[data-f]\").forEach(function(b){b.onclick=function(){\n  fmt=b.dataset.f;document.querySelectorAll(\"[data-f]\").forEach(function(o){o.setAttribute(\"aria-pressed\",o===b)});render();\n}});\n$(\"q\").oninput=function(){$(\"qv\").textContent=this.value};\n$(\"q\").onchange=render;\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n",PY={img:"# CONVERSOR DE IMÁGENES de Marto (licencia MIT, Copyright (c) 2026 Marto)\n#\n#   NO TIENES QUE CAMBIAR NADA DE ESTE CÓDIGO.\n#\n#   1. Guarda este archivo en una carpeta.\n#   2. Mete tus fotos en esa misma carpeta.\n#   3. Haz doble clic aquí y escribe el número del formato.\n#\n#   Las fotos nuevas salen en la carpeta \"convertidas\". Las tuyas no se tocan.\n\nimport subprocess, sys\nfrom pathlib import Path\n\n# Si falta Pillow (la pieza que entiende de imágenes), se instala sola la primera vez.\ntry:\n    from PIL import Image, ImageOps\nexcept ImportError:\n    print(\"Preparando el conversor (solo la primera vez, necesita internet)...\")\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \"pillow\"])\n    from PIL import Image, ImageOps\n\n# Pregunta a qué formato quieres pasar tus fotos.\nFORMATOS = [\"jpg\", \"png\", \"webp\", \"pdf\", \"gif\", \"ico\", \"bmp\", \"tiff\"]\nprint(\"\\n¿A qué formato quieres convertir tus fotos?\\n\")\nfor numero, nombre in enumerate(FORMATOS, 1):\n    print(f\"   {numero} = {nombre.upper()}\")\nrespuesta = \"\"\nwhile respuesta not in [str(n) for n in range(1, len(FORMATOS) + 1)]:\n    respuesta = input(\"\\nEscribe un número y pulsa Intro: \").strip()\nformato = FORMATOS[int(respuesta) - 1]\n\n# Busca las fotos que hay en la misma carpeta que este archivo.\ncarpeta = Path(__file__).resolve().parent\nsalida = carpeta / \"convertidas\"\nfotos = [f for f in carpeta.iterdir()\n         if f.suffix.lower() in (\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\", \".bmp\", \".tif\", \".tiff\")]\nif not fotos:\n    print(\"\\nNo hay fotos. Mételas en esta carpeta:\", carpeta)\n\n# Convierte las fotos una a una.\nfor foto in fotos:\n    try:\n        salida.mkdir(exist_ok=True)\n        img = ImageOps.exif_transpose(Image.open(foto)).convert(\"RGBA\")  # abre y endereza\n\n        if formato in (\"jpg\", \"pdf\", \"bmp\"):     # estos no admiten transparencia: fondo blanco\n            blanco = Image.new(\"RGBA\", img.size, \"white\")\n            img = Image.alpha_composite(blanco, img).convert(\"RGB\")\n\n        opciones = {\"quality\": 90}\n        if formato == \"ico\":                     # un icono es cuadrado y pequeño\n            img.thumbnail((256, 256))\n            cuadrado = Image.new(\"RGBA\", (max(img.size), max(img.size)))\n            cuadrado.paste(img, ((cuadrado.width - img.width) // 2, (cuadrado.height - img.height) // 2))\n            img = cuadrado\n            opciones[\"sizes\"] = [img.size]\n\n        nueva, n = salida / f\"{foto.stem}.{formato}\", 2\n        while nueva.exists():                    # nunca borra una foto anterior\n            nueva, n = salida / f\"{foto.stem} ({n}).{formato}\", n + 1\n\n        img.save(nueva, **opciones)\n        print(\"Lista:\", nueva.name)\n    except Exception as error:\n        print(\"No se pudo con\", foto.name, \"->\", error)\n\ninput(\"\\nTerminado. Pulsa Intro para cerrar.\")\n\n# by Marto for people\n",pdf:"# CONVERSOR DE PDF de Marto (licencia MIT, Copyright (c) 2026 Marto)\n#\n#   NO TIENES QUE CAMBIAR NADA DE ESTE CÓDIGO.\n#\n#   1. Guarda este archivo en una carpeta.\n#   2. Mete tus fotos o tu PDF en esa misma carpeta.\n#   3. Haz doble clic aquí y escribe el número de lo que quieres hacer.\n#\n#   El resultado sale en la carpeta \"convertidas\". Tus archivos no se tocan.\n\nimport re, subprocess, sys\nfrom pathlib import Path\n\n# Si faltan las piezas que entienden de imágenes y de PDF, se instalan solas la primera vez.\ntry:\n    from PIL import Image, ImageOps\n    import pypdfium2\nexcept ImportError:\n    print(\"Preparando el conversor (solo la primera vez, necesita internet)...\")\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \"pillow\", \"pypdfium2\"])\n    from PIL import Image, ImageOps\n    import pypdfium2\n\n# Pregunta qué quieres hacer.\nprint(\"\\n¿Qué quieres hacer?\\n\")\nprint(\"   1 = Juntar mis fotos en un PDF\")\nprint(\"   2 = Sacar las páginas de un PDF como JPG\")\nprint(\"   3 = Sacar las páginas de un PDF como PNG\")\nopcion = \"\"\nwhile opcion not in (\"1\", \"2\", \"3\"):\n    opcion = input(\"\\nEscribe un número y pulsa Intro: \").strip()\n\ncarpeta = Path(__file__).resolve().parent\nsalida = carpeta / \"convertidas\"\n\n\n# Busca archivos en esta carpeta, ordenados por nombre (foto2 va antes que foto10).\ndef busca(*tipos):\n    archivos = [f for f in carpeta.iterdir() if f.suffix.lower() in tipos]\n    return sorted(archivos, key=lambda f: [(0, int(t), \"\") if t.isdecimal() else (1, 0, t)\n                                           for t in re.split(r\"(\\d+)\", f.name.lower()) if t])\n\n\n# Da un nombre que no exista todavía, para no borrar nunca nada anterior.\ndef libre(nombre, final=\"\"):\n    salida.mkdir(exist_ok=True)\n    nueva, n = salida / f\"{nombre}{final}\", 2\n    while nueva.exists():\n        nueva, n = salida / f\"{nombre} ({n}){final}\", n + 1\n    return nueva\n\n\n# Pone una foto derecha, con fondo blanco y centrada en una hoja A4.\ndef hoja(foto):\n    img = ImageOps.exif_transpose(Image.open(foto)).convert(\"RGBA\")\n    img = Image.alpha_composite(Image.new(\"RGBA\", img.size, \"white\"), img).convert(\"RGB\")\n    a4 = (1654, 2339) if img.height >= img.width else (2339, 1654)     # A4 a 200 puntos por pulgada\n    img = ImageOps.contain(img, (a4[0] - 130, a4[1] - 130))\n    pagina = Image.new(\"RGB\", a4, \"white\")\n    pagina.paste(img, ((a4[0] - img.width) // 2, (a4[1] - img.height) // 2))\n    return pagina\n\n\n# Abre un PDF y, si tiene contraseña, te la pide.\ndef abre(archivo):\n    clave = None\n    while True:\n        try:\n            return pypdfium2.PdfDocument(archivo, password=clave)\n        except pypdfium2.PdfiumError as error:\n            if \"password\" not in str(error).lower():\n                raise\n            clave = input(f\"\\n{archivo.name} tiene contraseña. Escríbela (o pulsa Intro para saltarlo): \")\n            if not clave:\n                raise RuntimeError(\"hace falta la contraseña\")\n\n\nif opcion == \"1\":\n    fotos = busca(\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\", \".bmp\", \".tif\", \".tiff\")\n    paginas = []\n    for foto in fotos:\n        try:\n            paginas.append(hoja(foto))\n            print(f\"Página {len(paginas)}:\", foto.name)\n        except Exception as error:\n            print(\"No se pudo con\", foto.name, \"->\", error)\n    if paginas:\n        nuevo = libre(\"fotos\", \".pdf\")\n        paginas[0].save(nuevo, save_all=True, append_images=paginas[1:], resolution=200, quality=90)\n        print(\"\\nListo:\", nuevo.name)\n    elif not fotos:\n        print(\"\\nNo hay fotos. Mételas en esta carpeta:\", carpeta)\nelse:\n    formato = \"jpg\" if opcion == \"2\" else \"png\"\n    pdfs = busca(\".pdf\")\n    if not pdfs:\n        print(\"\\nNo hay ningún PDF. Mételo en esta carpeta:\", carpeta)\n    for archivo in pdfs:\n        try:\n            documento = abre(archivo)\n            destino = libre(archivo.stem)                              # una carpeta para cada PDF\n            destino.mkdir()\n            total = len(documento)\n            for i in range(total):\n                img = documento[i].render(scale=200 / 72).to_pil().convert(\"RGB\")\n                img.save(destino / f\"{archivo.stem}-{i + 1:0{len(str(total))}d}.{formato}\", quality=90)\n                print(f\"{archivo.name}: página {i + 1} de {total}\")\n        except Exception as error:\n            print(\"No se pudo con\", archivo.name, \"->\", error)\n\ninput(\"\\nTerminado. Pulsa Intro para cerrar.\")\n\n# by Marto for people\n"},$=function(i){return document.getElementById(i)};
+$("pre").textContent=PY.img;$("prep").textContent=PY.pdf;$("pre2").textContent=SRC;
+document.querySelectorAll("[data-ir]").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("[data-ir]").forEach(function(o){o.setAttribute("aria-pressed",o.dataset.ir===b.dataset.ir)});
+  (b.dataset.ir==="on"?document.body:$("codigo")).scrollIntoView({behavior:quieto.matches?"auto":"smooth"});
+}});
+$("ver").onclick=function(){var s=$("shot");s.hidden=!s.hidden;this.setAttribute("aria-expanded",!s.hidden)};
+$("dl").onclick=function(){guardar("conversor-imagenes.html",new Blob([SRC],{type:"text/html"}))};
+$("dlpy").onclick=function(){guardar(vista==="pdf"?"conversor_pdf.py":"conversor.py",new Blob([PY[vista]],{type:"text/x-python"}))};
+function copiar(texto,pre,msg){
+  function dice(t){$(msg).textContent=t;setTimeout(function(){if($(msg).textContent===t)$(msg).textContent=""},6000)}
+  function aMano(){if(pre.parentNode.tagName==="DETAILS")pre.parentNode.open=true;var r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);dice("Código seleccionado. Pulsa Ctrl+C.")}
+  if(!navigator.clipboard)return aMano();
+  navigator.clipboard.writeText(texto).then(function(){dice("Copiado.")},aMano);
+}
+$("cp").onclick=function(){copiar(PY[vista],$(vista==="pdf"?"prep":"pre"),"cmsg")};
+$("cp2").onclick=function(){copiar(SRC,$("pre2"),"cmsg2")};
 })();
 </script>
 </body>

@@ -20,7 +20,7 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 - Varias imágenes a la vez: arrástralas, elígelas o pégalas con Ctrl+V.
 - Tus archivos **no salen de tu ordenador**: todo se hace en tu navegador.
 - Modo noche y modo día.
-- El conversor de imágenes funciona también sin internet.
+- Funciona también sin internet: hay un código de Python para imágenes y otro para PDF.
 
 ## Cómo usarlo
 
@@ -34,18 +34,18 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 2. Suelta tus fotos o tu PDF. La página sabe qué hacer con cada cosa.
 3. Pulsa **Descargar**.
 
-### Sin internet, con la página
+### Sin internet, con la página (solo imágenes)
 Descarga [`conversor-imagenes.html`](conversor-imagenes.html) (botón de descarga de GitHub) y ábrelo con doble clic. No hay que instalar nada.
 
 ### Sin internet, con Python
 No hace falta saber programar ni cambiar nada del código.
 
 1. Instala Python desde [python.org/downloads](https://www.python.org/downloads/).
-2. Crea una carpeta y guarda dentro [`conversor.py`](conversor.py).
-3. Mete tus fotos en esa misma carpeta.
-4. Haz doble clic en `conversor.py`, escribe el número del formato y pulsa Intro.
+2. Crea una carpeta y guarda dentro [`conversor.py`](conversor.py) para imágenes, o [`conversor_pdf.py`](conversor_pdf.py) para PDF.
+3. Mete tus fotos o tu PDF en esa misma carpeta.
+4. Haz doble clic en el archivo `.py`, escribe el número de lo que quieres y pulsa Intro.
 
-Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La primera vez necesita internet porque instala solo lo que le falta (Pillow). En Mac o Linux: `python3 conversor.py`.
+Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La primera vez necesita internet porque instala solo lo que le falta (Pillow y, para PDF, pypdfium2). En Mac o Linux: `python3 conversor.py` o `python3 conversor_pdf.py`.
 
 ## Cosas que conviene saber
 
@@ -63,11 +63,12 @@ Tus imágenes y tus PDF nunca se envían a ningún servidor. La web de coolvento
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La página de imágenes |
-| `pdf.html` | La página de PDF |
+| `index.html` | La web, con imágenes, PDF y código abierto |
+| `pdf.html` | La misma web, abierta directamente en PDF |
 | `vendor/pdfjs/` | [PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438, de Mozilla, que lee los PDF (licencia Apache 2.0) |
 | `conversor-imagenes.html` | La versión para usar sin internet |
-| `conversor.py` | El conversor en Python, explicado con comentarios |
+| `conversor.py` | El conversor de imágenes en Python, explicado con comentarios |
+| `conversor_pdf.py` | El conversor de PDF en Python, explicado con comentarios |
 | `LICENSE` | La licencia |
 
 ## Ayúdame a mejorarlo 🤝

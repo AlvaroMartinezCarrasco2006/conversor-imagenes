@@ -32,12 +32,12 @@ button:active{transform:scale(.97)}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}
 .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .modes button{white-space:nowrap;padding:8px 18px}
-#drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}
-#drop:hover,#drop.over,#drop:focus-within{border-color:var(--fg)}
-#drop.over{transform:scale(1.02)}
-#drop strong{display:block;font-size:1.35rem}
-#drop span{color:var(--mute);font-size:.9rem}
-#file{position:absolute;opacity:0;width:1px;height:1px}
+.drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--fg)}
+.drop.over{transform:scale(1.02)}
+.drop strong{display:block;font-size:1.35rem}
+.drop span{color:var(--mute);font-size:.9rem}
+.file{position:absolute;opacity:0;width:1px;height:1px}
 .opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .to{flex-basis:100%;text-align:center}
 #q{accent-color:var(--fg);width:130px}
@@ -48,8 +48,8 @@ li img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px soli
 li div{flex:1;min-width:0}
 li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 li small{color:var(--mute)}
-#msg{text-align:center;font-size:.9rem;min-height:1.5em}
-#all{align-self:center}
+.msg{text-align:center;font-size:.9rem;min-height:1.5em}
+.all{align-self:center}
 @media (max-width:520px){.hero{padding-top:132px}}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;color:var(--fg);background:var(--bg);text-decoration:none;transition:background .15s,color .15s,transform .1s}
@@ -72,8 +72,8 @@ li small{color:var(--mute)}
 </div>
 <button type="button" id="mode"></button>
 <main class="wrap hero">
-  <label id="drop">
-    <input id="file" type="file" accept="image/*" multiple>
+  <label id="drop" class="drop">
+    <input id="file" class="file" type="file" accept="image/*" multiple>
     <strong>Suelta tus imágenes aquí</strong>
     <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
   </label>
@@ -89,9 +89,9 @@ li small{color:var(--mute)}
     <button type="button" data-f="tiff" aria-pressed="false">TIFF</button>
     <label id="qbox">Calidad <input id="q" type="range" min="40" max="100" value="90"> <output id="qv">90</output></label>
   </div>
-  <p id="msg" role="status"></p>
+  <p id="msg" class="msg" role="status"></p>
   <ul id="list"></ul>
-  <button type="button" id="all" class="solid" hidden>Descargar todas</button>
+  <button type="button" id="all" class="solid all" hidden>Descargar todas</button>
   <div class="links">
     <a id="gh" href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
     <a id="kofi" href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
@@ -103,7 +103,7 @@ var $=function(i){return document.getElementById(i)};
 var items=[],fmt="jpeg",run=0,saver=null;
 if(window.claude&&claude.use)claude.use("downloads").then(function(d){saver=d});
 function say(t){$("msg").textContent=t}
-function mode(m){document.documentElement.dataset.mode=m;$("mode").textContent=m==="day"?"☾ Modo noche":"☀ Modo día"}
+function mode(m){document.documentElement.dataset.mode=m;var d=m==="day";$("mode").innerHTML=(d?"☾":"☀")+"<span> Modo "+(d?"noche":"día")+"</span>";$("mode").setAttribute("aria-label",d?"Modo noche":"Modo día")}
 var saved="night";try{saved=localStorage.getItem("mode")||saved}catch(e){}
 mode(saved);
 $("mode").onclick=function(){var m=document.documentElement.dataset.mode==="day"?"night":"day";mode(m);try{localStorage.setItem("mode",m)}catch(e){}};
@@ -230,6 +230,8 @@ async function render(){
   $("all").onclick=async function(){for(var o of done){if(!await save(o.name,o.blob))break;await new Promise(function(r){setTimeout(r,300)})}};
 }
 async function add(files){
+  files=Array.from(files);
+  if(window.aPdf&&files.length&&files.every(function(f){return /\.pdf$/i.test(f.name)})){window.aPdf(files);return}
   var bad=0;
   for(var f of Array.from(files)){
     try{var r=await decode(f);items.push({name:f.name||"imagen.png",size:f.size,img:r.img,url:r.url})}catch(e){bad++}
@@ -239,10 +241,11 @@ async function add(files){
 }
 $("file").onchange=function(){add(this.files);this.value=""};
 var drop=$("drop");
-["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){e.preventDefault();drop.classList.add("over")})});
+function fuera(){return window.vista&&window.vista!=="img"}
+["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add("over")})});
 addEventListener("dragleave",function(e){if(!e.relatedTarget)drop.classList.remove("over")});
-addEventListener("drop",function(e){e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
-addEventListener("paste",function(e){if(e.clipboardData.files.length)add(e.clipboardData.files)});
+addEventListener("drop",function(e){if(fuera())return;e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("paste",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});
 document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){
   fmt=b.dataset.f;document.querySelectorAll("[data-f]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});render();
 }});

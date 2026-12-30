@@ -65,3 +65,5 @@ for foto in fotos:
         print("No se pudo con", foto.name, "->", error)
 
 input("\nTerminado. Pulsa Intro para cerrar.")
+
+# by Marto for people
