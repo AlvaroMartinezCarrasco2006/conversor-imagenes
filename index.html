@@ -73,6 +73,7 @@ li small{color:var(--mute)}
 </div>
 <button type="button" id="mode"></button>
 <main class="wrap hero">
+  <nav class="tipo" aria-label="Conversores"><a href="./" aria-current="page">Imágenes</a><a href="pdf.html">PDF</a></nav>
   <nav class="modes">
     <button type="button" id="on" aria-pressed="true">Online</button>
     <button type="button" id="off" aria-pressed="false">Offline</button>
@@ -104,6 +105,11 @@ li small{color:var(--mute)}
   </div>
 </main>
 <style>
+.tipo{position:absolute;top:14px;left:14px;display:flex;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden;background:var(--bg);font-size:.85rem}
+.tipo a{padding:6px 14px;color:var(--fg);text-decoration:none}
+.tipo a:hover{text-decoration:underline}
+.tipo a[aria-current]{background:var(--fg);color:var(--bg)}
+.tipo a:focus-visible{outline-offset:-4px}
 .code{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
 .code p{margin-bottom:12px}
 #cmsg,#cmsg2{text-align:center}

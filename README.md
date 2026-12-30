@@ -15,10 +15,12 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 ## Qué puede hacer
 
 - Convierte a **JPG, PNG, WebP, PDF, GIF, ICO, BMP y TIFF**.
+- **Fotos a PDF:** junta varias fotos en un solo PDF, en el orden que quieras y en A4.
+- **PDF a fotos:** saca cada página en JPG o PNG, y las descarga todas juntas en un ZIP.
 - Varias imágenes a la vez: arrástralas, elígelas o pégalas con Ctrl+V.
-- Tus fotos **no salen de tu ordenador**: todo se hace en tu navegador.
+- Tus archivos **no salen de tu ordenador**: todo se hace en tu navegador.
 - Modo noche y modo día.
-- Funciona también sin internet.
+- El conversor de imágenes funciona también sin internet.
 
 ## Cómo usarlo
 
@@ -26,6 +28,11 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 1. Entra en [coolventor.pages.dev](https://coolventor.pages.dev).
 2. Elige el formato.
 3. Suelta tus fotos y pulsa **Descargar**.
+
+### Fotos a PDF y PDF a fotos
+1. Entra en [coolventor.pages.dev/pdf](https://coolventor.pages.dev/pdf), o pulsa **PDF** arriba a la izquierda.
+2. Suelta tus fotos o tu PDF. La página sabe qué hacer con cada cosa.
+3. Pulsa **Descargar**.
 
 ### Sin internet, con la página
 Descarga [`conversor-imagenes.html`](conversor-imagenes.html) (botón de descarga de GitHub) y ábrelo con doble clic. No hay que instalar nada.
@@ -42,20 +49,23 @@ Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La pri
 
 ## Cosas que conviene saber
 
-- **PDF:** sale un archivo por cada imagen.
+- **PDF:** en la página de imágenes sale un PDF por cada una. Para juntarlas en uno solo, usa la página de PDF.
+- **PDF con contraseña:** se pueden abrir si sabes la contraseña.
 - **GIF:** solo admite 256 colores y no guarda animaciones.
 - **ICO:** sale cuadrado y de 256 píxeles como máximo.
 - **HEIC** (las fotos del iPhone) todavía no está incluido.
 
 ## Privacidad
 
-Las imágenes nunca se envían a ningún servidor. La web de coolventor.pages.dev usa Cloudflare Web Analytics para contar visitas.
+Tus imágenes y tus PDF nunca se envían a ningún servidor. La web de coolventor.pages.dev usa Cloudflare Web Analytics para contar visitas.
 
 ## Qué hay en este repositorio
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La página web |
+| `index.html` | La página de imágenes |
+| `pdf.html` | La página de PDF |
+| `vendor/pdfjs/` | [PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438, de Mozilla, que lee los PDF (licencia Apache 2.0) |
 | `conversor-imagenes.html` | La versión para usar sin internet |
 | `conversor.py` | El conversor en Python, explicado con comentarios |
 | `LICENSE` | La licencia |
@@ -72,7 +82,7 @@ coolventor es gratis. Si te ha sido útil y quieres apoyarme, puedes hacerlo con
 
 ## Licencia
 
-[MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo, manteniendo el aviso de autor.
+[MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo, manteniendo el aviso de autor. PDF.js tiene su propia licencia, Apache 2.0, guardada en su carpeta.
 
 ---
 
