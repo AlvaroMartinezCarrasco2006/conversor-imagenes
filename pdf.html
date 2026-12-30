@@ -666,7 +666,8 @@ async function miniatura(doc,n,alto){
   var pag=await doc.getPage(n),v=pag.getViewport({scale:1}),c=el("canvas");
   v=pag.getViewport({scale:Math.min(alto/v.height,alto/v.width)*Math.min(devicePixelRatio||1,2)});
   c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
-  await pag.render({canvas:c,viewport:v}).promise;pag.cleanup();return c;
+  // "print" hace que siga trabajando aunque cambies de pestaña.
+  await pag.render({canvas:c,viewport:v,intent:"print"}).promise;pag.cleanup();return c;
 }
 // Vuelve a abrir el PDF nuevo y cuenta sus páginas: si falta alguna, es mejor avisar que dar un archivo a medias.
 async function comprueba(datos,n,clave){
