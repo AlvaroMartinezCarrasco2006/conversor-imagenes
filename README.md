@@ -17,6 +17,7 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 - Convierte a **JPG, PNG, WebP, PDF, GIF, ICO, BMP y TIFF**.
 - **Fotos a PDF:** junta varias fotos en un solo PDF, en el orden que quieras y en A4.
 - **PDF a fotos:** saca cada página en JPG o PNG, y las descarga todas juntas en un ZIP.
+- **Fotos y vídeos de Apple:** pasa HEIC a JPG o PNG, y MOV a MP4.
 - Varias imágenes a la vez: arrástralas, elígelas o pégalas con Ctrl+V.
 - Tus archivos **no salen de tu ordenador**: todo se hace en tu navegador.
 - Modo noche y modo día.
@@ -34,6 +35,11 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 2. Suelta tus fotos o tu PDF. La página sabe qué hacer con cada cosa.
 3. Pulsa **Descargar**.
 
+### Fotos y vídeos de iPhone
+1. Entra en [coolventor.pages.dev/apple](https://coolventor.pages.dev/apple), o pulsa **Apple** arriba a la izquierda.
+2. Suelta tus fotos HEIC o tus vídeos MOV.
+3. Pulsa **Descargar**.
+
 ### Sin internet, con la página (solo imágenes)
 Descarga [`conversor-imagenes.html`](conversor-imagenes.html) (botón de descarga de GitHub) y ábrelo con doble clic. No hay que instalar nada.
 
@@ -41,11 +47,11 @@ Descarga [`conversor-imagenes.html`](conversor-imagenes.html) (botón de descarg
 No hace falta saber programar ni cambiar nada del código.
 
 1. Instala Python desde [python.org/downloads](https://www.python.org/downloads/).
-2. Crea una carpeta y guarda dentro [`conversor.py`](conversor.py) para imágenes, o [`conversor_pdf.py`](conversor_pdf.py) para PDF.
+2. Crea una carpeta y guarda dentro [`conversor.py`](conversor.py) para imágenes, [`conversor_pdf.py`](conversor_pdf.py) para PDF, o [`conversor_apple.py`](conversor_apple.py) para fotos y vídeos de Apple.
 3. Mete tus fotos o tu PDF en esa misma carpeta.
 4. Haz doble clic en el archivo `.py`, escribe el número de lo que quieres y pulsa Intro.
 
-Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La primera vez necesita internet porque instala solo lo que le falta (Pillow y, para PDF, pypdfium2). En Mac o Linux: `python3 conversor.py` o `python3 conversor_pdf.py`.
+Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La primera vez necesita internet porque instala solo lo que le falta (Pillow; para PDF, pypdfium2; para Apple, pillow-heif e imageio-ffmpeg). En Mac o Linux: `python3 conversor.py` o `python3 conversor_pdf.py`.
 
 ## Cosas que conviene saber
 
@@ -53,7 +59,7 @@ Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La pri
 - **PDF con contraseña:** se pueden abrir si sabes la contraseña.
 - **GIF:** solo admite 256 colores y no guarda animaciones.
 - **ICO:** sale cuadrado y de 256 píxeles como máximo.
-- **HEIC** (las fotos del iPhone) todavía no está incluido.
+- **HEIC y MOV:** las copias no guardan la fecha ni la ubicación. Los vídeos en H.265 se pasan a H.264 si tu navegador sabe leerlos; si no, se copian a MP4 tal cual y la página te avisa. El código de Python los convierte siempre.
 
 ## Privacidad
 
@@ -65,10 +71,14 @@ Tus imágenes y tus PDF nunca se envían a ningún servidor. La web de coolvento
 |---|---|
 | `index.html` | La web, con imágenes, PDF y código abierto |
 | `pdf.html` | La misma web, abierta directamente en PDF |
+| `apple.html` | La misma web, abierta directamente en Apple |
+| `vendor/heic/` | [libheif](https://github.com/strukturag/libheif) 1.23.7, de [libheif-js](https://github.com/catdad-experiments/libheif-js), que lee las fotos HEIC (licencia LGPL 3.0) |
+| `vendor/video/` | [Mediabunny](https://github.com/Vanilagy/mediabunny) 1.66.8, que convierte los vídeos (licencia MPL 2.0) |
 | `vendor/pdfjs/` | [PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438, de Mozilla, que lee los PDF (licencia Apache 2.0) |
 | `conversor-imagenes.html` | La versión para usar sin internet |
 | `conversor.py` | El conversor de imágenes en Python, explicado con comentarios |
 | `conversor_pdf.py` | El conversor de PDF en Python, explicado con comentarios |
+| `conversor_apple.py` | El conversor de fotos y vídeos de Apple en Python, explicado con comentarios |
 | `LICENSE` | La licencia |
 
 ## Ayúdame a mejorarlo 🤝
@@ -83,7 +93,7 @@ coolventor es gratis. Si te ha sido útil y quieres apoyarme, puedes hacerlo con
 
 ## Licencia
 
-[MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo, manteniendo el aviso de autor. PDF.js tiene su propia licencia, Apache 2.0, guardada en su carpeta.
+[MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo, manteniendo el aviso de autor. PDF.js, libheif y Mediabunny tienen sus propias licencias (Apache 2.0, LGPL 3.0 y MPL 2.0), guardadas en sus carpetas.
 
 ---
 
