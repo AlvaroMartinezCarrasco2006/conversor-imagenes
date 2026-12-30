@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<!-- Conversor de imágenes. Licencia MIT. Copyright (c) 2026 Marto. -->
+<html lang="es" data-v="apple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertir HEIC a JPG y MOV a MP4 gratis · coolventor</title>
+<meta name="description" content="Pasa las fotos HEIC del iPhone a JPG o PNG y los vídeos MOV a MP4. Gratis y sin subir tus archivos a ningún sitio.">
+<link rel="canonical" href="https://coolventor.pages.dev/apple">
+<meta name="google-site-verification" content="7zpw2l_YI71ii3cqttIelChhkJLsRZ0p5OUbUV3IB8I">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="coolventor">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://coolventor.pages.dev/apple">
+<meta property="og:title" content="Convertir HEIC a JPG y MOV a MP4 gratis · coolventor">
+<meta property="og:description" content="Pasa las fotos HEIC del iPhone a JPG o PNG y los vídeos MOV a MP4. Gratis y sin subir tus archivos a ningún sitio.">
+<meta property="og:image" content="https://coolventor.pages.dev/captura.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f10'/%3E%3Ccircle cx='35' cy='35' r='21' fill='%23d9d7d2'/%3E%3Ccircle cx='26' cy='26' r='20' fill='%230f0f10'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0f0f10;--fg:#e8e6e3;--mute:#9a9894;--line:#34343a;--panel:#18181b;--m1:#1a1a1e;--m2:#202025;--m3:#141417;--sky:#d9d7d2}
+:root[data-mode=day]{color-scheme:light;--bg:#efede8;--fg:#161616;--mute:#5f5d59;--line:#cfccc5;--panel:#e5e2dc;--m1:#e0ddd6;--m2:#d5d2ca;--m3:#c9c6be;--sky:#b9b5ac}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{position:relative;color:var(--fg);transition:color .3s;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--fg);background:var(--bg);border-radius:999px;padding:8px 20px;transition:background .15s,color .15s,transform .1s}
+button:hover,button[aria-pressed=true],button.solid{background:var(--fg);color:var(--bg)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+ .scene{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:-1;pointer-events:none;overflow:hidden}
+.scene svg{position:absolute;left:0;bottom:0;width:100%;height:42%}
+.orb{position:absolute;top:9%;right:13%;width:54px;height:54px;border-radius:50%;background:var(--sky);opacity:.55;animation:float 9s ease-in-out infinite alternate}
+.orb::after{content:"";position:absolute;inset:-6px 8px 10px -8px;border-radius:50%;background:var(--bg);transition:transform .4s}
+[data-mode=day] .orb::after{transform:scale(0)}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--sky);animation:twinkle 4s ease-in-out infinite alternate}
+[data-mode=day] .stars{display:none}
+#mode{position:absolute;top:14px;right:14px;padding:6px 14px;font-size:.85rem;background:var(--bg)}
+#mode:hover{background:var(--fg)}
+@keyframes float{to{transform:translateY(10px)}}
+@keyframes twinkle{from{opacity:.1}to{opacity:.6}}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}
+.tit{font-size:1.5rem;line-height:1.2;text-align:center}
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.modes button{white-space:nowrap;padding:8px 18px}
+.drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--fg)}
+.drop.over{transform:scale(1.02)}
+.drop strong{display:block;font-size:1.35rem}
+.drop span{color:var(--mute);font-size:.9rem}
+.file{position:absolute;opacity:0;width:1px;height:1px}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.to{flex-basis:100%;text-align:center}
+#q{accent-color:var(--fg);width:130px}
+#qbox{display:flex;align-items:center;gap:8px;font-size:.9rem}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;animation:in .2s ease-out}
+li img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+li div{flex:1;min-width:0}
+li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+li small{color:var(--mute)}
+.msg{text-align:center;font-size:.9rem;min-height:1.5em}
+.all{align-self:center}
+@media (max-width:520px){.hero{padding-top:132px}}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;color:var(--fg);background:var(--bg);text-decoration:none;transition:background .15s,color .15s,transform .1s}
+.links a:hover{background:var(--fg);color:var(--bg)}
+.links a:active{transform:scale(.97)}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){html:not(.anima) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.code{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+.code p{margin-bottom:12px}
+#cmsg,#cmsg2{text-align:center}
+.code h1,.code h2{font-size:1.4rem;margin-bottom:12px}
+.code ol{padding-left:20px;margin-bottom:20px}
+.code li{display:list-item;border:0;padding:0;animation:none}
+.code li b{display:inline}
+.code a{color:inherit}
+.code ol.sub{margin:8px 0;padding-left:22px}
+.code ol.sub li{margin-bottom:8px}
+.code ol>li{margin-bottom:10px}
+button.ver,button.ver:hover{border:0;border-radius:0;padding:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.code li img.shot{display:block;width:320px;max-width:100%;height:auto;margin:14px auto;animation:in .2s ease-out;border-radius:10px;border:1px solid var(--line)}
+.code code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.9em}
+.nota{color:var(--mute);margin-bottom:14px}
+details{margin-bottom:12px}
+summary{cursor:pointer;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:32px 0 24px}
+pre{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:320px;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace}
+.sq{padding:0;width:38px;height:38px;flex:none;line-height:1}
+.sq:disabled{opacity:.3;pointer-events:none}
+.acc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+li form{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+li input{flex:1;min-width:140px;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;background:var(--bg)}
+#p-pag{width:min(320px,100%);text-align:center;border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;background:var(--bg)}
+#p-pag:focus{border-color:var(--fg)}
+#p-pag[aria-invalid=true]{border-style:dashed;border-color:var(--fg)}
+#p-hojas{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+#p-hojas button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 4px;border-color:var(--line);border-radius:12px;font-size:.85rem;content-visibility:auto;contain-intrinsic-size:auto 150px}
+#p-hojas button:hover{border-color:var(--fg)}
+#p-hojas button[aria-pressed=false]:hover{background:var(--bg);color:var(--fg)}
+#p-hojas span{display:flex;align-items:center;justify-content:center;width:100%;height:112px}
+#p-hojas canvas{max-width:100%;max-height:100%;background:#fff;border-radius:3px;animation:in .2s ease-out}
+.acc button:disabled{opacity:.4;pointer-events:none}
+@media (max-width:520px){li{gap:8px}}
+#a-list:not(:empty){background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+#a-list li:first-child{border-top:0}
+#a-list .mini{width:44px;height:44px;flex:none;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+#a-list small{display:block}
+#a-nota{text-align:center;color:var(--mute);font-size:.9rem;margin-top:-10px}
+/* ---- Cambio entre Imágenes, PDF y Open source ---- */
+[data-v=img] [data-vista]:not([data-vista~=img]),[data-v=pdf] [data-vista]:not([data-vista~=pdf]),[data-v=apple] [data-vista]:not([data-vista~=apple]),[data-v=open] [data-vista]:not([data-vista~=open]){display:none}
+[data-v=pdf] .vi,[data-v=apple] .vi,html:not([data-v=pdf]) .vp,html:not([data-v=apple]) .va{display:none}
+body{overflow-x:hidden;overflow-x:clip}
+.tipo{position:absolute;z-index:1;top:14px;left:14px;display:flex;border:1.5px solid var(--fg);border-radius:999px;background:var(--bg);font-size:.85rem;white-space:nowrap}
+.tipo a,.tipo i{padding:6px 14px;color:var(--fg);text-decoration:none;font-style:normal}
+.tipo a{border-radius:999px}
+.tipo a:hover{text-decoration:underline}
+.pill{position:absolute;inset:-1.5px;border:1.5px solid var(--fg);border-radius:999px;display:flex;background:var(--fg);pointer-events:none;clip-path:inset(0 100% 0 0)}
+.pill i{color:var(--bg)}
+/* ---- Montaña nevada ---- */
+/* Los colores valen en todas las secciones: si faltan al salir de PDF, la montaña se pinta de negro mientras baja */
+:root{--n1:#26262b;--n2:#303036;--n3:#46464d;--cap:#8b8c93;--copo:rgba(255,255,255,.75)}
+[data-v=pdf][data-mode=day]{--bg:#dcdfe3}
+:root[data-mode=day]{--n1:#aeb3ba;--n2:#bcc1c8;--n3:#f4f5f7;--cap:#fff;--copo:#fff}
+.scene svg{transition:transform .8s cubic-bezier(.3,1.15,.5,1)}
+.scene .nevada,[data-v=pdf] .monte{transform:translateY(105%)}
+[data-v=pdf] .nevada{transform:none}
+.scene .nevada{height:50%}
+.orb{transition:translate .9s cubic-bezier(.4,0,.2,1)}
+[data-v=pdf] .orb{translate:-14vw 14px}
+/* Nieve: pocos copos sueltos y muy pequeños. Solo se mueven con transform, que es lo más barato para el navegador. */
+.copos,.cordada{position:absolute;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.copos{inset:0}
+.copos i{position:absolute;top:-10px;border-radius:50%;background:var(--copo);animation:nieve linear infinite paused;will-change:transform}
+[data-v=pdf] .copos,[data-v=open] .cordada{opacity:1;visibility:visible;transition:opacity .8s .3s}
+[data-v=pdf] .copos i{animation-play-state:running}
+@keyframes nieve{to{transform:translate3d(var(--x),calc(100vh + 20px),0)}}
+#anima{position:absolute;z-index:1;top:58px;right:14px;padding:6px 14px;font-size:.85rem}
+.scene .orb,.stars i{animation:none}
+.stars i{opacity:.45;transition:opacity .6s}
+.lejos .scene *,.quieto .scene *{animation-play-state:paused!important}
+.ligero .copos i:nth-child(n+7){display:none}
+/* ---- Montañeros ---- */
+.cordada{left:0;bottom:0;width:100%;height:42%;--fig:#74747c;--fardo:#54545c;--muro:#36363d;--techo:#5c5c65;--luz:rgba(255,205,140,.34)}
+[data-mode=day] .cordada{--fig:#55534f;--fardo:#7a756c;--muro:#a19c92;--techo:#67635c;--luz:rgba(255,190,100,.4)}
+.cordada b{position:absolute;inset:0;transition:transform .5s ease-in-out,opacity .5s}
+.cordada u{position:absolute}
+.cordada u svg{position:absolute;bottom:-1px;left:0;transform:translateX(-50%)}
+.cordada .casa{width:46px;height:32px}.cordada .banderas{width:60px;height:26px}.cordada .sherpa{width:12px;height:18px}
+.cordada b svg{position:absolute;left:-9px;top:-19px;width:18px;height:20px;overflow:visible;transition:none}
+.cordada .izq svg{transform:scaleX(-1)}
+.cordada .izq::before{margin-left:-16px}
+.cordada b::before{content:"";position:absolute;left:-10px;top:-27px;width:36px;height:36px;background:radial-gradient(circle,var(--luz),transparent 68%)}
+@media (max-width:900px){.cordada .ancho,.cordada b:nth-of-type(even){display:none}}
+/* En pantallas estrechas las montañas van debajo del texto, para que se lea bien */
+@media (max-width:900px){[data-v=open] .scene{height:100%}[data-v=open] .monte,[data-v=open] .cordada{height:230px}[data-v=open] .hero.code{padding-bottom:250px}[data-v=open] .orb,[data-v=open] .stars i{display:none}}
+/* Que el texto se lea aunque tenga nieve detrás */
+[data-v=pdf] .to,[data-v=pdf] .msg{text-shadow:0 0 4px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),0 0 8px var(--bg)}
+#p-list:not(:empty){background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+#p-list li:first-child{border-top:0}
+.hero.code{border-top:0;justify-content:flex-start;gap:0;padding-top:110px}
+.hero.code .links{margin-top:20px}
+.vp code,.vi code,.va code{white-space:nowrap}
+@media (max-width:520px){.scene .nevada{height:38%}.tipo a,.tipo i{padding:6px 11px}#mode span{display:none}#mode{padding:6px 12px}.hero.code{padding-top:90px}}
+@media (max-width:380px){.tipo{font-size:.78rem}.tipo a,.tipo i{padding:6px 8px}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="stars"><i style="left:8%;top:14%"></i><i style="left:19%;top:31%;animation-delay:1s"></i><i style="left:27%;top:8%;animation-delay:2s"></i><i style="left:66%;top:19%;animation-delay:.5s"></i><i style="left:74%;top:7%;animation-delay:2.5s"></i><i style="left:92%;top:33%;animation-delay:1.5s"></i><i style="left:44%;top:5%;animation-delay:3s"></i></div>
+  <div class="orb"></div>
+  <svg class="monte" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path fill="var(--m1)" d="M0 190L170 80L300 170L470 40L640 180L800 90L960 175L1090 100L1200 160V300H0Z"/>
+    <path fill="var(--m2)" d="M0 240L140 170L330 245L520 150L720 250L930 165L1200 250V300H0Z"/>
+    <path fill="var(--m3)" d="M0 275C200 230 380 295 600 270S1000 235 1200 275V300H0Z"/>
+  </svg>
+  <div class="copos"><i style="left:4%;width:4px;height:4px;--x:30px;animation-duration:13s;animation-delay:-0.0s"></i><i style="left:17%;width:5px;height:5px;--x:-24px;animation-duration:11s;animation-delay:-7.3s"></i><i style="left:31%;width:3px;height:3px;--x:20px;animation-duration:16s;animation-delay:-14.6s"></i><i style="left:46%;width:5px;height:5px;--x:34px;animation-duration:12s;animation-delay:-9.9s"></i><i style="left:63%;width:4px;height:4px;--x:-30px;animation-duration:14s;animation-delay:-1.2s"></i><i style="left:82%;width:5px;height:5px;--x:22px;animation-duration:11s;animation-delay:-3.5s"></i><i style="left:93%;width:3px;height:3px;--x:-20px;animation-duration:17s;animation-delay:-9.8s"></i><i style="left:11%;width:3px;height:3px;--x:26px;animation-duration:18s;animation-delay:-15.1s"></i><i style="left:24%;width:4px;height:4px;--x:-18px;animation-duration:14s;animation-delay:-2.4s"></i><i style="left:39%;width:3px;height:3px;--x:-28px;animation-duration:17s;animation-delay:-14.7s"></i><i style="left:55%;width:3px;height:3px;--x:24px;animation-duration:18s;animation-delay:-1.0s"></i><i style="left:71%;width:3px;height:3px;--x:30px;animation-duration:16s;animation-delay:-0.3s"></i><i style="left:77%;width:4px;height:4px;--x:-26px;animation-duration:13s;animation-delay:-9.6s"></i><i style="left:88%;width:3px;height:3px;--x:18px;animation-duration:18s;animation-delay:-4.9s"></i></div>
+  <svg class="nevada" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path fill="var(--n1)" d="M0 190L140 95L265 180L430 25L610 185L770 80L900 170L1060 50L1200 165V300H0Z"/>
+    <path fill="var(--cap)" d="M140 95L81 135L103 122L121 142L139 123L157 144L175 123L192 131ZM430 25L361 90L390 79L413 100L436 81L459 104L482 84L506 92ZM770 80L703 124L727 111L747 131L766 111L786 132L805 111L825 118ZM1060 50L993 100L1018 88L1038 109L1058 89L1078 111L1099 91L1119 98Z"/>
+    <path fill="var(--n2)" d="M0 235L90 200L250 250L330 170L520 255L690 175L850 250L960 180L1200 250V300H0Z"/>
+    <path fill="var(--cap)" d="M90 200L52 215L73 204L90 226L107 208L124 231L140 212L157 221ZM330 170L296 204L319 192L337 213L355 195L374 217L392 197L410 206ZM690 175L619 209L646 196L668 217L691 198L713 219L735 199L757 206ZM960 180L914 209L943 197L967 218L990 199L1014 221L1037 201L1061 209Z"/>
+    <path fill="var(--n3)" d="M0 268C180 225 360 290 600 262S1010 228 1200 266V300H0Z"/>
+  </svg>
+  <div class="cordada"><u class="" style="left:11.67%;top:57.67%"><svg class="casa" viewBox="0 0 46 32" width="46" height="32"><path d="M7 31L8.5 15H37.5L39 31Z" fill="var(--muro)"/><path d="M3 16.5L12 7.5H34L43 16.5Z" fill="var(--techo)"/><path d="M29 8V3.5H32V8" fill="var(--techo)"/><path d="M20 31V22.5H26V31Z" fill="var(--techo)"/><path d="M11.5 20H16.5V24.5H11.5ZM29.5 20H34.5V24.5H29.5Z" fill="#ffd9a0" opacity=".75"/></svg></u><u class="" style="left:77.50%;top:56.00%"><svg class="casa" viewBox="0 0 46 32" width="46" height="32"><path d="M7 31L8.5 15H37.5L39 31Z" fill="var(--muro)"/><path d="M3 16.5L12 7.5H34L43 16.5Z" fill="var(--techo)"/><path d="M29 8V3.5H32V8" fill="var(--techo)"/><path d="M20 31V22.5H26V31Z" fill="var(--techo)"/><path d="M11.5 20H16.5V24.5H11.5ZM29.5 20H34.5V24.5H29.5Z" fill="#ffd9a0" opacity=".75"/></svg></u><u class="" style="left:6.50%;top:88.00%"><svg class="casa" viewBox="0 0 46 32" width="46" height="32"><path d="M7 31L8.5 15H37.5L39 31Z" fill="var(--muro)"/><path d="M3 16.5L12 7.5H34L43 16.5Z" fill="var(--techo)"/><path d="M29 8V3.5H32V8" fill="var(--techo)"/><path d="M20 31V22.5H26V31Z" fill="var(--techo)"/><path d="M11.5 20H16.5V24.5H11.5ZM29.5 20H34.5V24.5H29.5Z" fill="#ffd9a0" opacity=".75"/></svg></u><u class="ancho" style="left:15.67%;top:87.33%"><svg class="casa" viewBox="0 0 46 32" width="46" height="32"><path d="M7 31L8.5 15H37.5L39 31Z" fill="var(--muro)"/><path d="M3 16.5L12 7.5H34L43 16.5Z" fill="var(--techo)"/><path d="M29 8V3.5H32V8" fill="var(--techo)"/><path d="M20 31V22.5H26V31Z" fill="var(--techo)"/><path d="M11.5 20H16.5V24.5H11.5ZM29.5 20H34.5V24.5H29.5Z" fill="#ffd9a0" opacity=".75"/></svg></u><u class="" style="left:86.83%;top:85.00%"><svg class="casa" viewBox="0 0 46 32" width="46" height="32"><path d="M7 31L8.5 15H37.5L39 31Z" fill="var(--muro)"/><path d="M3 16.5L12 7.5H34L43 16.5Z" fill="var(--techo)"/><path d="M29 8V3.5H32V8" fill="var(--techo)"/><path d="M20 31V22.5H26V31Z" fill="var(--techo)"/><path d="M11.5 20H16.5V24.5H11.5ZM29.5 20H34.5V24.5H29.5Z" fill="#ffd9a0" opacity=".75"/></svg></u><u class="ancho" style="left:95.17%;top:89.00%"><svg class="casa" viewBox="0 0 46 32" width="46" height="32"><path d="M7 31L8.5 15H37.5L39 31Z" fill="var(--muro)"/><path d="M3 16.5L12 7.5H34L43 16.5Z" fill="var(--techo)"/><path d="M29 8V3.5H32V8" fill="var(--techo)"/><path d="M20 31V22.5H26V31Z" fill="var(--techo)"/><path d="M11.5 20H16.5V24.5H11.5ZM29.5 20H34.5V24.5H29.5Z" fill="#ffd9a0" opacity=".75"/></svg></u><u class="ancho" style="left:11.08%;top:87.00%"><svg class="banderas" viewBox="0 0 60 26" width="60" height="26"><path d="M58 25V3M2 9Q30 16 58 4" fill="none" stroke="var(--techo)" stroke-width="1"/><g opacity=".6"><path d="M9 10.8h5v5h-5z" fill="#6f86a8"/><path d="M18 11.9h5v5h-5z" fill="#d8d6d0"/><path d="M27 12h5v5h-5z" fill="#a86a62"/><path d="M36 11.2h5v5h-5z" fill="#77936f"/><path d="M45 9h5v5h-5z" fill="#c0a45e"/></g></svg></u><u class="ancho" style="left:91.00%;top:86.33%"><svg class="banderas" viewBox="0 0 60 26" width="60" height="26"><path d="M58 25V3M2 9Q30 16 58 4" fill="none" stroke="var(--techo)" stroke-width="1"/><g opacity=".6"><path d="M9 10.8h5v5h-5z" fill="#6f86a8"/><path d="M18 11.9h5v5h-5z" fill="#d8d6d0"/><path d="M27 12h5v5h-5z" fill="#a86a62"/><path d="M36 11.2h5v5h-5z" fill="#77936f"/><path d="M45 9h5v5h-5z" fill="#c0a45e"/></g></svg></u><u class="" style="left:9.17%;top:87.33%"><svg class="sherpa" viewBox="0 0 12 18" width="12" height="18"><circle cx="6" cy="3.4" r="2.1" fill="var(--fig)"/><path d="M3.6 6.4H8.4L9.4 13H2.6Z" fill="var(--fig)"/><path d="M4.6 13V17.5M7.4 13V17.5" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round"/></svg></u><u class="ancho" style="left:10.17%;top:87.33%"><svg class="sherpa" viewBox="0 0 12 18" width="12" height="18"><circle cx="6" cy="3.4" r="2.1" fill="var(--fig)"/><path d="M3.6 6.4H8.4L9.4 13H2.6Z" fill="var(--fig)"/><path d="M4.6 13V17.5M7.4 13V17.5" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round"/></svg></u><u class="ancho" style="left:18.50%;top:87.67%"><svg class="sherpa" viewBox="0 0 12 18" width="12" height="18"><circle cx="6" cy="3.4" r="2.1" fill="var(--fig)"/><path d="M3.6 6.4H8.4L9.4 13H2.6Z" fill="var(--fig)"/><path d="M4.6 13V17.5M7.4 13V17.5" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round"/></svg></u><u class="" style="left:89.33%;top:85.67%"><svg class="sherpa" viewBox="0 0 12 18" width="12" height="18"><circle cx="6" cy="3.4" r="2.1" fill="var(--fig)"/><path d="M3.6 6.4H8.4L9.4 13H2.6Z" fill="var(--fig)"/><path d="M4.6 13V17.5M7.4 13V17.5" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round"/></svg></u><u class="" style="left:84.17%;top:84.33%"><svg class="sherpa" viewBox="0 0 12 18" width="12" height="18"><circle cx="6" cy="3.4" r="2.1" fill="var(--fig)"/><path d="M3.6 6.4H8.4L9.4 13H2.6Z" fill="var(--fig)"/><path d="M4.6 13V17.5M7.4 13V17.5" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round"/></svg></u><u class="ancho" style="left:92.67%;top:87.33%"><svg class="sherpa" viewBox="0 0 12 18" width="12" height="18"><circle cx="6" cy="3.4" r="2.1" fill="var(--fig)"/><path d="M3.6 6.4H8.4L9.4 13H2.6Z" fill="var(--fig)"/><path d="M4.6 13V17.5M7.4 13V17.5" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round"/></svg></u><b data-r="0.00,63.33,14.17,26.67,0.14"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="0.00,63.33,14.17,26.67,0.3"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="0.00,63.33,14.17,26.67,0.48"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="0.00,63.33,14.17,26.67,0.72"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b class="izq" data-r="100.00,53.33,90.83,33.33,0.2"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b class="izq" data-r="100.00,53.33,90.83,33.33,0.42"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b class="izq" data-r="100.00,53.33,90.83,33.33,0.74"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="80.00,58.33,90.83,33.33,0.12"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="80.00,58.33,90.83,33.33,0.34"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="80.00,58.33,90.83,33.33,0.62"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="80.00,58.33,90.83,33.33,0.82"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="4.4" y="7" width="3.4" height="5.4" rx="1.5" fill="var(--fig)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="0.00,80.00,10.67,58.67,0.3"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="1.6" y="3.6" width="5.4" height="8.6" rx="1.2" fill="var(--fardo)"/><path d="M6.6 4.2L9.6 3.2" stroke="var(--fardo)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b data-r="0.00,80.00,10.67,58.67,0.62"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="1.6" y="3.6" width="5.4" height="8.6" rx="1.2" fill="var(--fardo)"/><path d="M6.6 4.2L9.6 3.2" stroke="var(--fardo)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b class="izq" data-r="100.00,83.33,79.00,57.00,0.18"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="1.6" y="3.6" width="5.4" height="8.6" rx="1.2" fill="var(--fardo)"/><path d="M6.6 4.2L9.6 3.2" stroke="var(--fardo)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b class="izq" data-r="100.00,83.33,79.00,57.00,0.42"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="1.6" y="3.6" width="5.4" height="8.6" rx="1.2" fill="var(--fardo)"/><path d="M6.6 4.2L9.6 3.2" stroke="var(--fardo)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b><b class="izq" data-r="100.00,83.33,79.00,57.00,0.72"><svg viewBox="0 0 18 20" aria-hidden="true"><g fill="none" stroke="var(--fig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.2L7.8 12.8L5 19M7.8 12.8L11 15L11.4 19M9 9.4L13 11"/><path d="M13.6 8L14.6 19" stroke-width="1"/></g><circle cx="10" cy="4.6" r="2.1" fill="var(--fig)"/><rect x="1.6" y="3.6" width="5.4" height="8.6" rx="1.2" fill="var(--fardo)"/><path d="M6.6 4.2L9.6 3.2" stroke="var(--fardo)"/><circle cx="13.2" cy="10.8" r="1.3" fill="#ffd9a0"/></svg></b></div>
+</div>
+<button type="button" id="anima" hidden>✦ Activar animaciones</button>
+<nav class="tipo" aria-label="Secciones"><a href="./">Imágenes</a><a href="pdf.html">PDF</a><a href="apple.html">Apple</a><a href="./#codigo-abierto">Open source</a><span class="pill" aria-hidden="true"><i>Imágenes</i><i>PDF</i><i>Apple</i><i>Open source</i></span></nav>
+<button type="button" id="mode"></button>
+<main class="wrap hero" data-vista="img">
+  <h2 class="tit">Convertir imágenes gratis</h2>
+  <nav class="modes" aria-label="Online u offline">
+    <button type="button" data-ir="on" aria-pressed="true">Online</button>
+    <button type="button" data-ir="off" aria-pressed="false">Offline</button>
+  </nav>
+  <label id="drop" class="drop">
+    <input id="file" class="file" type="file" accept="image/*,.heic,.heif" multiple>
+    <strong>Suelta tus imágenes aquí</strong>
+    <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
+  </label>
+  <div class="opts">
+    <span class="to">Convertir a</span>
+    <button type="button" data-f="jpeg" aria-pressed="true">JPG</button>
+    <button type="button" data-f="png" aria-pressed="false">PNG</button>
+    <button type="button" data-f="webp" aria-pressed="false">WebP</button>
+    <button type="button" data-f="pdf" aria-pressed="false">PDF</button>
+    <button type="button" data-f="gif" aria-pressed="false">GIF</button>
+    <button type="button" data-f="ico" aria-pressed="false">ICO</button>
+    <button type="button" data-f="bmp" aria-pressed="false">BMP</button>
+    <button type="button" data-f="tiff" aria-pressed="false">TIFF</button>
+    <label id="qbox">Calidad <input id="q" type="range" min="40" max="100" value="90"> <output id="qv">90</output></label>
+  </div>
+  <p id="msg" class="msg" role="status"></p>
+  <ul id="list"></ul>
+  <button type="button" id="all" class="solid all" hidden>Descargar todas</button>
+  <div class="links">
+    <a id="gh" href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a id="kofi" href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<main class="wrap hero" data-vista="pdf">
+  <h2 class="tit">Convertir, unir y dividir PDF</h2>
+  <nav class="modes" aria-label="Online u offline">
+    <button type="button" data-ir="on" aria-pressed="true">Online</button>
+    <button type="button" data-ir="off" aria-pressed="false">Offline</button>
+  </nav>
+  <label id="p-drop" class="drop">
+    <input id="p-file" class="file" type="file" accept="image/*,application/pdf,.pdf" multiple>
+    <strong id="p-tdrop">Suelta tus fotos o tu PDF aquí</strong>
+    <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
+  </label>
+  <div class="opts">
+    <span class="to">Qué quieres hacer</span>
+    <button type="button" data-m="crear" aria-pressed="true">Fotos a PDF</button>
+    <button type="button" data-m="sacar" aria-pressed="false">PDF a fotos</button>
+    <button type="button" data-m="unir" aria-pressed="false">Unir PDF</button>
+    <button type="button" data-m="dividir" aria-pressed="false">Dividir PDF</button>
+  </div>
+  <div class="opts" id="p-ocrear">
+    <span class="to">Tamaño de la hoja</span>
+    <button type="button" data-h="a4" aria-pressed="true">A4</button>
+    <button type="button" data-h="foto" aria-pressed="false">Como la foto</button>
+  </div>
+  <div class="opts" id="p-osacar" hidden>
+    <span class="to">Convertir a</span>
+    <button type="button" data-pf="jpeg" aria-pressed="true">JPG</button>
+    <button type="button" data-pf="png" aria-pressed="false">PNG</button>
+  </div>
+  <div class="opts" id="p-odividir" hidden>
+    <label class="to" for="p-pag">Toca las páginas que quieres o escríbelas</label>
+    <input id="p-pag" type="text" autocomplete="off" placeholder="Por ejemplo: 1-3, 5">
+    <button type="button" id="p-todas">Todas</button>
+    <button type="button" id="p-nada">Ninguna</button>
+    <span class="to">Guardarlas en</span>
+    <button type="button" data-s="junto" aria-pressed="true">Un solo PDF</button>
+    <button type="button" data-s="suelto" aria-pressed="false">Un PDF por página</button>
+  </div>
+  <p id="p-msg" class="msg" role="status"></p>
+  <ul id="p-list"></ul>
+  <div id="p-hojas" role="group" aria-label="Páginas del PDF" hidden></div>
+  <div class="acc">
+    <button type="button" id="p-all" class="solid all" hidden></button>
+    <button type="button" id="p-clear" hidden>Vaciar</button>
+  </div>
+  <div class="links">
+    <a href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<main class="wrap hero" data-vista="apple">
+  <h1 class="tit">Convertir fotos y vídeos de iPhone</h1>
+  <nav class="modes" aria-label="Online u offline">
+    <button type="button" data-ir="on" aria-pressed="true">Online</button>
+    <button type="button" data-ir="off" aria-pressed="false">Offline</button>
+  </nav>
+  <label id="a-drop" class="drop">
+    <input id="a-file" class="file" type="file" accept="image/*,video/*,.heic,.heif,.hif,.mov,.m4v" multiple>
+    <strong>Suelta tus fotos o vídeos aquí</strong>
+    <span>HEIC, HEIF y MOV. O haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
+  </label>
+  <div class="opts">
+    <span class="to">Fotos a</span>
+    <button type="button" data-af="jpeg" aria-pressed="true">JPG</button>
+    <button type="button" data-af="png" aria-pressed="false">PNG</button>
+  </div>
+  <div class="opts">
+    <span class="to">Vídeos a MP4</span>
+    <button type="button" data-av="todo" aria-pressed="true">Para cualquier aparato</button>
+    <button type="button" data-av="copia" aria-pressed="false">Rápido</button>
+  </div>
+  <p id="a-nota"></p>
+  <p id="a-msg" class="msg" role="status"></p>
+  <ul id="a-list"></ul>
+  <div class="acc">
+    <button type="button" id="a-all" class="solid all" hidden>Descargar las fotos (ZIP)</button>
+    <button type="button" id="a-clear" hidden>Vaciar</button>
+  </div>
+  <div class="links">
+    <a href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<main class="wrap hero code" data-vista="open">
+  <h2>Código abierto</h2>
+  <p>Buenas, soy Marto (Álvaro). Soy un joven estudiante de España apasionado por el código y por ayudar a los demás.</p>
+  <p>He creado este conversor debido a la clara masificación de páginas de conversores, muchas de ellas excesivamente malas. Así que he creado este proyecto yo solo, junto a Claude, la inteligencia artificial, para poder ofrecer a la gente páginas de conversión buenas, fáciles de usar y libres para todo el mundo.</p>
+  <p>También lo he hecho de código abierto porque me gustaría que la gente más experimentada me diese su opinión y, sobre todo, que lo mejorase, para poder seguir creciendo en comunidad y yo, por mi parte, seguir aprendiendo.</p>
+  <p class="nota">El código de todo coolventor, con el conversor de PDF incluido, está en <a href="https://github.com/AlvaroMartinezCarrasco2006/conversor-imagenes" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p class="nota">Código abierto quiere decir que puedes ver cómo está hecha la página, usarla, cambiarla y compartirla gratis (licencia MIT).</p>
+  <div class="row">
+    <button type="button" class="solid" id="dl">Descargar la página de imágenes</button>
+    <button type="button" id="cp2">Copiar su código</button>
+  </div>
+  <p id="cmsg2" role="status"></p>
+  <details><summary>Ver el código de la página de imágenes</summary><pre id="pre2" tabindex="0"></pre></details>
+  <details><summary>Ver la licencia</summary><p class="nota">Copyright (c) 2026 Marto. Se concede permiso, sin coste, a cualquier persona que obtenga una copia de este software para usarlo, copiarlo, modificarlo, fusionarlo, publicarlo, distribuirlo, sublicenciarlo o venderlo, siempre que se incluya este aviso de copyright y de permiso en todas las copias. El software se entrega «tal cual», sin garantía de ningún tipo; los autores no responden de ninguna reclamación o daño derivado de su uso.</p></details>
+  <div class="links">
+    <a href="https://github.com/AlvaroMartinezCarrasco2006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg>Mi GitHub</a>
+    <a href="https://ko-fi.com/coolventor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Invítame a un café (Donación)</a>
+  </div>
+</main>
+<section data-vista="img pdf apple" class="wrap code" id="codigo">
+  <h2>Offline con Python</h2>
+  <p class="nota">No hace falta saber programar. Python es un programa gratuito que sabe seguir las instrucciones del código de abajo. No tienes que cambiar nada del código. Python se instala una vez; la primera vez que abras el conversor necesita internet y después ya no. Los pasos son para Windows.</p>
+  <ol>
+    <li><b>Instala Python.</b> Entra en <a href="https://www.python.org/downloads/">python.org/downloads</a>, pulsa el botón de descarga, abre el archivo que se baja y sigue lo que te diga. Saldrá una pantalla (pulsa el texto subrayado para verla): pulsa el botón azul. Si pone <b>Install Python</b> o <button type="button" class="ver" id="ver" aria-expanded="false" aria-controls="shot">Finish Updating Python</button>, es el correcto. No pulses <b>Cancel</b>. Cuando termine, cierra la ventana. Si se abre una ventana negra haciendo preguntas, escribe <code>y</code> y pulsa Intro.<img class="shot" id="shot" hidden src="data:image/jpeg;base64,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JdCy44Gm2ktusLS3uZUCykkHqBQJBGDVV1ZqFeproJqpF6fCWktpN2uPprwAJOOpsR5ckkDHGT7aCzXjwwmNXK4uzpum9PRI8xmAkl6SqOp9bQcCEEpcWBtwSpwhOTwcDit6S0lL1jOlRIsuDDESI5NeemLUhtDSMbjlKSeAc9vVVxZ8YIaNR3K/KsVw689f2WK3ddsSS10UthmS0WiHkAhRxlPzyPYapultS/Jo3Y+i+k/GNtft32zZ0+oAN/Y5xjtxn20ExC8MJtwaiLj3yyKXcVPJtbSlvJXcunwS3loBIKgUJ6pbyoECsC36IeutlfuEO8Wh6THhrnuW1LjnpKWEK2qUTs6YIHm27923nGcCpqyeK0m2aXgWJbupIvxd1ksO2a9qgpWlayvDqOmsLIUpWFDacHB7A1mQPGJEDS6rK3aZze+zO2hTTNz6cJRWlQ9JMcN8vebJUVnPPbjAddg8NGIwuYv0y2rnM2GVchaQ68mVGUGCtpa/KEbh5FFveVYUMpwDiAmeH1zhSLqh2VBMe2QGriuYlSyw+07s6QbVsyVLLiQAQOyskYNTj3ijbn5FwurmnHlXy5Wly1ypJnjoHcz0ushrp5SvATkbynG4ADIIyNUamat+iNM6dlLhXCYkpXcxEmJcC4zLrhjsKdbJT2dcOASQOnnBFBrSlZNyfiybjKfhRPQorry1sxuoXOggqJSjceVYGBk8nFY1ApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlApSlBm2W3G8XmBbQvYZchuOFfud6gnP9NenoPh9pO3xkx2tPW1xKf2z8dLqz99SwTXm7RH+Glg/2lG/4qa9ZVu6SmJiZlzNoV1RMREob5F6Y/i3ZfyFr+zT5F6Y/i3ZfyFr+zXC/X2fbrnbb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" width="300" alt="Ventana de Python Install Manager con el botón azul Finish Updating Python"></li>
+    <li><b>Guarda el código.</b> Sigue esto sin saltarte nada:
+      <ol class="sub" type="a">
+        <li>Ve al Escritorio, haz clic derecho en un hueco vacío, elige <b>Nuevo</b> y luego <b>Carpeta</b>. Escribe <code>Conversor</code> y pulsa Intro.</li>
+        <li>Vuelve a esta página y pulsa el botón <b>Copiar código</b> de aquí abajo. Saldrá «Copiado».</li>
+        <li>Pulsa la tecla Windows, escribe <b>Bloc de notas</b> y pulsa Intro. Si ya aparece texto escrito, pulsa Ctrl+N para tener una hoja en blanco.</li>
+        <li>Haz clic en la hoja en blanco y pulsa <b>Ctrl+V</b>. Aparecerá todo el código.</li>
+        <li>Pulsa <b>Ctrl+S</b> para guardar. Se abre una ventana.</li>
+        <li>En la lista de la izquierda pulsa <b>Escritorio</b> y haz doble clic en la carpeta <b>Conversor</b>.</li>
+        <li>En <b>Nombre</b>, borra lo que haya y escribe <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span><span class="va">conversor_apple.py</span></code></li>
+        <li>Justo debajo, en <b>Tipo</b>, elige <b>Todos los archivos</b>. Esto es muy importante.</li>
+        <li>Pulsa <b>Guardar</b> y cierra el Bloc de notas.</li>
+      </ol>
+      Para comprobarlo, abre la carpeta Conversor: tiene que estar <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span><span class="va">conversor_apple.py</span></code>. Si se llama <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span><span class="va">conversor_apple.py</span>.txt</code>, repite desde el paso e y no te saltes el h. Si no ves el final del nombre, en la carpeta pulsa <b>Ver</b>, <b>Mostrar</b>, <b>Extensiones de nombre de archivo</b>.</li>
+    <li><b>Mete <span class="vi">tus fotos</span><span class="va">tus fotos y vídeos de Apple</span><span class="vp">tus fotos o tus PDF</span></b> en esa misma carpeta.</li>
+    <li class="vp"><b>¿Varias fotos o varios PDF?</b> Se juntan por orden de nombre. Si quieres otro orden, cámbiales el nombre a 1, 2, 3…</li>
+    <li><b>Haz doble clic</b> en <code><span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span><span class="va">conversor_apple.py</span></code>, <span class="vi">escribe el número del formato que quieres y pulsa Intro. Tus fotos nuevas están</span><span class="va">escribe 1 para tener las fotos en JPG o 2 para PNG, y pulsa Intro. Los vídeos salen siempre en MP4. Todo está</span><span class="vp">escribe el número de lo que quieres hacer (1 para juntar tus fotos en un PDF, 2 o 3 para sacar las páginas de un PDF como fotos, 4 para unir varios PDF en uno, 5 para quedarte solo con las páginas que quieras) y pulsa Intro. El resultado está</span> en la carpeta <b>convertidas</b>.</li>
+  </ol>
+  <p class="nota">Si al hacer doble clic se abre el texto en vez de la ventana, haz clic derecho en el archivo, Abrir con, Python. En Mac o Linux, abre el archivo con <code>python3 <span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span><span class="va">conversor_apple.py</span></code>.</p>
+  <div class="row">
+    <button type="button" class="solid" id="cp">Copiar código</button>
+    <button type="button" id="dlpy">Descargar <span class="vi">conversor.py</span><span class="vp">conversor_pdf.py</span><span class="va">conversor_apple.py</span></button>
+  </div>
+  <p id="cmsg" role="status"></p>
+  <pre id="pre" class="vi" tabindex="0"></pre>
+  <pre id="prep" class="vp" tabindex="0"></pre>
+  <pre id="prea" class="va" tabindex="0"></pre>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var items=[],fmt="jpeg",run=0,saver=null;
+if(window.claude&&claude.use)claude.use("downloads").then(function(d){saver=d});
+function say(t){$("msg").textContent=t}
+function mode(m){document.documentElement.dataset.mode=m;var d=m==="day";$("mode").innerHTML=(d?"☾":"☀")+"<span> Modo "+(d?"noche":"día")+"</span>";$("mode").setAttribute("aria-label",d?"Modo noche":"Modo día")}
+var saved="night";try{saved=localStorage.getItem("mode")||saved}catch(e){}
+mode(saved);
+$("mode").onclick=function(){var m=document.documentElement.dataset.mode==="day"?"night":"day";mode(m);try{localStorage.setItem("mode",m)}catch(e){}};
+function size(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+async function save(name,blob){
+  if(saver){try{await saver.save({filename:name,data:blob});return true}catch(e){say(e&&e.code==="rejected_extension"?"Aquí dentro no se puede descargar este formato. Sí funciona con la página descargada (abajo, en Código abierto).":"No se ha descargado. Vuelve a pulsar Descargar.");return false}}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);return true;
+}
+window.guardar=save;
+function decode(file){
+  return new Promise(function(ok,ko){
+    var u=URL.createObjectURL(file),i=new Image();
+    i.onload=function(){ok({img:i,url:u})};i.onerror=function(){URL.revokeObjectURL(u);ko()};i.src=u;
+  });
+}
+// ---------- Formatos que el navegador no sabe guardar solo ----------
+function bytes(n){var u=new Uint8Array(n),d=new DataView(u.buffer);return{u:u,w:function(o,v){d.setUint16(o,v,true)},l:function(o,v){d.setUint32(o,v,true)}}}
+function bmp(c,x){
+  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,row=(W*3+3)&~3,f=bytes(54+row*H);
+  f.u.set([66,77]);f.l(2,f.u.length);f.l(10,54);f.l(14,40);f.l(18,W);f.l(22,H);f.w(26,1);f.w(28,24);f.l(34,row*H);
+  for(var y=0;y<H;y++)for(var i=0;i<W;i++){var s=(y*W+i)*4,d=54+(H-1-y)*row+i*3;f.u[d]=p[s+2];f.u[d+1]=p[s+1];f.u[d+2]=p[s]}
+  return new Blob([f.u],{type:"image/bmp"});
+}
+function tiff(c,x){
+  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,n=11,extra=8+2+n*12+4,data=extra+8,f=bytes(data+p.length);
+  f.u.set([73,73,42,0]);f.l(4,8);f.w(8,n);
+  [[256,4,1,W],[257,4,1,H],[258,3,4,extra],[259,3,1,1],[262,3,1,2],[273,4,1,data],[277,3,1,4],[278,4,1,H],[279,4,1,p.length],[284,3,1,1],[338,3,1,2]].forEach(function(t,k){
+    var o=10+k*12;f.w(o,t[0]);f.w(o+2,t[1]);f.l(o+4,t[2]);f.l(o+8,t[3])});
+  for(var k=0;k<4;k++)f.w(extra+k*2,8);
+  f.u.set(p,data);return new Blob([f.u],{type:"image/tiff"});
+}
+async function ico(c){
+  var side=Math.min(256,Math.max(c.width,c.height)),k=side/Math.max(c.width,c.height),s=document.createElement("canvas");
+  s.width=s.height=side;var w=c.width*k,h=c.height*k;s.getContext("2d").drawImage(c,(side-w)/2,(side-h)/2,w,h);
+  var png=new Uint8Array(await (await new Promise(function(r){s.toBlob(r,"image/png")})).arrayBuffer()),f=bytes(22);
+  f.w(2,1);f.w(4,1);f.u[6]=f.u[7]=side%256;f.w(10,1);f.w(12,32);f.l(14,png.length);f.l(18,22);
+  return new Blob([f.u,png],{type:"image/x-icon"});
+}
+async function pdf(c,q){
+  var jpg=new Uint8Array(await (await new Promise(function(r){c.toBlob(r,"image/jpeg",q)})).arrayBuffer());
+  var W=c.width*.75,H=c.height*.75,parts=[],len=0,at=[],enc=new TextEncoder();
+  function add(v){var u=typeof v==="string"?enc.encode(v):v;parts.push(u);len+=u.length}
+  function obj(body){at.push(len);add(at.length+" 0 obj\n");body();add("\nendobj\n")}
+  var draw="q "+W+" 0 0 "+H+" 0 0 cm /I Do Q";
+  add("%PDF-1.4\n");
+  obj(function(){add("<</Type/Catalog/Pages 2 0 R>>")});
+  obj(function(){add("<</Type/Pages/Kids[3 0 R]/Count 1>>")});
+  obj(function(){add("<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+W+" "+H+"]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>")});
+  obj(function(){add("<</Type/XObject/Subtype/Image/Width "+c.width+"/Height "+c.height+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+jpg.length+">>\nstream\n");add(jpg);add("\nendstream")});
+  obj(function(){add("<</Length "+draw.length+">>\nstream\n"+draw+"\nendstream")});
+  var xref=len;
+  add("xref\n0 6\n0000000000 65535 f \n"+at.map(function(o){return String(o).padStart(10,"0")+" 00000 n \n"}).join("")+"trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+// GIF: como mucho 255 colores (se eligen los que mejor representan la imagen) más la transparencia.
+function palette(p){
+  var count=new Map();
+  for(var i=0;i<p.length;i+=4){if(p[i+3]<128)continue;var k=(p[i]>>3)<<10|(p[i+1]>>3)<<5|p[i+2]>>3;count.set(k,(count.get(k)||0)+1)}
+  var boxes=[Array.from(count,function(e){return[e[0]>>10,e[0]>>5&31,e[0]&31,e[1],e[0]]})];
+  if(!boxes[0].length)boxes=[[[0,0,0,1,0]]];
+  function spread(b){var best=[0,0];for(var ch=0;ch<3;ch++){var lo=31,hi=0;for(var e of b){lo=Math.min(lo,e[ch]);hi=Math.max(hi,e[ch])}if(hi-lo>best[0])best=[hi-lo,ch]}return best}
+  var info=[spread(boxes[0])];
+  while(boxes.length<255){
+    var m=0;for(var j=1;j<boxes.length;j++)if(info[j][0]>info[m][0])m=j;
+    if(!info[m][0])break;
+    var ch=info[m][1],b=boxes[m].sort(function(a,z){return a[ch]-z[ch]}),total=b.reduce(function(s,e){return s+e[3]},0),acc=0,cut=0;
+    while(cut<b.length-1&&acc<total/2)acc+=b[cut++][3];
+    boxes[m]=b.slice(0,cut);boxes.push(b.slice(cut));info[m]=spread(boxes[m]);info.push(spread(boxes[boxes.length-1]));
+  }
+  var colors=new Uint8Array(768),index=new Uint8Array(32768);
+  boxes.forEach(function(b,n){var t=b.reduce(function(s,e){return s+e[3]},0);
+    for(var ch=0;ch<3;ch++)colors[n*3+ch]=Math.round(b.reduce(function(s,e){return s+e[ch]*e[3]},0)/t*255/31);
+    for(var e of b)index[e[4]]=n});
+  return{colors:colors,index:index};
+}
+function gif(c,x){
+  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,pal=palette(p),out=[],block=[],bits=0,nb=0,size=9,next=258,dict=new Map();
+  function flush(){if(block.length){out.push(new Uint8Array([block.length].concat(block)));block=[]}}
+  function emit(code){bits|=code<<nb;nb+=size;while(nb>=8){block.push(bits&255);bits>>>=8;nb-=8;if(block.length===255)flush()}}
+  function px(i){var s=i*4;return p[s+3]<128?255:pal.index[(p[s]>>3)<<10|(p[s+1]>>3)<<5|p[s+2]>>3]}
+  var head=bytes(13);head.u.set([71,73,70,56,57,97]);head.w(6,W);head.w(8,H);head.u[10]=0xf7;
+  var img=bytes(19);img.u.set([33,249,4,1,0,0,255,0,44]);img.w(13,W);img.w(15,H);img.u[18]=8;
+  emit(256);var cur=px(0);
+  for(var i=1;i<W*H;i++){
+    var v=px(i),key=cur*256+v,found=dict.get(key);
+    if(found!==undefined){cur=found;continue}
+    emit(cur);
+    if(next<4096){if(next===(1<<size))size++;dict.set(key,next++)}else{emit(256);dict.clear();size=9;next=258}
+    cur=v;
+  }
+  emit(cur);if(next===(1<<size)&&size<12)size++;emit(257);if(nb)block.push(bits&255);flush();
+  return new Blob([head.u,pal.colors,img.u].concat(out,[new Uint8Array([0,59])]),{type:"image/gif"});
+}
+async function convert(it){
+  var c=document.createElement("canvas");c.width=it.img.naturalWidth;c.height=it.img.naturalHeight;
+  var x=c.getContext("2d");
+  if(fmt==="jpeg"||fmt==="bmp"||fmt==="pdf"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(it.img,0,0);
+  if(fmt==="bmp")return bmp(c,x);
+  if(fmt==="tiff")return tiff(c,x);
+  if(fmt==="gif"){await new Promise(function(r){setTimeout(r,20)});return gif(c,x)}
+  if(fmt==="ico")return ico(c);
+  if(fmt==="pdf")return pdf(c,$("q").value/100);
+  var b=await new Promise(function(r){c.toBlob(r,"image/"+fmt,$("q").value/100)});
+  return b&&b.type==="image/"+fmt?b:null;
+}
+async function render(){
+  var mine=++run,ext=fmt==="jpeg"?"jpg":fmt,done=[];
+  $("qbox").hidden=fmt!=="jpeg"&&fmt!=="webp"&&fmt!=="pdf";$("list").textContent="";$("all").hidden=true;
+  if(items.length)say("Convirtiendo…");
+  for(var it of items){
+    var blob=await convert(it);
+    if(mine!==run)return;
+    if(!blob){say("Este navegador no puede crear "+ext.toUpperCase()+" con esa imagen. Prueba otro formato.");continue}
+    it.out={name:it.name.replace(/\.[^.]*$/,"")+"."+ext,blob:blob};done.push(it.out);
+    var li=document.createElement("li"),im=new Image(),d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small"),bt=document.createElement("button");
+    im.src=it.url;im.alt="";b.textContent=it.out.name;s.textContent=size(it.size)+" → "+size(blob.size);
+    bt.type="button";bt.textContent="Descargar";bt.onclick=save.bind(null,it.out.name,blob);
+    d.append(b,s);li.append(im,d,bt);$("list").append(li);
+  }
+  if(done.length===items.length&&items.length)say(done.length===1?"Lista.":done.length+" imágenes listas.");
+  $("all").hidden=done.length<2;
+  $("all").onclick=async function(){for(var o of done){if(!await save(o.name,o.blob))break;await new Promise(function(r){setTimeout(r,300)})}};
+}
+async function add(files){
+  files=Array.from(files);
+  if(window.aPdf&&files.length&&files.every(function(f){return /\.pdf$/i.test(f.name)})){window.aPdf(files);return}
+  if(window.aApple&&files.length&&files.every(esDeApple)){window.aApple(files);return}
+  var bad=0;
+  for(var f of Array.from(files)){
+    try{var r=await decode(f);items.push({name:f.name||"imagen.png",size:f.size,img:r.img,url:r.url})}catch(e){bad++}
+  }
+  await render();
+  if(bad)say(bad===1?"Un archivo no se ha podido abrir como imagen.":bad+" archivos no se han podido abrir como imagen.");
+}
+$("file").onchange=function(){add(this.files);this.value=""};
+var drop=$("drop");
+function fuera(){return window.vista&&window.vista!=="img"}
+["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add("over")})});
+addEventListener("dragleave",function(e){if(!e.relatedTarget)drop.classList.remove("over")});
+addEventListener("drop",function(e){if(fuera())return;e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("paste",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});
+document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){
+  fmt=b.dataset.f;document.querySelectorAll("[data-f]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});render();
+}});
+$("q").oninput=function(){$("qv").textContent=this.value};
+$("q").onchange=render;
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById("p-"+i)};
+var modo="crear",hoja="a4",fmt="jpeg",fotos=[],pdfs=[],turno=0,cola=Promise.resolve(),lib=null;
+var juntos=[],uno=null,junto=true;
+function say(t){$("msg").textContent=t}
+function size(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function el(tag,txt){var e=document.createElement(tag);if(txt)e.textContent=txt;return e}
+function boton(txt,fn,label){var b=el("button",txt);b.type="button";b.onclick=fn;if(label){b.className="sq";b.setAttribute("aria-label",label);b.title=label}return b}
+function sinExt(n){return n.replace(/\.[^.]*$/,"")}
+function pulsa(attr,v){document.querySelectorAll("["+attr+"]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute(attr)===v)})}
+function save(name,blob){
+  var a=el("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);
+}
+
+// ---------- Cambiar entre las cuatro herramientas ----------
+var TEXTO={crear:"Suelta tus fotos o tu PDF aquí",sacar:"Suelta tus fotos o tu PDF aquí",unir:"Suelta aquí los PDF que quieras unir",dividir:"Suelta aquí el PDF que quieras dividir"};
+function cambia(m){
+  modo=m;pulsa("data-m",m);say("");$("tdrop").textContent=TEXTO[m];
+  $("file").accept=m==="unir"||m==="dividir"?"application/pdf,.pdf":"image/*,application/pdf,.pdf";
+  $("ocrear").hidden=m!=="crear";$("osacar").hidden=m!=="sacar";
+  pinta();
+}
+function pinta(){
+  $("all").disabled=false;
+  $("odividir").hidden=$("hojas").hidden=modo!=="dividir"||!uno||!uno.doc;
+  ({crear:pintaFotos,sacar:pintaPaginas,unir:pintaUnir,dividir:pintaDividir})[modo]();
+}
+
+// ---------- Fotos a PDF ----------
+function pintaFotos(){
+  $("list").textContent="";
+  fotos.forEach(function(f,i){
+    var li=el("li"),im=new Image(),d=el("div");
+    im.src=f.url;im.alt="";d.append(el("b",f.name),el("small","Página "+(i+1)));
+    function mueve(a){return function(){
+      fotos.splice(i,1);fotos.splice(i+a,0,f);pintaFotos();
+      var bs=$("list").children[i+a].querySelectorAll("button"),b=bs[a<0?0:1];(b.disabled?bs[a<0?1:0]:b).focus();
+    }}
+    var up=boton("↑",mueve(-1),"Subir "+f.name),dn=boton("↓",mueve(1),"Bajar "+f.name);
+    up.disabled=!i;dn.disabled=i===fotos.length-1;
+    li.append(im,d,up,dn,boton("✕",function(){URL.revokeObjectURL(f.url);fotos.splice(i,1);pintaFotos()},"Quitar "+f.name));
+    if(f.vista)li.style.animation="none";f.vista=true;
+    $("list").append(li);
+  });
+  $("all").hidden=$("clear").hidden=!fotos.length;
+  $("all").textContent="Descargar PDF"+(fotos.length>1?" ("+fotos.length+" páginas)":"");
+}
+function abreFoto(file){
+  return new Promise(function(ok,ko){
+    var u=URL.createObjectURL(file),i=new Image();
+    i.onload=function(){i.naturalWidth?ok({name:file.name||"foto.png",url:u,w:i.naturalWidth,h:i.naturalHeight}):ko()};
+    i.onerror=function(){URL.revokeObjectURL(u);ko()};i.src=u;
+  });
+}
+// Pasa la foto a JPG con fondo blanco. En A4 se reduce a 300 ppp, que es calidad de imprenta.
+async function aJpg(f){
+  var i=new Image();i.src=f.url;await i.decode();
+  var max=hoja==="a4"?3508:8000,k=Math.min(1,max/Math.max(f.w,f.h)),c=el("canvas");
+  c.width=Math.max(1,Math.round(f.w*k));c.height=Math.max(1,Math.round(f.h*k));
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+  var b=await new Promise(function(r){c.toBlob(r,"image/jpeg",.88)});
+  if(!b)throw Error("jpg");
+  var r={w:c.width,h:c.height,d:new Uint8Array(await b.arrayBuffer())};c.width=c.height=0;return r;
+}
+async function creaPdf(lista,avisa){
+  var enc=new TextEncoder(),parts=[],len=0,at=[],n=lista.length;
+  function add(v){var u=typeof v==="string"?enc.encode(v):v;parts.push(u);len+=u.length}
+  function obj(){at.push(len);add(at.length+" 0 obj\n");for(var v of arguments)add(v);add("\nendobj\n")}
+  add("%PDF-1.4\n");add(new Uint8Array([37,226,227,207,211,10]));
+  obj("<</Type/Catalog/Pages 2 0 R>>");
+  obj("<</Type/Pages/Kids["+lista.map(function(_,i){return 3+i*3+" 0 R"}).join(" ")+"]/Count "+n+">>");
+  for(var i=0;i<n;i++){
+    avisa(i+1);
+    var j=await aJpg(lista[i]),W=j.w*.75,H=j.h*.75,w=W,h=H,X=0,Y=0,o=3+i*3;
+    if(hoja==="a4"){
+      var ancha=j.w>j.h,m=24;W=ancha?841.89:595.28;H=ancha?595.28:841.89;
+      var k=Math.min((W-2*m)/j.w,(H-2*m)/j.h);w=j.w*k;h=j.h*k;X=(W-w)/2;Y=(H-h)/2;
+    }
+    var dib="q "+[w,0,0,h,X,Y].map(function(v){return v.toFixed(2)}).join(" ")+" cm /I Do Q";
+    obj("<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+W.toFixed(2)+" "+H.toFixed(2)+"]/Resources<</XObject<</I "+(o+1)+" 0 R>>>>/Contents "+(o+2)+" 0 R>>");
+    obj("<</Type/XObject/Subtype/Image/Width "+j.w+"/Height "+j.h+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+j.d.length+">>\nstream\n",j.d,"\nendstream");
+    obj("<</Length "+dib.length+">>\nstream\n"+dib+"\nendstream");
+  }
+  var xref=len;
+  add("xref\n0 "+(at.length+1)+"\n0000000000 65535 f \n"+at.map(function(p){return String(p).padStart(10,"0")+" 00000 n \n"}).join("")+"trailer\n<</Size "+(at.length+1)+"/Root 1 0 R>>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+async function descargaPdf(){
+  var lista=fotos.slice();$("all").disabled=true;
+  try{
+    var b=await creaPdf(lista,function(i){say("Creando página "+i+" de "+lista.length+"…")});
+    save(lista.length===1?sinExt(lista[0].name)+".pdf":"fotos.pdf",b);say("PDF listo ("+size(b.size)+").");
+  }catch(e){say("No se ha podido crear el PDF. Prueba con menos fotos o con fotos más pequeñas.")}
+  $("all").disabled=false;
+}
+
+// ---------- PDF a fotos ----------
+// Usa PDF.js (de Mozilla), guardado en esta misma web. Solo se carga cuando sueltas un PDF.
+function pdfjs(){
+  if(!lib)lib=import("./vendor/pdfjs/pdf.min.js").then(function(m){m.GlobalWorkerOptions.workerSrc=new URL("vendor/pdfjs/pdf.worker.min.js",document.baseURI).href;return m},function(e){lib=null;throw e});
+  return lib;
+}
+async function lee(datos,clave){
+  var L=await pdfjs(),base=new URL("vendor/pdfjs/",document.baseURI).href;
+  return L.getDocument({data:new Uint8Array(datos),password:clave,cMapUrl:base+"cmaps/",standardFontDataUrl:base+"standard_fonts/",wasmUrl:base+"wasm/",iccUrl:base+"iccs/"});
+}
+function paginas(){return pdfs.reduce(function(a,p){return a.concat(p.pags)},[])}
+function fila(g){
+  var li=el("li"),im=new Image(),d=el("div");im.src=g.url;im.alt="";
+  d.append(el("b",g.name),el("small",size(g.blob.size)));
+  li.append(im,d,boton("Descargar",function(){save(g.name,g.blob)}));$("list").append(li);
+}
+function pideClave(p,mal,sigue){
+  var li=el("li"),d=el("div"),f=el("form"),i=el("input"),b=el("button","Abrir");
+  i.type="password";i.placeholder=mal?"Contraseña incorrecta, prueba otra":"Contraseña del PDF";i.setAttribute("aria-label",i.placeholder);i.autocomplete="off";
+  f.append(i,b);d.append(el("b",p.name),f);li.append(d);
+  f.onsubmit=function(e){e.preventDefault();if(!i.value)return;p.clave=i.value;p.pide=0;li.remove();sigue(p)};
+  return li;
+}
+function botones(){
+  if(modo!=="sacar")return;
+  var g=paginas(),listo=pdfs.every(function(p){return p.fin||p.pide});
+  $("all").hidden=!listo||g.length<2;$("all").textContent="Descargar todas (ZIP)";$("clear").hidden=!pdfs.length;
+}
+function pintaPaginas(){
+  $("list").textContent="";paginas().forEach(fila);
+  pdfs.forEach(function(p){if(p.pide)$("list").append(pideClave(p,p.pide===2,encola))});botones();
+}
+function encola(p){var t=turno;cola=cola.then(function(){return t===turno?convierte(p,t):null})}
+async function convierte(p,t){
+  function di(x){if(t===turno&&modo==="sacar")say(x)}
+  var tarea=null;
+  p.fin=false;di("Abriendo "+p.name+"…");
+  try{
+    tarea=await lee(await p.file.arrayBuffer(),p.clave);
+    var doc=await tarea.promise,n=doc.numPages,ext=fmt==="jpeg"?"jpg":"png";
+    for(var i=1;i<=n;i++){
+      if(t!==turno)break;
+      di("Página "+i+" de "+n+"…");
+      // 200 ppp: se lee bien y se puede imprimir. El tope evita que el móvil se quede sin memoria.
+      var pag=await doc.getPage(i),v=pag.getViewport({scale:1}),k=Math.min(200/72,Math.sqrt(16e6/(v.width*v.height)),8000/Math.max(v.width,v.height));
+      v=pag.getViewport({scale:k});
+      var c=el("canvas");c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
+      await pag.render({canvas:c,viewport:v}).promise;
+      var b=await new Promise(function(r){c.toBlob(r,"image/"+fmt,.9)});
+      c.width=c.height=0;pag.cleanup();
+      if(t!==turno)break;
+      if(!b)throw Error("imagen");
+      var g={name:sinExt(p.name)+(n>1?"-"+String(i).padStart(String(n).length,"0"):"")+"."+ext,blob:b,url:URL.createObjectURL(b)};
+      p.pags.push(g);if(modo==="sacar"){fila(g);$("clear").hidden=false}
+    }
+    p.fin=true;
+    if(t===turno){var q=paginas().length;di(q===1?"Lista.":q+" páginas listas.")}
+  }catch(e){
+    if(t!==turno)return;
+    if(e&&e.name==="PasswordException"){p.pide=p.clave?2:1;if(modo==="sacar")$("list").append(pideClave(p,p.pide===2,encola));di("Este PDF tiene contraseña. Escríbela para abrirlo.")}
+    else if(!lib){pdfs.splice(pdfs.indexOf(p),1);di("No se ha podido cargar el lector de PDF. Revisa tu conexión y vuelve a soltarlo.")}
+    else if(p.pags.length){p.fin=true;di("Algunas páginas de "+p.name+" no se han podido convertir.")}
+    else{pdfs.splice(pdfs.indexOf(p),1);di("No se ha podido abrir "+p.name+". Puede que esté dañado o que no sea un PDF.")}
+  }finally{if(tarea)tarea.destroy();if(t===turno)botones()}
+}
+function suelta(p){p.pags.forEach(function(g){URL.revokeObjectURL(g.url)});p.pags=[]}
+// ZIP sin comprimir: las imágenes ya vienen comprimidas.
+var tabla=[];for(var n=0;n<256;n++){for(var r=n,k=0;k<8;k++)r=r&1?r>>>1^0xEDB88320:r>>>1;tabla[n]=r>>>0}
+function crc(u){var r=0xFFFFFFFF;for(var i=0;i<u.length;i++)r=tabla[(r^u[i])&255]^r>>>8;return(r^0xFFFFFFFF)>>>0}
+async function zip(lista){
+  var enc=new TextEncoder(),out=[],dir=[],pos=0,usados={};
+  function nums(a){var u=new Uint8Array(a.reduce(function(s,x){return s+x[0]},0)),d=new DataView(u.buffer),o=0;a.forEach(function(x){x[0]===2?d.setUint16(o,x[1],true):d.setUint32(o,x[1],true);o+=x[0]});return u}
+  var f=new Date(),hora=f.getHours()<<11|f.getMinutes()<<5|f.getSeconds()>>1,dia=(f.getFullYear()-1980)<<9|(f.getMonth()+1)<<5|f.getDate();
+  for(var g of lista){
+    var nom=g.name,x=2;while(usados[nom])nom=g.name.replace(/(\.[^.]*)$/," ("+x+++")$1");usados[nom]=1;
+    var nb=enc.encode(nom),s=g.blob.size,c=crc(new Uint8Array(await g.blob.arrayBuffer()));
+    var com=[[2,0x800],[2,0],[2,hora],[2,dia],[4,c],[4,s],[4,s],[2,nb.length],[2,0]];
+    out.push(nums([[4,0x04034b50],[2,20]].concat(com)),nb,g.blob);
+    dir.push(nums([[4,0x02014b50],[2,20],[2,20]].concat(com,[[2,0],[2,0],[2,0],[4,0],[4,pos]])),nb);
+    pos+=30+nb.length+s;
+  }
+  var tam=dir.reduce(function(s,u){return s+u.length},0);
+  return new Blob(out.concat(dir,[nums([[4,0x06054b50],[2,0],[2,0],[2,lista.length],[2,lista.length],[4,tam],[4,pos],[2,0]])]),{type:"application/zip"});
+}
+window.hazZip=zip;
+async function descargaZip(){
+  $("all").disabled=true;say("Preparando el ZIP…");
+  try{save((pdfs.length===1?sinExt(pdfs[0].name):"paginas")+".zip",await zip(paginas()));say("ZIP listo.")}
+  catch(e){say("No se ha podido crear el ZIP. Descarga las páginas una a una.")}
+  $("all").disabled=false;
+}
+
+// ---------- Unir y dividir ----------
+// Las páginas se copian tal cual, sin convertirlas en foto: el texto se puede seguir buscando y copiando.
+function pags(n){return n===1?"1 página":n+" páginas"}
+async function miniatura(doc,n,alto){
+  var pag=await doc.getPage(n),v=pag.getViewport({scale:1}),c=el("canvas");
+  v=pag.getViewport({scale:Math.min(alto/v.height,alto/v.width)*Math.min(devicePixelRatio||1,2)});
+  c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
+  // "print" hace que siga trabajando aunque cambies de pestaña.
+  await pag.render({canvas:c,viewport:v,intent:"print"}).promise;pag.cleanup();return c;
+}
+// Vuelve a abrir el PDF nuevo y cuenta sus páginas: si falta alguna, es mejor avisar que dar un archivo a medias.
+async function comprueba(datos,n,clave){
+  if(!datos)throw Error("vacío");
+  var b=new Blob([datos],{type:"application/pdf"}),t=await lee(datos,clave);
+  try{if((await t.promise).numPages!==n)throw Error("faltan páginas")}finally{t.destroy()}
+  return b;
+}
+function fallo(p,e){
+  return!lib?"No se ha podido cargar el lector de PDF. Revisa tu conexión y vuelve a soltarlo.":"No se ha podido abrir "+p.name+". Puede que esté dañado o que no sea un PDF.";
+}
+
+// Unir
+function pintaUnir(){
+  $("list").textContent="";
+  juntos.forEach(function(p,i){
+    if(p.pide){
+      if(!p.li){p.li=pideClave(p,p.pide===2,function(){p.li=null;pintaUnir();mira(p)});p.li.append(boton("✕",function(){quita(p)},"Quitar "+p.name))}
+      $("list").append(p.li);return;
+    }
+    var li=el("li"),d=el("div");d.append(el("b",p.name),el("small",p.n?pags(p.n)+", "+size(p.file.size):"Abriendo…"));
+    function mueve(a){return function(){
+      juntos.splice(i,1);juntos.splice(i+a,0,p);pintaUnir();
+      var bs=$("list").children[i+a].querySelectorAll("button"),b=bs[a<0?0:1];(b.disabled?bs[a<0?1:0]:b).focus();
+    }}
+    var up=boton("↑",mueve(-1),"Subir "+p.name),dn=boton("↓",mueve(1),"Bajar "+p.name);
+    up.disabled=!i;dn.disabled=i===juntos.length-1;
+    if(p.mini)li.append(p.mini);
+    li.append(d,up,dn,boton("✕",function(){quita(p)},"Quitar "+p.name));
+    if(p.visto)li.style.animation="none";p.visto=true;
+    $("list").append(li);
+  });
+  var n=juntos.reduce(function(s,p){return s+(p.n||0)},0);
+  $("clear").hidden=!juntos.length;
+  $("all").hidden=juntos.length<2||!juntos.every(function(p){return p.n});
+  $("all").textContent="Descargar PDF unido ("+pags(n)+")";
+  if(juntos.length===1&&juntos[0].n&&!$("msg").textContent)say("Añade otro PDF para unirlos.");
+  if(juntos.length>1&&$("msg").textContent.indexOf("Añade")===0)say("");
+}
+function quita(p){juntos.splice(juntos.indexOf(p),1);if(modo==="unir"){say("");pintaUnir()}}
+function mira(p){cola=cola.then(async function(){
+  if(juntos.indexOf(p)<0)return;
+  var t=null;
+  try{
+    t=await lee(await p.file.arrayBuffer(),p.clave);
+    var doc=await t.promise,im=new Image();
+    try{im.src=(await miniatura(doc,1,88)).toDataURL();im.alt="";p.mini=im}catch(e){}
+    p.n=doc.numPages;
+  }catch(e){
+    if(e&&e.name==="PasswordException")p.pide=p.clave?2:1;
+    else{var i=juntos.indexOf(p);if(i>=0)juntos.splice(i,1);if(modo==="unir")say(fallo(p,e))}
+  }finally{if(t)t.destroy()}
+  if(modo==="unir")pintaUnir();
+})}
+async function descargaUnido(){
+  var lista=juntos.slice(),t=null;$("all").disabled=true;say("Uniendo…");
+  try{
+    var otros=[{document:null}];
+    for(var p of lista.slice(1))otros.push({document:new Uint8Array(await p.file.arrayBuffer()),password:p.clave||null});
+    t=await lee(await lista[0].file.arrayBuffer(),lista[0].clave);
+    var b=await comprueba(await(await t.promise).extractPages(otros),lista.reduce(function(s,p){return s+p.n},0));
+    save("unido.pdf",b);if(modo==="unir")say("PDF listo ("+size(b.size)+")."+(lista.some(function(p){return p.clave})?" El PDF unido no lleva contraseña.":""));
+  }catch(e){if(modo==="unir")say("No se han podido unir. Puede que alguno esté dañado o que sean demasiado grandes para este dispositivo.")}
+  finally{if(t)t.destroy()}
+  $("all").disabled=false;if(modo==="dividir")cuenta();
+}
+
+// Dividir
+var ojo=null,pinceles=Promise.resolve();
+function cierra(){if(ojo)ojo.disconnect();ojo=null;if(uno&&uno.t)uno.t.destroy();uno=null;$("hojas").textContent="";$("pag").value="";$("pag").removeAttribute("aria-invalid")}
+function pintaDividir(){
+  $("list").textContent="";$("clear").hidden=!uno;
+  if(uno&&uno.pide)$("list").append(pideClave(uno,uno.pide===2,abreUno));
+  cuenta();
+}
+async function abreUno(p){
+  uno=p;pinta();say("Abriendo "+p.name+"…");
+  try{
+    p.t=await lee(await p.file.arrayBuffer(),p.clave);
+    var doc=await p.t.promise;
+    if(uno!==p){p.t.destroy();return}
+    p.doc=doc;hojas(p);if(modo==="dividir")say(p.name+", "+pags(doc.numPages)+".");
+  }catch(e){
+    if(uno!==p)return;
+    if(e&&e.name==="PasswordException"){p.pide=p.clave?2:1;if(modo==="dividir")say("Este PDF tiene contraseña. Escríbela para abrirlo.")}
+    else{cierra();if(modo==="dividir")say(fallo(p,e))}
+  }
+  if(modo==="dividir")pinta();
+}
+// Las miniaturas se dibujan de una en una y solo cuando se van a ver, para no cansar al ordenador.
+function hojas(p){
+  var caja=$("hojas"),todo=document.createDocumentFragment();
+  function dibuja(b){pinceles=pinceles.then(async function(){
+    if(uno!==p)return;
+    try{var c=await miniatura(p.doc,+b.dataset.n,112);if(uno===p)b.firstChild.append(c)}catch(e){}
+  })}
+  ojo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&ojo){ojo.unobserve(e.target);dibuja(e.target)}})},{rootMargin:"200px"});
+  for(var i=1;i<=p.doc.numPages;i++){
+    var b=el("button");b.type="button";b.dataset.n=i;b.setAttribute("aria-label","Página "+i);b.setAttribute("aria-pressed","false");
+    b.append(el("span"),el("small",String(i)));todo.append(b);ojo.observe(b);
+  }
+  caja.append(todo);
+}
+function elige(sel,escribe){
+  uno.sel=sel;
+  Array.from($("hojas").children).forEach(function(b){b.setAttribute("aria-pressed",sel.has(+b.dataset.n))});
+  if(escribe){$("pag").value=corto(sel);$("pag").removeAttribute("aria-invalid");say("")}
+  cuenta();
+}
+function orden(sel){return Array.from(sel).sort(function(a,b){return a-b})}
+function corto(sel){
+  var o=[],v=orden(sel);
+  for(var i=0;i<v.length;i++){var a=v[i];while(v[i+1]===v[i]+1)i++;o.push(a===v[i]?a:a+"-"+v[i])}
+  return o.join(", ");
+}
+// Entiende "1-3, 5". Devuelve null si algo no cuadra con las páginas que hay.
+function entiende(txt,n){
+  var sel=new Set();
+  for(var x of txt.replace(/\s*[-–]\s*/g,"-").split(/[\s,;]+/)){
+    if(!x)continue;
+    var m=/^(\d+)(?:-(\d+))?$/.exec(x);if(!m)return null;
+    var a=+m[1],z=m[2]?+m[2]:a;if(a>z){var y=a;a=z;z=y}
+    if(a<1||z>n)return null;
+    for(;a<=z;a++)sel.add(a);
+  }
+  return sel;
+}
+function cuenta(){
+  var n=uno&&uno.doc?uno.sel.size:0;
+  $("all").hidden=!uno||!uno.doc;$("all").disabled=!n;
+  $("all").textContent=!n?"Elige alguna página":junto||n===1?"Descargar PDF ("+pags(n)+")":"Descargar "+n+" PDF (ZIP)";
+}
+async function descargaPartes(){
+  var p=uno,v=orden(p.sel),base=sinExt(p.name),largo=String(p.doc.numPages).length;
+  function saca(l){return p.doc.extractPages([{document:null,includePages:l.map(function(x){return x-1})}]).then(function(d){return comprueba(d,l.length,p.clave)})}
+  function di(x){if(uno===p&&modo==="dividir")say(x)}
+  $("all").disabled=true;di("Preparando…");
+  try{
+    var b,partes=[];
+    if(junto||v.length===1){b=await saca(v);save(base+"-paginas-"+corto(p.sel).replace(/, /g,"_").slice(0,60)+".pdf",b)}
+    else{
+      for(var i=0;i<v.length;i++){di("PDF "+(i+1)+" de "+v.length+"…");partes.push({name:base+"-"+String(v[i]).padStart(largo,"0")+".pdf",blob:await saca([v[i]])})}
+      b=await zip(partes);save(base+".zip",b);
+    }
+    di((partes.length?"ZIP":"PDF")+" listo ("+size(b.size)+")."+(p.clave?" Se abre con la misma contraseña.":""));
+  }catch(e){di("No se han podido sacar esas páginas. Puede que el PDF esté dañado o que sea demasiado grande para este dispositivo.")}
+  $("all").disabled=false;if(modo==="dividir")cuenta();
+}
+$("hojas").onclick=function(e){
+  var b=e.target.closest("button");if(!b||!uno)return;
+  var n=+b.dataset.n,s=new Set(uno.sel);if(!s.delete(n))s.add(n);elige(s,true);
+};
+$("pag").oninput=function(){
+  if(!uno||!uno.doc)return;
+  var s=entiende(this.value,uno.doc.numPages);
+  if(s)this.removeAttribute("aria-invalid");else this.setAttribute("aria-invalid","true");
+  say(s?"":"Escribe números del 1 al "+uno.doc.numPages+", por ejemplo 1-3, 5.");
+  elige(s||new Set(),false);
+};
+$("todas").onclick=function(){var s=new Set();for(var i=1;i<=uno.doc.numPages;i++)s.add(i);elige(s,true)};
+$("nada").onclick=function(){elige(new Set(),true)};
+document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){junto=b.dataset.s==="junto";pulsa("data-s",b.dataset.s);cuenta()}});
+
+// ---------- Soltar, elegir o pegar archivos ----------
+function esPdf(f){return f.type==="application/pdf"||/\.pdf$/i.test(f.name)}
+async function add(files){
+  files=Array.from(files);if(!files.length)return;
+  var ps=files.filter(esPdf);
+  // Si sueltas un PDF en "Fotos a PDF" (o al revés), cambia solo.
+  if(ps.length&&modo==="unir"){
+    say("");ps.forEach(function(f){var p={name:f.name,file:f,n:0,pide:0};juntos.push(p);mira(p)});pintaUnir();return;
+  }
+  if(ps.length&&modo==="dividir"){
+    cierra();await abreUno({name:ps[0].name,file:ps[0],sel:new Set(),pide:0});
+    if(ps.length>1&&modo==="dividir"&&uno)say("Se divide un PDF cada vez. Se ha abierto "+uno.name+".");
+    return;
+  }
+  if(ps.length){
+    if(modo!=="sacar")cambia("sacar");
+    ps.forEach(function(f){var p={name:f.name,file:f,pags:[],fin:false,pide:0};pdfs.push(p);encola(p)});
+    botones();return;
+  }
+  var bad=0,nuevas=[];
+  for(var f of files){try{nuevas.push(await abreFoto(f))}catch(e){bad++}}
+  if(nuevas.length){fotos=fotos.concat(nuevas);if(modo!=="crear")cambia("crear");else{say("");pintaFotos()}}
+  if(bad)say(bad===1?"Un archivo no se ha podido abrir.":bad+" archivos no se han podido abrir.");
+}
+$("file").onchange=function(){add(this.files);this.value=""};
+var drop=$("drop");
+function fuera(){return window.vista!=="pdf"}
+window.aPdf=function(files){irA("pdf");add(files)};
+["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add("over")})});
+addEventListener("dragleave",function(e){if(!e.relatedTarget)drop.classList.remove("over")});
+addEventListener("drop",function(e){if(fuera())return;e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("paste",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){if(b.dataset.m!==modo)cambia(b.dataset.m)}});
+document.querySelectorAll("[data-h]").forEach(function(b){b.onclick=function(){hoja=b.dataset.h;pulsa("data-h",hoja)}});
+document.querySelectorAll("[data-pf]").forEach(function(b){b.onclick=function(){
+  if(b.dataset.pf===fmt)return;
+  fmt=b.dataset.pf;pulsa("data-pf",fmt);turno++;
+  pdfs.forEach(function(p){suelta(p);p.fin=false;if(!p.pide)encola(p)});pintaPaginas();
+}});
+$("all").onclick=function(){({crear:descargaPdf,sacar:descargaZip,unir:descargaUnido,dividir:descargaPartes})[modo]()};
+$("clear").onclick=function(){
+  if(modo==="crear"){fotos.forEach(function(f){URL.revokeObjectURL(f.url)});fotos=[]}
+  else if(modo==="unir")juntos=[];
+  else if(modo==="dividir")cierra();
+  else{turno++;pdfs.forEach(suelta);pdfs=[]}
+  say("");pinta();
+};
+cambia("crear");
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById("a-"+i)};
+var foto="jpeg",video="todo",items=[],activo=null,obrero=null,lib=null;
+var NOTA={todo:"Se ve en todas partes. Los vídeos largos tardan un poco.",copia:"Casi al instante y con la misma calidad, pero algunos ordenadores y teles antiguos no lo abren."};
+function say(t){$("msg").textContent=t}
+function size(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function el(tag,txt){var e=document.createElement(tag);if(txt)e.textContent=txt;return e}
+function sinExt(n){return n.replace(/\.[^.]*$/,"")}
+function pulsa(attr,v){document.querySelectorAll("["+attr+"]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute(attr)===v)})}
+function esVideo(f){return /^video\//.test(f.type)||/\.(mov|m4v|mp4|qt)$/i.test(f.name)}
+function esFoto(f){return /^image\//.test(f.type)||/\.(heic|heif|hif)$/i.test(f.name)}
+window.esDeApple=function(f){return /\.(heic|heif|hif|mov|m4v)$/i.test(f.name)||/^image\/hei[cf]/.test(f.type)||f.type==="video/quicktime"};
+function guarda(name,blob){
+  var a=el("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
+}
+
+// ---------- La lista ----------
+function crea(file){
+  var it={file:file,video:esVideo(file),estado:"espera",li:el("li"),mini:el("span"),nom:el("b",file.name),txt:el("small"),baja:el("button","Descargar"),fuera:el("button","✕")},d=el("div");
+  it.mini.className="mini";it.mini.setAttribute("aria-hidden","true");it.mini.textContent=it.video?"▶":"";
+  it.baja.type=it.fuera.type="button";it.baja.hidden=true;it.baja.onclick=function(){guarda(it.nombre,it.blob)};
+  it.fuera.className="sq";it.fuera.title="Quitar";it.fuera.setAttribute("aria-label","Quitar "+file.name);
+  it.fuera.onclick=function(){suelta(it);items.splice(items.indexOf(it),1);it.li.remove();botones();sigue()};
+  d.append(it.nom,it.txt);it.li.append(it.mini,d,it.baja,it.fuera);dice(it,"En espera");
+  return it;
+}
+function dice(it,t){it.txt.textContent=t}
+// Para lo que se esté haciendo con un archivo y borra su resultado.
+function suelta(it){
+  if(activo&&activo.it===it){activo.para();activo=null}
+  if(it.url)URL.revokeObjectURL(it.url);
+  if(it.borra)it.borra();
+  it.url=it.blob=it.borra=null;it.estado="espera";it.baja.hidden=true;it.nom.textContent=it.file.name;dice(it,"En espera");
+}
+function botones(){
+  var f=items.filter(function(i){return!i.video});
+  $("clear").hidden=!items.length;
+  $("all").hidden=f.length<2||f.some(function(i){return i.estado==="espera"})||f.filter(function(i){return i.blob}).length<2;
+}
+function acaba(it,r){
+  it.blob=r.blob;it.borra=r.borra||null;it.estado="listo";it.nombre=sinExt(it.file.name)+"."+r.ext;
+  if(r.mini){it.url=URL.createObjectURL(r.mini);var im=new Image();im.src=it.url;im.alt="";it.li.replaceChild(im,it.mini);it.mini=im}
+  it.nom.textContent=it.nombre;dice(it,size(it.file.size)+" → "+size(r.blob.size)+(r.nota?". "+r.nota:""));it.baja.hidden=false;
+}
+// Los archivos van de uno en uno, para no llenar la memoria.
+async function sigue(){
+  if(activo)return;
+  var it=items.find(function(i){return i.estado==="espera"});
+  if(!it){
+    if(obrero){obrero.terminate();obrero=null}
+    var n=items.filter(function(i){return i.blob}).length,mal=items.length-n;
+    say(!items.length?"":(n===1?"1 archivo listo.":n?n+" archivos listos.":"")+(mal?(n?" ":"")+(mal===1?"Uno no se ha podido convertir.":mal+" no se han podido convertir."):""));
+    return botones();
+  }
+  var yo=activo={it:it,para:function(){}};
+  say("Convirtiendo…");dice(it,"Convirtiendo…");
+  try{
+    var r=await(it.video?haceVideo(it,yo):haceFoto(it,yo));
+    if(activo!==yo){if(r.borra)r.borra();return}
+    acaba(it,r);
+  }catch(e){
+    if(activo!==yo)return;
+    it.estado="mal";dice(it,e&&e.aviso||(it.video?"No se ha podido convertir este vídeo.":"No se ha podido abrir. Puede que esté dañado o que no sea una foto."));
+  }
+  activo=null;botones();sigue();
+}
+function aviso(t){var e=Error(t);e.aviso=t;return e}
+
+// ---------- Fotos ----------
+function haceFoto(it,yo){
+  if(!window.OffscreenCanvas)return Promise.reject(aviso("Este navegador es muy antiguo para convertir HEIC. Actualízalo o usa Chrome, Edge o Firefox."));
+  return new Promise(function(ok,ko){
+    if(!obrero)obrero=new Worker(new URL("vendor/heic/lector.js",document.baseURI));
+    var w=obrero,tipo="image/"+foto,ext=foto==="jpeg"?"jpg":"png";
+    function roto(){w.terminate();if(obrero===w)obrero=null}
+    yo.para=function(){roto();ko(Error("parado"))};
+    w.onmessage=function(e){e.data.error?ko(Error(e.data.error)):ok({blob:e.data.blob,mini:e.data.mini,ext:ext})};
+    w.onerror=function(){roto();ko(aviso("No se ha podido cargar el conversor. Revisa tu conexión y vuelve a soltarla."))};
+    w.postMessage({file:it.file,tipo:tipo});
+  });
+}
+
+// ---------- Vídeos ----------
+// Usa Mediabunny, guardado en esta misma web, y el propio vídeo del navegador. Solo se carga cuando sueltas un vídeo.
+function mediabunny(){
+  if(!lib)lib=import("./vendor/video/mediabunny.min.js").catch(function(){lib=null;throw aviso("No se ha podido cargar el conversor. Revisa tu conexión y vuelve a soltarlo.")});
+  return lib;
+}
+// Los vídeos grandes se escriben en el disco del navegador en vez de en la memoria.
+var CARPETA="coolventor-videos";
+async function almacen(M,grande){
+  if(grande)try{
+    var d=await(await navigator.storage.getDirectory()).getDirectoryHandle(CARPETA,{create:true}),n=Date.now()+"-"+Math.random().toString(36).slice(2)+".mp4";
+    var h=await d.getFileHandle(n,{create:true}),w=await h.createWritable();
+    return{target:new M.StreamTarget(w,{chunked:true}),disco:true,blob:async function(){return new File([await h.getFile()],n,{type:"video/mp4"})},borra:function(){d.removeEntry(n).catch(function(){})}};
+  }catch(e){}
+  var t=new M.BufferTarget();return{target:t,blob:async function(){return new Blob([t.buffer],{type:"video/mp4"})},borra:function(){}};
+}
+// Borra los que quedaran de otro día.
+if(navigator.storage&&navigator.storage.getDirectory)navigator.storage.getDirectory().then(function(r){return r.getDirectoryHandle(CARPETA)}).then(async function(d){
+  for await(var n of d.keys())if(Date.now()-parseInt(n)>864e5)d.removeEntry(n).catch(function(){});
+}).catch(function(){});
+async function haceVideo(it,yo){
+  var M=await mediabunny(),f=it.file,sitio=null,bien=false;
+  var input=new M.Input({source:new M.BlobSource(f),formats:[M.QTFF,M.MP4]});
+  try{
+    var v,cod;
+    try{v=await input.getPrimaryVideoTrack();cod=v&&await v.getCodec()}catch(e){throw aviso("No se ha podido abrir. Puede que esté dañado o que no sea un vídeo.")}
+    if(!v)throw aviso("Este archivo no tiene vídeo.");
+    var nota="",cambia=false,hdr=await v.hasHighDynamicRange(),w=await v.getDisplayWidth(),h=await v.getDisplayHeight(),seg=await v.computeDuration();
+    // El H.265 necesita más o menos la mitad de datos que el H.264, así que se sube para no perder calidad.
+    var datos=Math.round(Math.min(5e7,Math.max(2e6,f.size*8/Math.max(seg,.1)*1.6)));
+    if(cod!=="avc"&&cod!=="hevc")cambia=true;
+    else if(cod==="hevc"&&video==="todo"){
+      cambia=await v.canDecode()&&await M.canEncodeVideo("avc",{width:w,height:h,bitrate:datos});
+      if(!cambia)nota="Va en H.265, porque este navegador no puede cambiarlo. Si no se abre donde lo necesitas, usa el Offline con Python de abajo";
+    }
+    if(cambia&&!await v.canDecode())throw aviso("Este navegador no puede abrir este tipo de vídeo. Usa el Offline con Python de abajo.");
+    if(activo!==yo)throw Error("parado");
+    sitio=await almacen(M,f.size>15e7);
+    var lienzo=null;
+    var c=await M.Conversion.init({
+      input:input,tracks:"primary",showWarnings:false,
+      output:new M.Output({format:new M.Mp4OutputFormat({fastStart:sitio.disco?false:"in-memory"}),target:sitio.target}),
+      video:cambia?{codec:"avc",bitrate:datos,forceTranscode:true,process:hdr?function(s){
+        // Vídeo HDR: se pinta en un lienzo normal para que los colores no salgan apagados.
+        if(!lienzo)lienzo=new OffscreenCanvas(s.displayWidth,s.displayHeight);
+        s.draw(lienzo.getContext("2d"),0,0,lienzo.width,lienzo.height);return lienzo;
+      }:undefined}:{},
+      audio:async function(a){return/^pcm/.test(await a.getCodec()||"")&&await M.canEncodeAudio("aac")?{codec:"aac",bitrate:192000}:{}}
+    });
+    if(!c.isValid||!c.utilizedTracks.includes(v))throw Error("pistas");
+    if(c.discardedTracks.some(function(x){return x.track.type==="audio"}))nota=(nota?nota+". ":"")+"Sale sin sonido, porque el navegador no puede leerlo";
+    yo.para=function(){c.cancel().catch(function(){})};
+    if(activo!==yo){yo.para();throw Error("parado")}
+    var antes=-1;
+    c.onProgress=function(p){var n=Math.floor(p*100);if(n!==antes&&activo===yo){antes=n;dice(it,(cambia?"Convirtiendo… ":"Copiando… ")+n+" %")}};
+    await c.execute();
+    var b=await sitio.blob();bien=true;
+    return{blob:b,ext:"mp4",nota:nota,borra:sitio.borra};
+  }finally{if(input.dispose)input.dispose();if(!bien&&sitio)sitio.borra()}
+}
+
+// ---------- Soltar, elegir o pegar archivos ----------
+function add(files){
+  files=Array.from(files);if(!files.length)return;
+  var buenos=files.filter(function(f){return esVideo(f)||esFoto(f)}),mal=files.length-buenos.length;
+  buenos.forEach(function(f){var it=crea(f);items.push(it);$("list").append(it.li)});
+  botones();
+  if(buenos.length)sigue();
+  if(mal)say(mal===1?"Un archivo no es una foto ni un vídeo.":mal+" archivos no son fotos ni vídeos.");
+}
+$("file").onchange=function(){add(this.files);this.value=""};
+var drop=$("drop");
+function fuera(){return window.vista!=="apple"}
+window.aApple=function(files){irA("apple");add(files)};
+["dragenter","dragover"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add("over")})});
+addEventListener("dragleave",function(e){if(!e.relatedTarget)drop.classList.remove("over")});
+addEventListener("drop",function(e){if(fuera())return;e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("paste",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});
+function repite(videos){items.forEach(function(i){if(i.video===videos)suelta(i)});botones();sigue()}
+document.querySelectorAll("[data-af]").forEach(function(b){b.onclick=function(){if(b.dataset.af===foto)return;foto=b.dataset.af;pulsa("data-af",foto);repite(false)}});
+document.querySelectorAll("[data-av]").forEach(function(b){b.onclick=function(){if(b.dataset.av===video)return;video=b.dataset.av;pulsa("data-av",video);$("nota").textContent=NOTA[video];repite(true)}});
+$("nota").textContent=NOTA[video];
+$("all").onclick=async function(){
+  var t=this;t.disabled=true;say("Preparando el ZIP…");
+  try{guarda("fotos.zip",await hazZip(items.filter(function(i){return!i.video&&i.blob}).map(function(i){return{name:i.nombre,blob:i.blob}})));say("ZIP listo.")}
+  catch(e){say("No se ha podido crear el ZIP. Descarga las fotos una a una.")}
+  t.disabled=false;
+};
+$("clear").onclick=function(){items.slice().forEach(suelta);items=[];$("list").textContent="";sigue()};
+})();
+</script>
+<script>
+(function(){
+var raiz=document.documentElement,nav=document.querySelector(".tipo"),pill=nav.querySelector(".pill"),as=Array.from(nav.querySelectorAll("a"));
+var orden=["img","pdf","apple","open"],titulo={"img": "Convertir imágenes gratis a JPG, PNG, WebP y PDF · coolventor", "pdf": "Unir y dividir PDF, fotos a PDF y PDF a JPG gratis · coolventor", "apple": "Convertir HEIC a JPG y MOV a MP4 gratis · coolventor", "open": "Código abierto · coolventor"};
+// Si el ordenador tiene desactivados los efectos de animación, la web los respeta, pero deja un botón para activarlos aquí.
+var sistema=matchMedia("(prefers-reduced-motion:reduce)"),quieto={get matches(){return sistema.matches&&!raiz.classList.contains("anima")}},ba=document.getElementById("anima");
+function pintaAnima(){var si=raiz.classList.contains("anima");ba.hidden=!sistema.matches;ba.textContent=si?"Quitar animaciones":"✦ Activar animaciones"}
+try{if(localStorage.getItem("anima")==="1")raiz.classList.add("anima")}catch(e){}
+pintaAnima();if(sistema.addEventListener)sistema.addEventListener("change",pintaAnima);
+ba.onclick=function(){var si=raiz.classList.toggle("anima");pintaAnima();try{localStorage.setItem("anima",si?"1":"0")}catch(e){}};
+function lados(n){var a=as[n],w=pill.offsetWidth;return[a.offsetLeft+1.5,w-a.offsetLeft-a.offsetWidth-1.5]}
+function corte(l,r,y){return"inset("+y+"px "+r+"px "+y+"px "+l+"px round 999px)"}
+function coloca(){var p=lados(orden.indexOf(window.vista));pill.style.clipPath=corte(Math.max(0,p[0]-1.5),Math.max(0,p[1]-1.5),0)}
+function pon(v){
+  window.vista=v;raiz.dataset.v=v;document.title=titulo[v];
+  as.forEach(function(a,i){if(orden[i]===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("[data-ir]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ir==="on")});
+}
+function cambia(v){
+  var de=orden.indexOf(window.vista),a=orden.indexOf(v);if(de===a)return;
+  var p=lados(de),q=lados(a),antes=getComputedStyle(pill).clipPath;
+  pon(v);coloca();scrollTo({top:0,behavior:"instant"});
+  if(quieto.matches||!pill.animate)return;
+  // La pastilla se estira como una gota hasta el sitio nuevo y rebota un poco al llegar.
+  var fin=pill.style.clipPath,dir=a>de?1:-1,pasa=dir>0?[q[0]+7,Math.max(0,q[1]-3)]:[Math.max(0,q[0]-3),q[1]+7];
+  pill.getAnimations().forEach(function(x){x.cancel()});
+  pill.animate([{clipPath:antes,easing:"cubic-bezier(.5,0,.3,1)"},{clipPath:corte(Math.min(p[0],q[0]),Math.min(p[1],q[1]),4),offset:.42,easing:"cubic-bezier(.4,0,.2,1)"},{clipPath:corte(pasa[0],pasa[1],0),offset:.78,easing:"ease-out"},{clipPath:fin}],{duration:620});
+  document.querySelectorAll('[data-vista="'+v+'"]').forEach(function(m){Array.from(m.children).forEach(function(h,i){
+    h.animate([{opacity:0,transform:"translateX("+dir*46+"px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(i,5)*35,easing:"cubic-bezier(.2,.9,.3,1)",fill:"backwards"})})});
+}
+window.irA=function(v){
+  if(v===window.vista)return;
+  cambia(v);clearTimeout(mide.t);mide.t=setTimeout(mide,1500);
+  try{history.pushState(null,"",as[orden.indexOf(v)].getAttribute("href"))}catch(e){}
+};
+function deUrl(){return location.hash==="#codigo-abierto"?"open":/\/pdf(\.html)?$/.test(location.pathname)?"pdf":/\/apple(\.html)?$/.test(location.pathname)?"apple":"img"}
+as.forEach(function(a,i){a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();irA(orden[i])}});
+addEventListener("popstate",function(){cambia(deUrl())});
+addEventListener("resize",coloca);
+pon(deUrl());coloca();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(coloca);
+
+// ---------- Montañeros: dan un pasito cada 2 segundos y el resto del tiempo el navegador descansa ----------
+var gente=Array.from(document.querySelectorAll(".cordada b")).map(function(el){var r=el.dataset.r.split(",").map(Number);return{el:el,r:r,p:r[4]}});
+function camina(paso){gente.forEach(function(g){
+  g.p+=paso;if(g.p>1)g.p=0;
+  var r=g.r;g.el.style.transform="translate("+(r[0]+(r[2]-r[0])*g.p)+"%,"+(r[1]+(r[3]-r[1])*g.p)+"%)";
+  g.el.style.opacity=g.p<.03||g.p>.95?0:1;
+})}
+camina(0);
+var estrellas=document.querySelectorAll(".stars i");
+setInterval(function(){
+  if(document.hidden||quieto.matches||raiz.classList.contains("lejos"))return;
+  if(vista==="open")camina(.012);
+  else if((vista==="img"||vista==="apple")&&raiz.dataset.mode!=="day"){var e=estrellas[Math.random()*estrellas.length|0];e.style.opacity=e.style.opacity==="0.1"?.6:.1}
+},2000);
+
+// ---------- Rendimiento ----------
+// Si el paisaje no se ve (por ejemplo, leyendo el tutorial), se para.
+if(window.IntersectionObserver)new IntersectionObserver(function(e){raiz.classList.toggle("lejos",!e[e.length-1].isIntersecting)}).observe(document.querySelector(".scene"));
+// Si el ordenador va justo, primero quita copos y luego para las animaciones de fondo.
+// Un tirón suelto no cuenta: tiene que ir lento varias veces seguidas.
+var malas=0;
+function mide(){
+  clearTimeout(mide.t);
+  if(document.hidden||quieto.matches||raiz.classList.contains("quieto"))return;
+  var d=[],antes=0;requestAnimationFrame(function f(t){
+    if(document.hidden)return;
+    if(antes)d.push(t-antes);antes=t;
+    if(d.length<40)return requestAnimationFrame(f);
+    d.sort(function(a,b){return a-b});
+    if(d[20]<45){malas=0;return}
+    if(++malas>=3){malas=0;raiz.classList.add(raiz.classList.contains("ligero")||vista!=="pdf"?"quieto":"ligero")}
+    mide.t=setTimeout(mide,1000);
+  });
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){malas=0;clearTimeout(mide.t);mide.t=setTimeout(mide,2000)}});
+mide.t=setTimeout(mide,2500);
+
+// ---------- Online, Offline y los códigos ----------
+var SRC="\u003c!DOCTYPE html>\n\u003c!-- Conversor de imágenes. Licencia MIT. Copyright (c) 2026 Marto. -->\n\u003chtml lang=\"es\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>coolventor\u003c/title>\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f10'/%3E%3Ccircle cx='35' cy='35' r='21' fill='%23d9d7d2'/%3E%3Ccircle cx='26' cy='26' r='20' fill='%230f0f10'/%3E%3C/svg%3E\">\n\u003cstyle>\n:root{color-scheme:dark;--bg:#0f0f10;--fg:#e8e6e3;--mute:#9a9894;--line:#34343a;--panel:#18181b;--m1:#1a1a1e;--m2:#202025;--m3:#141417;--sky:#d9d7d2}\n:root[data-mode=day]{color-scheme:light;--bg:#efede8;--fg:#161616;--mute:#5f5d59;--line:#cfccc5;--panel:#e5e2dc;--m1:#e0ddd6;--m2:#d5d2ca;--m3:#c9c6be;--sky:#b9b5ac}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{background:var(--bg)}\nbody{position:relative;color:var(--fg);transition:color .3s;font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nbutton,select,input{font:inherit;color:inherit}\nbutton{cursor:pointer;border:1.5px solid var(--fg);background:var(--bg);border-radius:999px;padding:8px 20px;transition:background .15s,color .15s,transform .1s}\nbutton:hover,button[aria-pressed=true],button.solid{background:var(--fg);color:var(--bg)}\nbutton:active{transform:scale(.97)}\n:focus-visible{outline:2px solid var(--fg);outline-offset:3px}\n.wrap{max-width:640px;margin:0 auto;padding:0 20px}\n .scene{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:-1;pointer-events:none;overflow:hidden}\n.scene svg{position:absolute;left:0;bottom:0;width:100%;height:42%}\n.orb{position:absolute;top:9%;right:13%;width:54px;height:54px;border-radius:50%;background:var(--sky);opacity:.55;animation:float 9s ease-in-out infinite alternate}\n.orb::after{content:\"\";position:absolute;inset:-6px 8px 10px -8px;border-radius:50%;background:var(--bg);transition:transform .4s}\n[data-mode=day] .orb::after{transform:scale(0)}\n.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--sky);animation:twinkle 4s ease-in-out infinite alternate}\n[data-mode=day] .stars{display:none}\n#mode{position:absolute;top:14px;right:14px;padding:6px 14px;font-size:.85rem;background:var(--bg)}\n#mode:hover{background:var(--fg)}\n@keyframes float{to{transform:translateY(10px)}}\n@keyframes twinkle{from{opacity:.1}to{opacity:.6}}\n.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}\n.tit{font-size:1.5rem;line-height:1.2;text-align:center}\n.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}\n.modes button{white-space:nowrap;padding:8px 18px}\n.drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}\n.drop:hover,.drop.over,.drop:focus-within{border-color:var(--fg)}\n.drop.over{transform:scale(1.02)}\n.drop strong{display:block;font-size:1.35rem}\n.drop span{color:var(--mute);font-size:.9rem}\n.file{position:absolute;opacity:0;width:1px;height:1px}\n.opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}\n.to{flex-basis:100%;text-align:center}\n#q{accent-color:var(--fg);width:130px}\n#qbox{display:flex;align-items:center;gap:8px;font-size:.9rem}\nul{list-style:none}\nli{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;animation:in .2s ease-out}\nli img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}\nli div{flex:1;min-width:0}\nli b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}\nli small{color:var(--mute)}\n.msg{text-align:center;font-size:.9rem;min-height:1.5em}\n.all{align-self:center}\n@media (max-width:520px){.hero{padding-top:132px}}\n.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}\n.links a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;color:var(--fg);background:var(--bg);text-decoration:none;transition:background .15s,color .15s,transform .1s}\n.links a:hover{background:var(--fg);color:var(--bg)}\n.links a:active{transform:scale(.97)}\n[hidden]{display:none!important}\n@keyframes in{from{opacity:0;transform:translateY(6px)}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"scene\" aria-hidden=\"true\">\n  \u003cdiv class=\"stars\">\u003ci style=\"left:8%;top:14%\">\u003c/i>\u003ci style=\"left:19%;top:31%;animation-delay:1s\">\u003c/i>\u003ci style=\"left:27%;top:8%;animation-delay:2s\">\u003c/i>\u003ci style=\"left:66%;top:19%;animation-delay:.5s\">\u003c/i>\u003ci style=\"left:74%;top:7%;animation-delay:2.5s\">\u003c/i>\u003ci style=\"left:92%;top:33%;animation-delay:1.5s\">\u003c/i>\u003ci style=\"left:44%;top:5%;animation-delay:3s\">\u003c/i>\u003c/div>\n  \u003cdiv class=\"orb\">\u003c/div>\n  \u003csvg viewBox=\"0 0 1200 300\" preserveAspectRatio=\"none\">\n    \u003cpath fill=\"var(--m1)\" d=\"M0 190L170 80L300 170L470 40L640 180L800 90L960 175L1090 100L1200 160V300H0Z\"/>\n    \u003cpath fill=\"var(--m2)\" d=\"M0 240L140 170L330 245L520 150L720 250L930 165L1200 250V300H0Z\"/>\n    \u003cpath fill=\"var(--m3)\" d=\"M0 275C200 230 380 295 600 270S1000 235 1200 275V300H0Z\"/>\n  \u003c/svg>\n\u003c/div>\n\u003cbutton type=\"button\" id=\"mode\">\u003c/button>\n\u003cmain class=\"wrap hero\">\n  \u003ch1 class=\"tit\">Convertir imágenes gratis\u003c/h1>\n  \u003clabel id=\"drop\" class=\"drop\">\n    \u003cinput id=\"file\" class=\"file\" type=\"file\" accept=\"image/*,.heic,.heif\" multiple>\n    \u003cstrong>Suelta tus imágenes aquí\u003c/strong>\n    \u003cspan>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.\u003c/span>\n  \u003c/label>\n  \u003cdiv class=\"opts\">\n    \u003cspan class=\"to\">Convertir a\u003c/span>\n    \u003cbutton type=\"button\" data-f=\"jpeg\" aria-pressed=\"true\">JPG\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"png\" aria-pressed=\"false\">PNG\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"webp\" aria-pressed=\"false\">WebP\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"pdf\" aria-pressed=\"false\">PDF\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"gif\" aria-pressed=\"false\">GIF\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"ico\" aria-pressed=\"false\">ICO\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"bmp\" aria-pressed=\"false\">BMP\u003c/button>\n    \u003cbutton type=\"button\" data-f=\"tiff\" aria-pressed=\"false\">TIFF\u003c/button>\n    \u003clabel id=\"qbox\">Calidad \u003cinput id=\"q\" type=\"range\" min=\"40\" max=\"100\" value=\"90\"> \u003coutput id=\"qv\">90\u003c/output>\u003c/label>\n  \u003c/div>\n  \u003cp id=\"msg\" class=\"msg\" role=\"status\">\u003c/p>\n  \u003cul id=\"list\">\u003c/ul>\n  \u003cbutton type=\"button\" id=\"all\" class=\"solid all\" hidden>Descargar todas\u003c/button>\n  \u003cdiv class=\"links\">\n    \u003ca id=\"gh\" href=\"https://github.com/AlvaroMartinezCarrasco2006\" target=\"_blank\" rel=\"noopener\">\u003csvg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\">\u003cpath d=\"M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943\">\u003c/path>\u003c/svg>Mi GitHub\u003c/a>\n    \u003ca id=\"kofi\" href=\"https://ko-fi.com/coolventor\" target=\"_blank\" rel=\"noopener\">\u003csvg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2\"/>\u003c/svg>Invítame a un café (Donación)\u003c/a>\n  \u003c/div>\n\u003c/main>\n\u003cscript>\n(function(){\nvar $=function(i){return document.getElementById(i)};\nvar items=[],fmt=\"jpeg\",run=0,saver=null;\nif(window.claude&&claude.use)claude.use(\"downloads\").then(function(d){saver=d});\nfunction say(t){$(\"msg\").textContent=t}\nfunction mode(m){document.documentElement.dataset.mode=m;var d=m===\"day\";$(\"mode\").innerHTML=(d?\"☾\":\"☀\")+\"\u003cspan> Modo \"+(d?\"noche\":\"día\")+\"\u003c/span>\";$(\"mode\").setAttribute(\"aria-label\",d?\"Modo noche\":\"Modo día\")}\nvar saved=\"night\";try{saved=localStorage.getItem(\"mode\")||saved}catch(e){}\nmode(saved);\n$(\"mode\").onclick=function(){var m=document.documentElement.dataset.mode===\"day\"?\"night\":\"day\";mode(m);try{localStorage.setItem(\"mode\",m)}catch(e){}};\nfunction size(n){return n>1048576?(n/1048576).toFixed(1)+\" MB\":Math.max(1,Math.round(n/1024))+\" KB\"}\nasync function save(name,blob){\n  if(saver){try{await saver.save({filename:name,data:blob});return true}catch(e){say(e&&e.code===\"rejected_extension\"?\"Aquí dentro no se puede descargar este formato. Sí funciona con la página descargada (abajo, en Código abierto).\":\"No se ha descargado. Vuelve a pulsar Descargar.\");return false}}\n  var a=document.createElement(\"a\");a.href=URL.createObjectURL(blob);a.download=name;\n  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);return true;\n}\nwindow.guardar=save;\nfunction decode(file){\n  return new Promise(function(ok,ko){\n    var u=URL.createObjectURL(file),i=new Image();\n    i.onload=function(){ok({img:i,url:u})};i.onerror=function(){URL.revokeObjectURL(u);ko()};i.src=u;\n  });\n}\n// ---------- Formatos que el navegador no sabe guardar solo ----------\nfunction bytes(n){var u=new Uint8Array(n),d=new DataView(u.buffer);return{u:u,w:function(o,v){d.setUint16(o,v,true)},l:function(o,v){d.setUint32(o,v,true)}}}\nfunction bmp(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,row=(W*3+3)&~3,f=bytes(54+row*H);\n  f.u.set([66,77]);f.l(2,f.u.length);f.l(10,54);f.l(14,40);f.l(18,W);f.l(22,H);f.w(26,1);f.w(28,24);f.l(34,row*H);\n  for(var y=0;y\u003cH;y++)for(var i=0;i\u003cW;i++){var s=(y*W+i)*4,d=54+(H-1-y)*row+i*3;f.u[d]=p[s+2];f.u[d+1]=p[s+1];f.u[d+2]=p[s]}\n  return new Blob([f.u],{type:\"image/bmp\"});\n}\nfunction tiff(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,n=11,extra=8+2+n*12+4,data=extra+8,f=bytes(data+p.length);\n  f.u.set([73,73,42,0]);f.l(4,8);f.w(8,n);\n  [[256,4,1,W],[257,4,1,H],[258,3,4,extra],[259,3,1,1],[262,3,1,2],[273,4,1,data],[277,3,1,4],[278,4,1,H],[279,4,1,p.length],[284,3,1,1],[338,3,1,2]].forEach(function(t,k){\n    var o=10+k*12;f.w(o,t[0]);f.w(o+2,t[1]);f.l(o+4,t[2]);f.l(o+8,t[3])});\n  for(var k=0;k\u003c4;k++)f.w(extra+k*2,8);\n  f.u.set(p,data);return new Blob([f.u],{type:\"image/tiff\"});\n}\nasync function ico(c){\n  var side=Math.min(256,Math.max(c.width,c.height)),k=side/Math.max(c.width,c.height),s=document.createElement(\"canvas\");\n  s.width=s.height=side;var w=c.width*k,h=c.height*k;s.getContext(\"2d\").drawImage(c,(side-w)/2,(side-h)/2,w,h);\n  var png=new Uint8Array(await (await new Promise(function(r){s.toBlob(r,\"image/png\")})).arrayBuffer()),f=bytes(22);\n  f.w(2,1);f.w(4,1);f.u[6]=f.u[7]=side%256;f.w(10,1);f.w(12,32);f.l(14,png.length);f.l(18,22);\n  return new Blob([f.u,png],{type:\"image/x-icon\"});\n}\nasync function pdf(c,q){\n  var jpg=new Uint8Array(await (await new Promise(function(r){c.toBlob(r,\"image/jpeg\",q)})).arrayBuffer());\n  var W=c.width*.75,H=c.height*.75,parts=[],len=0,at=[],enc=new TextEncoder();\n  function add(v){var u=typeof v===\"string\"?enc.encode(v):v;parts.push(u);len+=u.length}\n  function obj(body){at.push(len);add(at.length+\" 0 obj\\n\");body();add(\"\\nendobj\\n\")}\n  var draw=\"q \"+W+\" 0 0 \"+H+\" 0 0 cm /I Do Q\";\n  add(\"%PDF-1.4\\n\");\n  obj(function(){add(\"\u003c\u003c/Type/Catalog/Pages 2 0 R>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/Pages/Kids[3 0 R]/Count 1>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/Page/Parent 2 0 R/MediaBox[0 0 \"+W+\" \"+H+\"]/Resources\u003c\u003c/XObject\u003c\u003c/I 4 0 R>>>>/Contents 5 0 R>>\")});\n  obj(function(){add(\"\u003c\u003c/Type/XObject/Subtype/Image/Width \"+c.width+\"/Height \"+c.height+\"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length \"+jpg.length+\">>\\nstream\\n\");add(jpg);add(\"\\nendstream\")});\n  obj(function(){add(\"\u003c\u003c/Length \"+draw.length+\">>\\nstream\\n\"+draw+\"\\nendstream\")});\n  var xref=len;\n  add(\"xref\\n0 6\\n0000000000 65535 f \\n\"+at.map(function(o){return String(o).padStart(10,\"0\")+\" 00000 n \\n\"}).join(\"\")+\"trailer\\n\u003c\u003c/Size 6/Root 1 0 R>>\\nstartxref\\n\"+xref+\"\\n%%EOF\");\n  return new Blob(parts,{type:\"application/pdf\"});\n}\n// GIF: como mucho 255 colores (se eligen los que mejor representan la imagen) más la transparencia.\nfunction palette(p){\n  var count=new Map();\n  for(var i=0;i\u003cp.length;i+=4){if(p[i+3]\u003c128)continue;var k=(p[i]>>3)\u003c\u003c10|(p[i+1]>>3)\u003c\u003c5|p[i+2]>>3;count.set(k,(count.get(k)||0)+1)}\n  var boxes=[Array.from(count,function(e){return[e[0]>>10,e[0]>>5&31,e[0]&31,e[1],e[0]]})];\n  if(!boxes[0].length)boxes=[[[0,0,0,1,0]]];\n  function spread(b){var best=[0,0];for(var ch=0;ch\u003c3;ch++){var lo=31,hi=0;for(var e of b){lo=Math.min(lo,e[ch]);hi=Math.max(hi,e[ch])}if(hi-lo>best[0])best=[hi-lo,ch]}return best}\n  var info=[spread(boxes[0])];\n  while(boxes.length\u003c255){\n    var m=0;for(var j=1;j\u003cboxes.length;j++)if(info[j][0]>info[m][0])m=j;\n    if(!info[m][0])break;\n    var ch=info[m][1],b=boxes[m].sort(function(a,z){return a[ch]-z[ch]}),total=b.reduce(function(s,e){return s+e[3]},0),acc=0,cut=0;\n    while(cut\u003cb.length-1&&acc\u003ctotal/2)acc+=b[cut++][3];\n    boxes[m]=b.slice(0,cut);boxes.push(b.slice(cut));info[m]=spread(boxes[m]);info.push(spread(boxes[boxes.length-1]));\n  }\n  var colors=new Uint8Array(768),index=new Uint8Array(32768);\n  boxes.forEach(function(b,n){var t=b.reduce(function(s,e){return s+e[3]},0);\n    for(var ch=0;ch\u003c3;ch++)colors[n*3+ch]=Math.round(b.reduce(function(s,e){return s+e[ch]*e[3]},0)/t*255/31);\n    for(var e of b)index[e[4]]=n});\n  return{colors:colors,index:index};\n}\nfunction gif(c,x){\n  var W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,pal=palette(p),out=[],block=[],bits=0,nb=0,size=9,next=258,dict=new Map();\n  function flush(){if(block.length){out.push(new Uint8Array([block.length].concat(block)));block=[]}}\n  function emit(code){bits|=code\u003c\u003cnb;nb+=size;while(nb>=8){block.push(bits&255);bits>>>=8;nb-=8;if(block.length===255)flush()}}\n  function px(i){var s=i*4;return p[s+3]\u003c128?255:pal.index[(p[s]>>3)\u003c\u003c10|(p[s+1]>>3)\u003c\u003c5|p[s+2]>>3]}\n  var head=bytes(13);head.u.set([71,73,70,56,57,97]);head.w(6,W);head.w(8,H);head.u[10]=0xf7;\n  var img=bytes(19);img.u.set([33,249,4,1,0,0,255,0,44]);img.w(13,W);img.w(15,H);img.u[18]=8;\n  emit(256);var cur=px(0);\n  for(var i=1;i\u003cW*H;i++){\n    var v=px(i),key=cur*256+v,found=dict.get(key);\n    if(found!==undefined){cur=found;continue}\n    emit(cur);\n    if(next\u003c4096){if(next===(1\u003c\u003csize))size++;dict.set(key,next++)}else{emit(256);dict.clear();size=9;next=258}\n    cur=v;\n  }\n  emit(cur);if(next===(1\u003c\u003csize)&&size\u003c12)size++;emit(257);if(nb)block.push(bits&255);flush();\n  return new Blob([head.u,pal.colors,img.u].concat(out,[new Uint8Array([0,59])]),{type:\"image/gif\"});\n}\nasync function convert(it){\n  var c=document.createElement(\"canvas\");c.width=it.img.naturalWidth;c.height=it.img.naturalHeight;\n  var x=c.getContext(\"2d\");\n  if(fmt===\"jpeg\"||fmt===\"bmp\"||fmt===\"pdf\"){x.fillStyle=\"#fff\";x.fillRect(0,0,c.width,c.height)}\n  x.drawImage(it.img,0,0);\n  if(fmt===\"bmp\")return bmp(c,x);\n  if(fmt===\"tiff\")return tiff(c,x);\n  if(fmt===\"gif\"){await new Promise(function(r){setTimeout(r,20)});return gif(c,x)}\n  if(fmt===\"ico\")return ico(c);\n  if(fmt===\"pdf\")return pdf(c,$(\"q\").value/100);\n  var b=await new Promise(function(r){c.toBlob(r,\"image/\"+fmt,$(\"q\").value/100)});\n  return b&&b.type===\"image/\"+fmt?b:null;\n}\nasync function render(){\n  var mine=++run,ext=fmt===\"jpeg\"?\"jpg\":fmt,done=[];\n  $(\"qbox\").hidden=fmt!==\"jpeg\"&&fmt!==\"webp\"&&fmt!==\"pdf\";$(\"list\").textContent=\"\";$(\"all\").hidden=true;\n  if(items.length)say(\"Convirtiendo…\");\n  for(var it of items){\n    var blob=await convert(it);\n    if(mine!==run)return;\n    if(!blob){say(\"Este navegador no puede crear \"+ext.toUpperCase()+\" con esa imagen. Prueba otro formato.\");continue}\n    it.out={name:it.name.replace(/\\.[^.]*$/,\"\")+\".\"+ext,blob:blob};done.push(it.out);\n    var li=document.createElement(\"li\"),im=new Image(),d=document.createElement(\"div\"),b=document.createElement(\"b\"),s=document.createElement(\"small\"),bt=document.createElement(\"button\");\n    im.src=it.url;im.alt=\"\";b.textContent=it.out.name;s.textContent=size(it.size)+\" → \"+size(blob.size);\n    bt.type=\"button\";bt.textContent=\"Descargar\";bt.onclick=save.bind(null,it.out.name,blob);\n    d.append(b,s);li.append(im,d,bt);$(\"list\").append(li);\n  }\n  if(done.length===items.length&&items.length)say(done.length===1?\"Lista.\":done.length+\" imágenes listas.\");\n  $(\"all\").hidden=done.length\u003c2;\n  $(\"all\").onclick=async function(){for(var o of done){if(!await save(o.name,o.blob))break;await new Promise(function(r){setTimeout(r,300)})}};\n}\nasync function add(files){\n  files=Array.from(files);\n  if(window.aPdf&&files.length&&files.every(function(f){return /\\.pdf$/i.test(f.name)})){window.aPdf(files);return}\n  if(window.aApple&&files.length&&files.every(esDeApple)){window.aApple(files);return}\n  var bad=0;\n  for(var f of Array.from(files)){\n    try{var r=await decode(f);items.push({name:f.name||\"imagen.png\",size:f.size,img:r.img,url:r.url})}catch(e){bad++}\n  }\n  await render();\n  if(bad)say(bad===1?\"Un archivo no se ha podido abrir como imagen.\":bad+\" archivos no se han podido abrir como imagen.\");\n}\n$(\"file\").onchange=function(){add(this.files);this.value=\"\"};\nvar drop=$(\"drop\");\nfunction fuera(){return window.vista&&window.vista!==\"img\"}\n[\"dragenter\",\"dragover\"].forEach(function(n){addEventListener(n,function(e){if(fuera())return;e.preventDefault();drop.classList.add(\"over\")})});\naddEventListener(\"dragleave\",function(e){if(!e.relatedTarget)drop.classList.remove(\"over\")});\naddEventListener(\"drop\",function(e){if(fuera())return;e.preventDefault();drop.classList.remove(\"over\");add(e.dataTransfer.files)});\naddEventListener(\"paste\",function(e){if(!fuera()&&e.clipboardData.files.length)add(e.clipboardData.files)});\ndocument.querySelectorAll(\"[data-f]\").forEach(function(b){b.onclick=function(){\n  fmt=b.dataset.f;document.querySelectorAll(\"[data-f]\").forEach(function(o){o.setAttribute(\"aria-pressed\",o===b)});render();\n}});\n$(\"q\").oninput=function(){$(\"qv\").textContent=this.value};\n$(\"q\").onchange=render;\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n",PY={img:"# CONVERSOR DE IMÁGENES de Marto (licencia MIT, Copyright (c) 2026 Marto)\n#\n#   NO TIENES QUE CAMBIAR NADA DE ESTE CÓDIGO.\n#\n#   1. Guarda este archivo en una carpeta.\n#   2. Mete tus fotos en esa misma carpeta.\n#   3. Haz doble clic aquí y escribe el número del formato.\n#\n#   Las fotos nuevas salen en la carpeta \"convertidas\". Las tuyas no se tocan.\n\nimport subprocess, sys\nfrom pathlib import Path\n\n# Si falta Pillow (la pieza que entiende de imágenes), se instala sola la primera vez.\ntry:\n    from PIL import Image, ImageOps\nexcept ImportError:\n    print(\"Preparando el conversor (solo la primera vez, necesita internet)...\")\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \"pillow\"])\n    from PIL import Image, ImageOps\n\n# Pregunta a qué formato quieres pasar tus fotos.\nFORMATOS = [\"jpg\", \"png\", \"webp\", \"pdf\", \"gif\", \"ico\", \"bmp\", \"tiff\"]\nprint(\"\\n¿A qué formato quieres convertir tus fotos?\\n\")\nfor numero, nombre in enumerate(FORMATOS, 1):\n    print(f\"   {numero} = {nombre.upper()}\")\nrespuesta = \"\"\nwhile respuesta not in [str(n) for n in range(1, len(FORMATOS) + 1)]:\n    respuesta = input(\"\\nEscribe un número y pulsa Intro: \").strip()\nformato = FORMATOS[int(respuesta) - 1]\n\n# Busca las fotos que hay en la misma carpeta que este archivo.\ncarpeta = Path(__file__).resolve().parent\nsalida = carpeta / \"convertidas\"\nfotos = [f for f in carpeta.iterdir()\n         if f.suffix.lower() in (\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\", \".bmp\", \".tif\", \".tiff\")]\nif not fotos:\n    print(\"\\nNo hay fotos. Mételas en esta carpeta:\", carpeta)\n\n# Convierte las fotos una a una.\nfor foto in fotos:\n    try:\n        salida.mkdir(exist_ok=True)\n        img = ImageOps.exif_transpose(Image.open(foto)).convert(\"RGBA\")  # abre y endereza\n\n        if formato in (\"jpg\", \"pdf\", \"bmp\"):     # estos no admiten transparencia: fondo blanco\n            blanco = Image.new(\"RGBA\", img.size, \"white\")\n            img = Image.alpha_composite(blanco, img).convert(\"RGB\")\n\n        opciones = {\"quality\": 90}\n        if formato == \"ico\":                     # un icono es cuadrado y pequeño\n            img.thumbnail((256, 256))\n            cuadrado = Image.new(\"RGBA\", (max(img.size), max(img.size)))\n            cuadrado.paste(img, ((cuadrado.width - img.width) // 2, (cuadrado.height - img.height) // 2))\n            img = cuadrado\n            opciones[\"sizes\"] = [img.size]\n\n        nueva, n = salida / f\"{foto.stem}.{formato}\", 2\n        while nueva.exists():                    # nunca borra una foto anterior\n            nueva, n = salida / f\"{foto.stem} ({n}).{formato}\", n + 1\n\n        img.save(nueva, **opciones)\n        print(\"Lista:\", nueva.name)\n    except Exception as error:\n        print(\"No se pudo con\", foto.name, \"->\", error)\n\ninput(\"\\nTerminado. Pulsa Intro para cerrar.\")\n\n# by Marto for people\n",pdf:"# CONVERSOR DE PDF de Marto (licencia MIT, Copyright (c) 2026 Marto)\n#\n#   NO TIENES QUE CAMBIAR NADA DE ESTE CÓDIGO.\n#\n#   1. Guarda este archivo en una carpeta.\n#   2. Mete tus fotos o tu PDF en esa misma carpeta.\n#   3. Haz doble clic aquí y escribe el número de lo que quieres hacer.\n#\n#   El resultado sale en la carpeta \"convertidas\". Tus archivos no se tocan.\n\nimport re, subprocess, sys\nfrom pathlib import Path\n\n# Si faltan las piezas que entienden de imágenes y de PDF, se instalan solas la primera vez.\ntry:\n    from PIL import Image, ImageOps\n    import pypdfium2\nexcept ImportError:\n    print(\"Preparando el conversor (solo la primera vez, necesita internet)...\")\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \"pillow\", \"pypdfium2\"])\n    from PIL import Image, ImageOps\n    import pypdfium2\n\n# Pregunta qué quieres hacer.\nprint(\"\\n¿Qué quieres hacer?\\n\")\nprint(\"   1 = Juntar mis fotos en un PDF\")\nprint(\"   2 = Sacar las páginas de un PDF como JPG\")\nprint(\"   3 = Sacar las páginas de un PDF como PNG\")\nprint(\"   4 = Unir varios PDF en uno\")\nprint(\"   5 = Dividir: sacar solo las páginas que quieras de un PDF\")\nopcion = \"\"\nwhile opcion not in (\"1\", \"2\", \"3\", \"4\", \"5\"):\n    opcion = input(\"\\nEscribe un número y pulsa Intro: \").strip()\n\ncarpeta = Path(__file__).resolve().parent\nsalida = carpeta / \"convertidas\"\n\n\n# Busca archivos en esta carpeta, ordenados por nombre (foto2 va antes que foto10).\ndef busca(*tipos):\n    archivos = [f for f in carpeta.iterdir() if f.suffix.lower() in tipos]\n    return sorted(archivos, key=lambda f: [(0, int(t), \"\") if t.isdecimal() else (1, 0, t)\n                                           for t in re.split(r\"(\\d+)\", f.name.lower()) if t])\n\n\n# Da un nombre que no exista todavía, para no borrar nunca nada anterior.\ndef libre(nombre, final=\"\"):\n    salida.mkdir(exist_ok=True)\n    nueva, n = salida / f\"{nombre}{final}\", 2\n    while nueva.exists():\n        nueva, n = salida / f\"{nombre} ({n}){final}\", n + 1\n    return nueva\n\n\n# Pone una foto derecha, con fondo blanco y centrada en una hoja A4.\ndef hoja(foto):\n    img = ImageOps.exif_transpose(Image.open(foto)).convert(\"RGBA\")\n    img = Image.alpha_composite(Image.new(\"RGBA\", img.size, \"white\"), img).convert(\"RGB\")\n    a4 = (1654, 2339) if img.height >= img.width else (2339, 1654)     # A4 a 200 puntos por pulgada\n    img = ImageOps.contain(img, (a4[0] - 130, a4[1] - 130))\n    pagina = Image.new(\"RGB\", a4, \"white\")\n    pagina.paste(img, ((a4[0] - img.width) // 2, (a4[1] - img.height) // 2))\n    return pagina\n\n\n# Abre un PDF y, si tiene contraseña, te la pide.\ndef abre(archivo):\n    clave = None\n    while True:\n        try:\n            return pypdfium2.PdfDocument(archivo, password=clave)\n        except pypdfium2.PdfiumError as error:\n            if \"password\" not in str(error).lower():\n                raise\n            clave = input(f\"\\n{archivo.name} tiene contraseña. Escríbela (o pulsa Intro para saltarlo): \")\n            if not clave:\n                raise RuntimeError(\"hace falta la contraseña\")\n\n\n# Entiende \"1-3, 5\". Vuelve a preguntar si algo no cuadra con las páginas que hay.\ndef pregunta_paginas(nombre, total):\n    while True:\n        texto = input(f\"\\n{nombre} tiene {total} páginas. ¿Cuáles quieres? Por ejemplo 1-3, 5 (Intro para saltarlo): \")\n        elegidas = set()\n        try:\n            for trozo in re.sub(r\"\\s*-\\s*\", \"-\", texto).replace(\",\", \" \").split():\n                extremos = sorted(int(n) for n in trozo.split(\"-\"))\n                elegidas.update(range(extremos[0], extremos[-1] + 1))\n        except ValueError:\n            elegidas = {0}\n        if all(1 \u003c= n \u003c= total for n in elegidas):\n            return sorted(elegidas)\n        print(f\"Escribe números del 1 al {total}.\")\n\n\nif opcion == \"1\":\n    fotos = busca(\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\", \".bmp\", \".tif\", \".tiff\")\n    paginas = []\n    for foto in fotos:\n        try:\n            paginas.append(hoja(foto))\n            print(f\"Página {len(paginas)}:\", foto.name)\n        except Exception as error:\n            print(\"No se pudo con\", foto.name, \"->\", error)\n    if paginas:\n        nuevo = libre(\"fotos\", \".pdf\")\n        paginas[0].save(nuevo, save_all=True, append_images=paginas[1:], resolution=200, quality=90)\n        print(\"\\nListo:\", nuevo.name)\n    elif not fotos:\n        print(\"\\nNo hay fotos. Mételas en esta carpeta:\", carpeta)\nelif opcion == \"4\":\n    pdfs = busca(\".pdf\")\n    if len(pdfs) \u003c 2:\n        print(\"\\nHacen falta al menos dos PDF. Mételos en esta carpeta:\", carpeta)\n    else:\n        unido = pypdfium2.PdfDocument.new()\n        try:\n            for archivo in pdfs:\n                unido.import_pages(abre(archivo))\n                print(\"Añadido:\", archivo.name)\n            nuevo = libre(\"unido\", \".pdf\")\n            unido.save(nuevo)\n            print(\"\\nListo:\", nuevo.name)\n        except Exception as error:                                     # mejor ninguno que uno al que le falte algo\n            print(\"No se han unido, porque falló\", archivo.name, \"->\", error)\nelif opcion == \"5\":\n    pdfs = busca(\".pdf\")\n    if not pdfs:\n        print(\"\\nNo hay ningún PDF. Mételo en esta carpeta:\", carpeta)\n    for archivo in pdfs:\n        try:\n            documento = abre(archivo)\n            elegidas = pregunta_paginas(archivo.name, len(documento))\n            if elegidas:\n                parte = pypdfium2.PdfDocument.new()\n                parte.import_pages(documento, [n - 1 for n in elegidas])\n                nuevo = libre(f\"{archivo.stem}-paginas\", \".pdf\")\n                parte.save(nuevo)\n                print(\"Listo:\", nuevo.name)\n        except Exception as error:\n            print(\"No se pudo con\", archivo.name, \"->\", error)\nelse:\n    formato = \"jpg\" if opcion == \"2\" else \"png\"\n    pdfs = busca(\".pdf\")\n    if not pdfs:\n        print(\"\\nNo hay ningún PDF. Mételo en esta carpeta:\", carpeta)\n    for archivo in pdfs:\n        try:\n            documento = abre(archivo)\n            destino = libre(archivo.stem)                              # una carpeta para cada PDF\n            destino.mkdir()\n            total = len(documento)\n            for i in range(total):\n                img = documento[i].render(scale=200 / 72).to_pil().convert(\"RGB\")\n                img.save(destino / f\"{archivo.stem}-{i + 1:0{len(str(total))}d}.{formato}\", quality=90)\n                print(f\"{archivo.name}: página {i + 1} de {total}\")\n        except Exception as error:\n            print(\"No se pudo con\", archivo.name, \"->\", error)\n\ninput(\"\\nTerminado. Pulsa Intro para cerrar.\")\n\n# by Marto for people\n",apple:"# CONVERSOR DE FOTOS Y VÍDEOS DE APPLE de Marto (licencia MIT, Copyright (c) 2026 Marto)\n#\n#   NO TIENES QUE CAMBIAR NADA DE ESTE CÓDIGO.\n#\n#   1. Guarda este archivo en una carpeta.\n#   2. Mete tus fotos (HEIC) y tus vídeos (MOV) en esa misma carpeta.\n#   3. Haz doble clic aquí y escribe el número de lo que quieres.\n#\n#   Las copias salen en la carpeta \"convertidas\". Tus archivos no se tocan.\n\nimport io, subprocess, sys\nfrom pathlib import Path\n\n# Si faltan las piezas que entienden de fotos y vídeos de Apple, se instalan solas la primera vez.\ntry:\n    from PIL import Image, ImageCms, ImageOps\n    import pillow_heif, imageio_ffmpeg\nexcept ImportError:\n    print(\"Preparando el conversor (solo la primera vez, necesita internet)...\")\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \"pillow\", \"pillow-heif\", \"imageio-ffmpeg\"])\n    from PIL import Image, ImageCms, ImageOps\n    import pillow_heif, imageio_ffmpeg\npillow_heif.register_heif_opener()\nffmpeg = imageio_ffmpeg.get_ffmpeg_exe()\n\n# Pregunta a qué formato quieres pasar las fotos.\nprint(\"\\nLos vídeos salen siempre en MP4. ¿Cómo quieres las fotos?\\n\")\nprint(\"   1 = JPG\")\nprint(\"   2 = PNG\")\nopcion = \"\"\nwhile opcion not in (\"1\", \"2\"):\n    opcion = input(\"\\nEscribe un número y pulsa Intro: \").strip()\nformato = \"jpg\" if opcion == \"1\" else \"png\"\n\ncarpeta = Path(__file__).resolve().parent\nsalida = carpeta / \"convertidas\"\n\n\n# Da un nombre que no exista todavía, para no borrar nunca nada anterior.\ndef libre(nombre, final):\n    salida.mkdir(exist_ok=True)\n    nueva, n = salida / f\"{nombre}{final}\", 2\n    while nueva.exists():\n        nueva, n = salida / f\"{nombre} ({n}){final}\", n + 1\n    return nueva\n\n\n# Abre la foto, la endereza y pasa sus colores a los normales (sRGB).\ndef convierte_foto(foto):\n    img = ImageOps.exif_transpose(Image.open(foto))\n    perfil = img.info.get(\"icc_profile\")\n    img = img.convert(\"RGB\")\n    if perfil:\n        img = ImageCms.profileToProfile(img, io.BytesIO(perfil), ImageCms.createProfile(\"sRGB\"))\n    img.info.clear()\n    nueva = libre(foto.stem, \".\" + formato)\n    img.save(nueva, quality=92)\n    return nueva\n\n\n# Pasa el vídeo a MP4 con H.264, que se abre en cualquier sitio.\ndef convierte_video(video):\n    datos = subprocess.run([ffmpeg, \"-hide_banner\", \"-i\", str(video)], capture_output=True).stderr.decode(\"utf-8\", \"replace\")\n    if \"Video: h264\" in datos:                                         # ya es compatible: se copia sin perder nada\n        imagen = [\"-c:v\", \"copy\"]\n    else:\n        filtro = \"format=yuv420p\"\n        if \"arib-std-b67\" in datos or \"smpte2084\" in datos:            # vídeo HDR: se ajustan los colores\n            filtro = (\"zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,\"\n                      \"zscale=t=bt709:m=bt709:r=tv,format=yuv420p\")\n        imagen = [\"-vf\", filtro, \"-c:v\", \"libx264\", \"-preset\", \"fast\", \"-crf\", \"20\"]\n    nuevo = libre(video.stem, \".mp4\")\n    hecho = subprocess.run([ffmpeg, \"-hide_banner\", \"-loglevel\", \"error\", \"-stats\", \"-i\", str(video),\n                            \"-map\", \"0:v:0\", \"-map\", \"0:a:0?\", *imagen, \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n                            \"-map_metadata\", \"-1\", \"-movflags\", \"+faststart\", str(nuevo)])\n    if hecho.returncode:\n        nuevo.unlink(missing_ok=True)\n        raise RuntimeError(\"puede que esté dañado\")\n    return nuevo\n\n\narchivos = sorted(f for f in carpeta.iterdir() if f.is_file())\nfotos = [f for f in archivos if f.suffix.lower() in (\".heic\", \".heif\", \".hif\")]\nvideos = [f for f in archivos if f.suffix.lower() in (\".mov\", \".m4v\")]\nif not fotos and not videos:\n    print(\"\\nNo hay fotos HEIC ni vídeos MOV. Mételos en esta carpeta:\", carpeta)\n\nfor archivo in fotos + videos:\n    try:\n        if archivo in videos:\n            print(\"\\nConvirtiendo\", archivo.name, \"(los vídeos largos tardan)...\")\n        nuevo = convierte_video(archivo) if archivo in videos else convierte_foto(archivo)\n        print(\"Listo:\", nuevo.name)\n    except Exception as error:\n        print(\"No se pudo con\", archivo.name, \"->\", error)\n\ninput(\"\\nTerminado. Pulsa Intro para cerrar.\")\n\n# by Marto for people\n"},NPY={img:"conversor.py",pdf:"conversor_pdf.py",apple:"conversor_apple.py"},PRE={img:"pre",pdf:"prep",apple:"prea"},$=function(i){return document.getElementById(i)};
+$("pre").textContent=PY.img;$("prep").textContent=PY.pdf;$("prea").textContent=PY.apple;$("pre2").textContent=SRC;
+document.querySelectorAll("[data-ir]").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("[data-ir]").forEach(function(o){o.setAttribute("aria-pressed",o.dataset.ir===b.dataset.ir)});
+  (b.dataset.ir==="on"?document.body:$("codigo")).scrollIntoView({behavior:quieto.matches?"auto":"smooth"});
+}});
+$("ver").onclick=function(){var s=$("shot");s.hidden=!s.hidden;this.setAttribute("aria-expanded",!s.hidden)};
+$("dl").onclick=function(){guardar("conversor-imagenes.html",new Blob([SRC],{type:"text/html"}))};
+$("dlpy").onclick=function(){guardar(NPY[vista],new Blob([PY[vista]],{type:"text/x-python"}))};
+function copiar(texto,pre,msg){
+  function dice(t){$(msg).textContent=t;setTimeout(function(){if($(msg).textContent===t)$(msg).textContent=""},6000)}
+  function aMano(){if(pre.parentNode.tagName==="DETAILS")pre.parentNode.open=true;var r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);dice("Código seleccionado. Pulsa Ctrl+C.")}
+  if(!navigator.clipboard)return aMano();
+  navigator.clipboard.writeText(texto).then(function(){dice("Copiado.")},aMano);
+}
+$("cp").onclick=function(){copiar(PY[vista],$(PRE[vista]),"cmsg")};
+$("cp2").onclick=function(){copiar(SRC,$("pre2"),"cmsg2")};
+})();
+</script>
+</body>
+</html>

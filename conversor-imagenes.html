@@ -75,7 +75,7 @@ li small{color:var(--mute)}
 <main class="wrap hero">
   <h1 class="tit">Convertir imágenes gratis</h1>
   <label id="drop" class="drop">
-    <input id="file" class="file" type="file" accept="image/*" multiple>
+    <input id="file" class="file" type="file" accept="image/*,.heic,.heif" multiple>
     <strong>Suelta tus imágenes aquí</strong>
     <span>o haz clic, o pega con Ctrl+V. No se suben a ningún sitio.</span>
   </label>
@@ -234,6 +234,7 @@ async function render(){
 async function add(files){
   files=Array.from(files);
   if(window.aPdf&&files.length&&files.every(function(f){return /\.pdf$/i.test(f.name)})){window.aPdf(files);return}
+  if(window.aApple&&files.length&&files.every(esDeApple)){window.aApple(files);return}
   var bad=0;
   for(var f of Array.from(files)){
     try{var r=await decode(f);items.push({name:f.name||"imagen.png",size:f.size,img:r.img,url:r.url})}catch(e){bad++}
