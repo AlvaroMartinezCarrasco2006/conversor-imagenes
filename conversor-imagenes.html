@@ -30,6 +30,7 @@ button:active{transform:scale(.97)}
 @keyframes float{to{transform:translateY(10px)}}
 @keyframes twinkle{from{opacity:.1}to{opacity:.6}}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:64px;padding-bottom:24px}
+.tit{font-size:1.5rem;line-height:1.2;text-align:center}
 .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .modes button{white-space:nowrap;padding:8px 18px}
 .drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:48px 20px;cursor:pointer;transition:border-color .15s,transform .15s}
@@ -72,6 +73,7 @@ li small{color:var(--mute)}
 </div>
 <button type="button" id="mode"></button>
 <main class="wrap hero">
+  <h1 class="tit">Convertir imágenes gratis</h1>
   <label id="drop" class="drop">
     <input id="file" class="file" type="file" accept="image/*" multiple>
     <strong>Suelta tus imágenes aquí</strong>
