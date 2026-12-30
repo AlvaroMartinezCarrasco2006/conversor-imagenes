@@ -95,8 +95,10 @@ body{overflow-x:hidden;overflow-x:clip}
 .pill{position:absolute;inset:-1.5px;border:1.5px solid var(--fg);border-radius:999px;display:flex;background:var(--fg);pointer-events:none;clip-path:inset(0 100% 0 0)}
 .pill i{color:var(--bg)}
 /* ---- Montaña nevada ---- */
-[data-v=pdf]{--n1:#26262b;--n2:#303036;--n3:#46464d;--cap:#8b8c93;--copo:rgba(255,255,255,.75)}
-[data-v=pdf][data-mode=day]{--bg:#dcdfe3;--n1:#aeb3ba;--n2:#bcc1c8;--n3:#f4f5f7;--cap:#fff;--copo:#fff}
+/* Los colores valen en todas las secciones: si faltan al salir de PDF, la montaña se pinta de negro mientras baja */
+:root{--n1:#26262b;--n2:#303036;--n3:#46464d;--cap:#8b8c93;--copo:rgba(255,255,255,.75)}
+[data-v=pdf][data-mode=day]{--bg:#dcdfe3}
+:root[data-mode=day]{--n1:#aeb3ba;--n2:#bcc1c8;--n3:#f4f5f7;--cap:#fff;--copo:#fff}
 .scene svg{transition:transform .8s cubic-bezier(.3,1.15,.5,1)}
 .scene .nevada,[data-v=pdf] .monte{transform:translateY(105%)}
 [data-v=pdf] .nevada{transform:none}
