@@ -8,7 +8,7 @@
 #
 #   El resultado sale en la carpeta "convertidas". Tus archivos no se tocan.
 
-import re, subprocess, sys
+import io, math, re, subprocess, sys
 from pathlib import Path
 
 # Si faltan las piezas que entienden de imágenes y de PDF, se instalan solas la primera vez.
@@ -28,8 +28,9 @@ print("   2 = Sacar las páginas de un PDF como JPG")
 print("   3 = Sacar las páginas de un PDF como PNG")
 print("   4 = Unir varios PDF en uno")
 print("   5 = Dividir: sacar solo las páginas que quieras de un PDF")
+print("   6 = Comprimir: que un PDF pese menos")
 opcion = ""
-while opcion not in ("1", "2", "3", "4", "5"):
+while opcion not in ("1", "2", "3", "4", "5", "6"):
     opcion = input("\nEscribe un número y pulsa Intro: ").strip()
 
 carpeta = Path(__file__).resolve().parent
@@ -93,6 +94,105 @@ def pregunta_paginas(nombre, total):
         print(f"Escribe números del 1 al {total}.")
 
 
+# Pregunta cuánto comprimir. Devuelve los puntos por pulgada y la calidad de las fotos.
+def pregunta_cuanto():
+    print("\n¿Cuánto quieres comprimir?\n\n   1 = Poco, se ve mejor\n   2 = Normal\n   3 = Mucho, pesa menos")
+    cuanto = ""
+    while cuanto not in ("1", "2", "3"):
+        cuanto = input("\nEscribe un número y pulsa Intro: ").strip()
+    return {"1": (200, 82), "2": (150, 68), "3": (96, 50)}[cuanto]
+
+
+# Apunta a qué tamaño se ve cada foto en la página, para no guardarla más grande de lo que hace falta.
+def mide(dibujo, recursos, matriz, vistas, hondo=0):
+    pila = []
+    for datos, orden in pikepdf.parse_content_stream(dibujo, "q Q cm Do"):
+        orden = str(orden)
+        if orden == "q":
+            pila.append(matriz)
+        elif orden == "Q" and pila:
+            matriz = pila.pop()
+        elif orden == "cm":
+            matriz = pikepdf.Matrix(*[float(n) for n in datos]) @ matriz
+        elif orden == "Do":
+            cosa = recursos.get("/XObject", {}).get(str(datos[0]))
+            if cosa is not None and cosa.get("/Subtype") == "/Image":
+                ancho, alto = vistas.get(cosa.objgen, (0, 0))
+                vistas[cosa.objgen] = (max(ancho, math.hypot(matriz.a, matriz.b)), max(alto, math.hypot(matriz.c, matriz.d)))
+            elif cosa is not None and cosa.get("/Subtype") == "/Form" and hondo < 6:
+                propia = pikepdf.Matrix(*[float(n) for n in cosa.get("/Matrix", [1, 0, 0, 1, 0, 0])])
+                mide(cosa, cosa.get("/Resources", recursos), propia @ matriz, vistas, hondo + 1)
+
+
+# Hace más pequeña una foto de dentro del PDF. Si no mejora, se queda la original.
+def encoge(foto, visto, puntos, calidad, transparencia=False):
+    ancho, alto = int(foto.Width), int(foto.Height)
+    raro = [float(n) for n in foto.get("/Decode", [])] not in ([], [0, 1], [0, 1] * 3)   # colores del revés
+    if int(foto.get("/BitsPerComponent", 0)) != 8 or raro or ancho * alto > 60_000_000:
+        return
+    if isinstance(foto.get("/Mask"), pikepdf.Array):
+        return
+    img = pikepdf.PdfImage(foto).as_pil_image()
+    if "/SMask" in foto:                                               # la parte transparente de la foto
+        if "/Matte" in foto.SMask:
+            return
+        encoge(foto.SMask, visto, puntos, calidad, True)
+        img = img.convert({"RGBA": "RGB", "LA": "L"}.get(img.mode, img.mode))
+    if img.mode not in ("RGB", "L", "P") or (transparencia and img.mode != "L"):
+        return
+    tipo = foto.ColorSpace
+    paleta = isinstance(tipo, pikepdf.Array) and tipo[0] == "/Indexed"
+    if img.mode == "P":
+        img = img.convert("RGB")
+    visto = visto or ((842, 595) if ancho > alto else (595, 842))      # si no se sabe, como la hoja entera
+    k = min(1, max(visto[0] / 72 * puntos / ancho, visto[1] / 72 * puntos / alto))
+    if k <= 0.9:
+        img = img.resize((max(1, round(ancho * k)), max(1, round(alto * k))), Image.LANCZOS)
+    if transparencia:
+        if k <= 0.9:
+            foto.write(img.tobytes())
+            foto.Width, foto.Height, foto.ColorSpace = img.width, img.height, pikepdf.Name.DeviceGray
+        return
+    nueva = io.BytesIO()
+    img.save(nueva, "JPEG", quality=calidad, optimize=True)
+    if len(nueva.getvalue()) > len(foto.read_raw_bytes()) * 0.9:
+        return
+    foto.write(nueva.getvalue(), filter=pikepdf.Name.DCTDecode)
+    foto.Width, foto.Height = img.width, img.height
+    if paleta:
+        foto.ColorSpace = pikepdf.Name.DeviceGray if img.mode == "L" else pikepdf.Name.DeviceRGB
+
+
+# Comprime un PDF entero. El texto no se toca: solo las fotos y lo que sobra.
+def comprime(archivo, puntos, calidad):
+    clave = ""
+    while True:
+        try:
+            pdf = pikepdf.open(archivo, password=clave)
+            break
+        except pikepdf.PasswordError:
+            clave = input(f"\n{archivo.name} tiene contraseña. Escríbela (o pulsa Intro para saltarlo): ")
+            if not clave:
+                raise RuntimeError("hace falta la contraseña")
+    vistas = {}
+    try:
+        for pagina in pdf.pages:
+            mide(pagina, pagina.get("/Resources", {}), pikepdf.Matrix(), vistas)
+    except Exception:
+        vistas = {}                                                    # mejor no fiarse de medidas a medias
+    fotos = [o for o in pdf.objects if isinstance(o, pikepdf.Stream) and o.get("/Subtype") == "/Image"]
+    mascaras = {o.get(m).objgen for o in fotos for m in ("/SMask", "/Mask") if m in o}
+    for foto in fotos:
+        if foto.objgen not in mascaras:
+            try:
+                encoge(foto, vistas.get(foto.objgen), puntos, calidad)
+            except Exception:
+                pass                                                   # una foto rara se queda como estaba
+    nuevo = io.BytesIO()
+    pdf.save(nuevo, object_stream_mode=pikepdf.ObjectStreamMode.generate, compress_streams=True)
+    return nuevo.getvalue()
+
+
 if opcion == "1":
     fotos = busca(".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff")
     paginas = []
@@ -137,6 +237,30 @@ elif opcion == "5":
                 nuevo = libre(f"{archivo.stem}-paginas", ".pdf")
                 parte.save(nuevo)
                 print("Listo:", nuevo.name)
+        except Exception as error:
+            print("No se pudo con", archivo.name, "->", error)
+elif opcion == "6":
+    try:                                                               # solo hace falta para comprimir
+        import pikepdf
+    except ImportError:
+        print("\nPreparando el compresor (solo la primera vez, necesita internet)...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "pikepdf"])
+        import pikepdf
+    pdfs = busca(".pdf")
+    if not pdfs:
+        print("\nNo hay ningún PDF. Mételo en esta carpeta:", carpeta)
+    else:
+        puntos, calidad = pregunta_cuanto()
+    for archivo in pdfs:
+        try:
+            print("Comprimiendo", archivo.name, "...")
+            datos, antes = comprime(archivo, puntos, calidad), archivo.stat().st_size
+            if len(datos) < antes * 0.97:
+                nuevo = libre(f"{archivo.stem}-comprimido", ".pdf")
+                nuevo.write_bytes(datos)
+                print(f"Listo: {nuevo.name} (pesa un {100 - len(datos) / antes * 100:.0f} % menos)")
+            else:
+                print(archivo.name, "ya no se puede reducir más así.")
         except Exception as error:
             print("No se pudo con", archivo.name, "->", error)
 else:

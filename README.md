@@ -19,6 +19,7 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 - **PDF a fotos:** saca cada página en JPG o PNG, y las descarga todas juntas en un ZIP.
 - **Unir PDF:** junta varios PDF en uno solo, en el orden que quieras.
 - **Dividir PDF:** quédate solo con las páginas que quieras, en un PDF o en uno por página.
+- **Comprimir PDF:** haz que un PDF pese menos, para cuando una web no te deja subirlo.
 - **Fotos y vídeos de Apple:** pasa HEIC a JPG o PNG, y MOV a MP4.
 - Varias imágenes a la vez: arrástralas, elígelas o pégalas con Ctrl+V.
 - Tus archivos **no salen de tu ordenador**: todo se hace en tu navegador.
@@ -47,6 +48,11 @@ Hay muchísimas páginas para convertir archivos, pero casi siempre son o muy le
 2. Suelta tus PDF. Para unir, ordénalos con las flechas. Para dividir, toca las páginas que quieres o escríbelas, por ejemplo `1-3, 5`.
 3. Pulsa **Descargar**.
 
+### Comprimir PDF
+1. Entra en [coolventor.pages.dev/pdf](https://coolventor.pages.dev/pdf) y pulsa **Comprimir PDF**.
+2. Suelta tus PDF y elige cuánto comprimir: poco, normal o mucho.
+3. Mira cuánto pesa ahora y pulsa **Descargar**.
+
 ### Sin internet, con la página (solo imágenes)
 Descarga [`conversor-imagenes.html`](conversor-imagenes.html) (botón de descarga de GitHub) y ábrelo con doble clic. No hay que instalar nada.
 
@@ -58,12 +64,13 @@ No hace falta saber programar ni cambiar nada del código.
 3. Mete tus fotos o tu PDF en esa misma carpeta.
 4. Haz doble clic en el archivo `.py`, escribe el número de lo que quieres y pulsa Intro.
 
-Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La primera vez necesita internet porque instala solo lo que le falta (Pillow; para PDF, pypdfium2; para Apple, pillow-heif e imageio-ffmpeg). En Mac o Linux: `python3 conversor.py` o `python3 conversor_pdf.py`.
+Las copias salen en la carpeta `convertidas`; tus originales no se tocan. La primera vez necesita internet porque instala solo lo que le falta (Pillow; para PDF, pypdfium2, y pikepdf si comprimes; para Apple, pillow-heif e imageio-ffmpeg). En Mac o Linux: `python3 conversor.py` o `python3 conversor_pdf.py`.
 
 ## Cosas que conviene saber
 
 - **PDF:** en la página de imágenes sale un PDF por cada una. Para juntarlas en uno solo, usa la página de PDF.
 - **Unir y dividir:** las páginas se copian tal cual, así que el texto se puede seguir seleccionando. Si el PDF llevaba firma digital, el archivo nuevo ya no la conserva como válida.
+- **Comprimir:** solo se reducen las fotos de dentro; el texto se queda igual. Un PDF que es casi todo texto apenas baja. La copia no lleva contraseña ni conserva como válida la firma digital.
 - **PDF con contraseña:** se pueden abrir si sabes la contraseña. Al dividirlo en la web, el PDF nuevo conserva la misma; al unirlo con otros, el resultado no lleva contraseña.
 - **GIF:** solo admite 256 colores y no guarda animaciones.
 - **ICO:** sale cuadrado y de 256 píxeles como máximo.
@@ -83,6 +90,8 @@ Tus imágenes y tus PDF nunca se envían a ningún servidor. La web de coolvento
 | `vendor/heic/` | [libheif](https://github.com/strukturag/libheif) 1.23.7, de [libheif-js](https://github.com/catdad-experiments/libheif-js), que lee las fotos HEIC (licencia LGPL 3.0) |
 | `vendor/video/` | [Mediabunny](https://github.com/Vanilagy/mediabunny) 1.66.8, que convierte los vídeos (licencia MPL 2.0) |
 | `vendor/pdfjs/` | [PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438, de Mozilla, que lee los PDF (licencia Apache 2.0) |
+| `comprimir.js` | Lo que comprime los PDF, explicado con comentarios |
+| `vendor/pdflib/` | [pdf-lib](https://github.com/cantoo-scribe/pdf-lib), versión de Cantoo 2.11.1, que abre y guarda los PDF al comprimir (licencia MIT) |
 | `conversor-imagenes.html` | La versión para usar sin internet |
 | `conversor.py` | El conversor de imágenes en Python, explicado con comentarios |
 | `conversor_pdf.py` | El conversor de PDF en Python, explicado con comentarios |
@@ -101,7 +110,7 @@ coolventor es gratis. Si te ha sido útil y quieres apoyarme, puedes hacerlo con
 
 ## Licencia
 
-[MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo, manteniendo el aviso de autor. PDF.js, libheif y Mediabunny tienen sus propias licencias (Apache 2.0, LGPL 3.0 y MPL 2.0), guardadas en sus carpetas.
+[MIT](LICENSE): puedes usarlo, cambiarlo y compartirlo, manteniendo el aviso de autor. PDF.js, pdf-lib, libheif y Mediabunny tienen sus propias licencias (Apache 2.0, MIT, LGPL 3.0 y MPL 2.0), guardadas en sus carpetas.
 
 ---
 
